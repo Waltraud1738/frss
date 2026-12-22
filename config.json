@@ -23,7 +23,7 @@
     "tvn_group": true,
     "zdf": true,
     "prosiebensat1": true,
-    "ndr": true,
+    "ndr": false,
     "wdr": true,
     "hr": true,
     "bavaria_film": true,
