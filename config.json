@@ -3,7 +3,7 @@
     "title": "Film, TV & Kamera Jobs (DACH)",
     "description": "Automatisch 2x täglich aktualisierter Job-Feed für Mediengestalter Bild & Ton, Kamera Operator / Kameraleute, 1. AC (Focus Puller) und 2. AC / Kameraassistenz.",
     "language": "de",
-    "base_url": "",
+    "base_url": "https://waltraud1738.github.io/frss",
     "max_items": 150,
     "max_age_days": 45
   },

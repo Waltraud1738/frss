@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Film, TV &amp; Kamera Jobs (DACH) – 1. AC (Focus Puller) &amp; 2. AC</title>
-    <link>https://github.com</link>
+    <link>https://waltraud1738.github.io/frss/</link>
     <description>Stellenangebote &amp; Crew-Gesuche für 1. AC, Focus Puller, 2. AC und Kameraassistenz</description>
     <language>de</language>
-    <lastBuildDate>Tue, 22 Dec 2026 12:09:39 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 12:14:35 GMT</lastBuildDate>
     <ttl>360</ttl>
     <generator>film-jobs-rss (GitHub Actions)</generator>
+    <atom:link href="https://waltraud1738.github.io/frss/feed-ac.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Produktions-Assistenz / Set-Runner (m|w|d) — Wiethe Content GmbH (Bremen)</title>
       <link>https://www.xing.com/jobs/bremen-produktions-assistenz-set-runner-159837781</link>

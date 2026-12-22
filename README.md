@@ -36,7 +36,7 @@ Läuft komplett **kostenlos auf GitHub** und nutzt ausschließlich die **Python-
 
 ```bash
 cd film-jobs-rss
-git remote add origin https://github.com/<DEIN-USERNAME>/film-jobs-rss.git
+git remote add origin https://github.com/Waltraud1738/frss.git
 git push -u origin main
 ```
 
@@ -53,17 +53,17 @@ git push -u origin main
 Nach ca. 1 Minute stehen deine Feeds unter folgenden URLs bereit (in NetNewsWire, Feedly, Reeder, Inoreader, Thunderbird, FreshRSS usw.):
 
 - **Alle Jobs (Kombi-Feed):**
-  `https://<DEIN-USERNAME>.github.io/film-jobs-rss/feed.xml`
+  `https://waltraud1738.github.io/frss/feed.xml`
 - **Nur Mediengestalter Bild & Ton:**
-  `https://<DEIN-USERNAME>.github.io/film-jobs-rss/feed-mediengestalter.xml`
+  `https://waltraud1738.github.io/frss/feed-mediengestalter.xml`
 - **Nur Kamera Operator / DoP:**
-  `https://<DEIN-USERNAME>.github.io/film-jobs-rss/feed-camera-operator.xml`
+  `https://waltraud1738.github.io/frss/feed-camera-operator.xml`
 - **Nur 1. AC (Focus Puller) & 2. AC:**
-  `https://<DEIN-USERNAME>.github.io/film-jobs-rss/feed-ac.xml`
+  `https://waltraud1738.github.io/frss/feed-ac.xml`
 - **Web-Übersicht mit Such- & Filterfunktion:**
-  `https://<DEIN-USERNAME>.github.io/film-jobs-rss/`
+  `https://waltraud1738.github.io/frss/`
 
-*(Alternativ funktioniert auch ohne GitHub Pages direkt die Raw-URL: `https://raw.githubusercontent.com/<DEIN-USERNAME>/film-jobs-rss/main/docs/feed.xml`)*
+*(Alternativ funktioniert auch ohne GitHub Pages direkt die Raw-URL: `https://raw.githubusercontent.com/Waltraud1738/frss/main/docs/feed.xml`)*
 
 ---
 

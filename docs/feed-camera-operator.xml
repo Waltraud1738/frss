@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Film, TV &amp; Kamera Jobs (DACH) – Kamera Operator &amp; DoP</title>
-    <link>https://github.com</link>
+    <link>https://waltraud1738.github.io/frss/</link>
     <description>Stellenangebote für Kamera Operator, Kameraleute, EB-Kamera &amp; DoP</description>
     <language>de</language>
-    <lastBuildDate>Tue, 22 Dec 2026 12:09:39 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 12:14:35 GMT</lastBuildDate>
     <ttl>360</ttl>
     <generator>film-jobs-rss (GitHub Actions)</generator>
+    <atom:link href="https://waltraud1738.github.io/frss/feed-camera-operator.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>DoP - Director of Photography Live TV Production (m/w/d) — Home Shopping Europe GmbH (Ismaning)</title>
       <link>https://www.xing.com/jobs/ismaning-dop-director-of-photography-live-tv-production-156675620</link>
@@ -101,13 +102,13 @@
       <guid isPermaLink="false">film-jobs-rss:aa352a7ab44dd98d2c6f</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
       <description>&lt;p&gt;&lt;strong&gt;Rolle:&lt;/strong&gt; Mediengestalter Bild &amp;amp; Ton, Kamera Operator / DoP&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Arbeitgeber / Quelle:&lt;/strong&gt; buttinette Textil-Versandhaus GmbH&lt;br/&gt;&lt;strong&gt;Ort:&lt;/strong&gt; Wertingen&lt;br/&gt;&lt;strong&gt;Gefunden über:&lt;/strong&gt; Kimeta, Bundesagentur für Arbeit, XING Jobs&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Arbeitgeber / Quelle:&lt;/strong&gt; buttinette Textil-Versandhaus GmbH&lt;br/&gt;&lt;strong&gt;Ort:&lt;/strong&gt; Wertingen&lt;br/&gt;&lt;strong&gt;Gefunden über:&lt;/strong&gt; Bundesagentur für Arbeit, Kimeta, XING Jobs&lt;/p&gt;
 &lt;p&gt;Videograf / Mediengestalter Bild &amp;amp; Ton (m/w/d) Aufgaben Umsetzung und professionelle Nachbearbeitung von Videoinhalten, einschließlich Videoschnitt, Animation, Farbkorrektur, Sound- und Grafikdesign für verschie­denste Kanäle Planung und Konzeption von Videoprojekten in Zusammenarbeit mit unserem Social Media Team Sicherstellung der technischen Qualität und Konsis­tenz aller Videoinhalte gelegentliches Mitwirken in der Fotoproduktion und -bearbeitung Profil fundierte Kenntnisse und praktische Erfahrung im Bereich Videodreh und -bearbeitung versierter Umgang mit gängigen Videobearbeitungs­progr&lt;/p&gt;
 &lt;p&gt;&lt;a href="https://www.arbeitsagentur.de/jobsuche/jobdetail/12117-YF-54967-YF-S"&gt;Zur Stellenanzeige &amp;rarr;&lt;/a&gt;&lt;/p&gt;</description>
       <category>Mediengestalter Bild &amp; Ton</category>
       <category>Kamera Operator / DoP</category>
-      <category>Kimeta</category>
       <category>Bundesagentur für Arbeit</category>
+      <category>Kimeta</category>
       <category>XING Jobs</category>
     </item>
     <item>
