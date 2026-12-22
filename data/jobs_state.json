@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T12:14:35.804915+00:00",
+  "updated_at": "2026-12-22T12:15:22.581364+00:00",
   "total_jobs": 33,
   "sources": [
     {
@@ -51,7 +51,7 @@
       "name": "rtl_bertelsmann",
       "label": "RTL / UFA Karriere",
       "url": "https://jobsearch.createyourowncareer.com/RTL/",
-      "fetched": 26,
+      "fetched": 51,
       "matched": 1,
       "ok": true,
       "error": ""
