@@ -1,0 +1,32 @@
+{
+  "feed": {
+    "title": "Film, TV & Kamera Jobs (DACH)",
+    "description": "Automatisch 2x täglich aktualisierter Job-Feed für Mediengestalter Bild & Ton, Kamera Operator / Kameraleute, 1. AC (Focus Puller) und 2. AC / Kameraassistenz.",
+    "language": "de",
+    "base_url": "",
+    "max_items": 150,
+    "max_age_days": 45
+  },
+  "filters": {
+    "exclude_ausbildung_and_praktikum": true,
+    "include_locations": [],
+    "extra_include_keywords": [],
+    "extra_exclude_keywords": []
+  },
+  "sources": {
+    "arbeitsagentur": true,
+    "dasauge": true,
+    "xing": true,
+    "kimeta": true,
+    "jobware": true,
+    "rtl_bertelsmann": true,
+    "slashcam": true,
+    "film_tv_video": true,
+    "stagepool": true,
+    "adzuna_optional": true
+  },
+  "http": {
+    "timeout_seconds": 15,
+    "max_workers": 6
+  }
+}

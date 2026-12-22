@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Film, TV &amp; Kamera Jobs (DACH)</title>
+  <link rel="alternate" type="application/rss+xml" title="Film, TV &amp; Kamera Jobs (DACH)" href="feed.xml" />
+  <style>
+    :root {
+      --bg: #0d0f14;
+      --surface: #151923;
+      --surface-2: #1c2230;
+      --border: #283044;
+      --text: #eef1f7;
+      --muted: #9aa5bc;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --blue: #38bdf8;
+      --green: #34d399;
+      --red: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.85rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .updated {
+      display: inline-block;
+      margin-top: 0.85rem;
+      font-size: 0.82rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+    .feed-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.75rem;
+    }
+    .feed-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .feed-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .feed-title {
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+    .badge {
+      font-size: 0.75rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .feed-sub {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .feed-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      font-size: 0.8rem;
+      padding: 0.42rem 0.72rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+    }
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .btn-ghost:hover { border-color: var(--accent); }
+    .sources-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .source-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .source-pill:hover { border-color: var(--blue); }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .pill-ok .dot { background: var(--green); }
+    .pill-err .dot { background: var(--red); }
+    .pill-count { color: var(--muted); }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .tab {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.4rem 0.75rem;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .tab.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .search-input {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.88rem;
+      min-width: 220px;
+    }
+    .jobs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .job-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+    .job-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .tag {
+      font-size: 0.72rem;
+      padding: 0.14rem 0.5rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .tag-mediengestalter { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+    .tag-camera_operator { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+    .tag-ac { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; }
+    .job-date { font-size: 0.8rem; color: var(--muted); }
+    .job-title { margin: 0 0 0.25rem; font-size: 1.05rem; }
+    .job-title a { color: var(--text); text-decoration: none; }
+    .job-title a:hover { color: var(--accent); text-decoration: underline; }
+    .job-meta { font-size: 0.86rem; color: var(--muted); }
+    .job-src { opacity: 0.8; }
+    .job-desc { margin: 0.5rem 0 0; font-size: 0.86rem; color: #c7d0e0; }
+    .tip-box {
+      margin-top: 2rem;
+      padding: 1rem 1.2rem;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .tip-box strong { color: var(--text); }
+    .empty { color: var(--muted); text-align: center; padding: 2rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>🎬 Film, TV &amp; Kamera Jobs (DACH)</h1>
+      <p class="subtitle">Automatische Job-Suche (2× täglich via GitHub Actions) für Mediengestalter Bild &amp; Ton, Kamera Operator, 1. AC (Focus Puller) &amp; 2. AC.</p>
+      <span class="updated">Letztes Update: 22.12.2026 12:09 UTC · 33 aktive Stellen</span>
+    </header>
+
+    <section class="feed-grid">
+      
+            <div class="feed-card">
+              <div class="feed-card-head">
+                <span class="feed-title">Alle Jobs (Kombi-Feed)</span>
+                <span class="badge">33 Jobs</span>
+              </div>
+              <p class="feed-sub">Alle Rollen (Mediengestalter Bild &amp; Ton, Kamera Operator, 1. AC / Focus Puller, 2. AC)</p>
+              <div class="feed-actions">
+                <a class="btn btn-primary" href="feed.xml">RSS öffnen</a>
+                <button class="btn btn-ghost" type="button" onclick="copyFeedUrl('feed.xml', this)">Feed-URL kopieren</button>
+              </div>
+            </div>
+            
+            <div class="feed-card">
+              <div class="feed-card-head">
+                <span class="feed-title">Mediengestalter Bild &amp; Ton</span>
+                <span class="badge">26 Jobs</span>
+              </div>
+              <p class="feed-sub">Stellenangebote für Mediengestalter Bild &amp; Ton und Broadcast Operator</p>
+              <div class="feed-actions">
+                <a class="btn btn-primary" href="feed-mediengestalter.xml">RSS öffnen</a>
+                <button class="btn btn-ghost" type="button" onclick="copyFeedUrl('feed-mediengestalter.xml', this)">Feed-URL kopieren</button>
+              </div>
+            </div>
+            
+            <div class="feed-card">
+              <div class="feed-card-head">
+                <span class="feed-title">Kamera Operator &amp; DoP</span>
+                <span class="badge">9 Jobs</span>
+              </div>
+              <p class="feed-sub">Stellenangebote für Kamera Operator, Kameraleute, EB-Kamera &amp; DoP</p>
+              <div class="feed-actions">
+                <a class="btn btn-primary" href="feed-camera-operator.xml">RSS öffnen</a>
+                <button class="btn btn-ghost" type="button" onclick="copyFeedUrl('feed-camera-operator.xml', this)">Feed-URL kopieren</button>
+              </div>
+            </div>
+            
+            <div class="feed-card">
+              <div class="feed-card-head">
+                <span class="feed-title">1. AC (Focus Puller) &amp; 2. AC</span>
+                <span class="badge">2 Jobs</span>
+              </div>
+              <p class="feed-sub">Stellenangebote &amp; Crew-Gesuche für 1. AC, Focus Puller, 2. AC und Kameraassistenz</p>
+              <div class="feed-actions">
+                <a class="btn btn-primary" href="feed-ac.xml">RSS öffnen</a>
+                <button class="btn btn-ghost" type="button" onclick="copyFeedUrl('feed-ac.xml', this)">Feed-URL kopieren</button>
+              </div>
+            </div>
+            
+    </section>
+
+    <section class="sources-bar" aria-label="Quellenstatus">
+      <a class="source-pill pill-ok" href="https://www.arbeitsagentur.de/jobsuche/" target="_blank" rel="noopener" title="27 Treffer aus 101 Einträgen"><span class="dot"></span>Bundesagentur für Arbeit <span class="pill-count">(27)</span></a><a class="source-pill pill-ok" href="https://dasauge.de/jobs/" target="_blank" rel="noopener" title="0 Treffer aus 150 Einträgen"><span class="dot"></span>dasauge <span class="pill-count">(0)</span></a><a class="source-pill pill-ok" href="https://www.film-tv-video.de/services/job-listing/" target="_blank" rel="noopener" title="0 Treffer aus 1 Einträgen"><span class="dot"></span>film-tv-video.de <span class="pill-count">(0)</span></a><a class="source-pill pill-ok" href="https://www.jobware.de/" target="_blank" rel="noopener" title="5 Treffer aus 17 Einträgen"><span class="dot"></span>Jobware <span class="pill-count">(5)</span></a><a class="source-pill pill-ok" href="https://www.kimeta.de/" target="_blank" rel="noopener" title="10 Treffer aus 18 Einträgen"><span class="dot"></span>Kimeta <span class="pill-count">(10)</span></a><a class="source-pill pill-ok" href="https://jobsearch.createyourowncareer.com/RTL/" target="_blank" rel="noopener" title="1 Treffer aus 51 Einträgen"><span class="dot"></span>RTL / UFA Karriere <span class="pill-count">(1)</span></a><a class="source-pill pill-ok" href="https://www.slashcam.de/forum/viewforum.php?f=50" target="_blank" rel="noopener" title="10 Treffer aus 34 Einträgen"><span class="dot"></span>slashCAM Forum <span class="pill-count">(10)</span></a><a class="source-pill pill-ok" href="https://de.stagepool.com/jobs" target="_blank" rel="noopener" title="1 Treffer aus 100 Einträgen"><span class="dot"></span>StagePool <span class="pill-count">(1)</span></a><a class="source-pill pill-ok" href="https://www.xing.com/jobs" target="_blank" rel="noopener" title="12 Treffer aus 74 Einträgen"><span class="dot"></span>XING Jobs <span class="pill-count">(12)</span></a>
+    </section>
+
+    <section class="controls">
+      <div class="filter-tabs" role="tablist">
+        <button class="tab active" type="button" onclick="setCat('all', this)">Alle</button>
+        <button class="tab" type="button" onclick="setCat('mediengestalter', this)">Mediengestalter Bild &amp; Ton</button>
+        <button class="tab" type="button" onclick="setCat('camera_operator', this)">Kamera Operator / DoP</button>
+        <button class="tab" type="button" onclick="setCat('ac', this)">1. AC / 2. AC</button>
+      </div>
+      <input class="search-input" type="search" id="searchBox" placeholder="Jobs filtern (Stadt, Firma, Rolle)..." oninput="applyFilters()" />
+    </section>
+
+    <main class="jobs-list" id="jobsList">
+      
+            <article class="job-card" data-cats="ac">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-ac">1. AC / 2. AC / Kameraassistenz</span></div>
+                <time class="job-date">22.12.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.xing.com/jobs/bremen-produktions-assistenz-set-runner-159837781" target="_blank" rel="noopener">Produktions-Assistenz / Set-Runner (m|w|d)</a>
+              </h3>
+              <div class="job-meta">Wiethe Content GmbH · Bremen <span class="job-src">· via XING Jobs</span></div>
+              <p class="job-desc">Vollzeit · 32.500 € · – · 42.000 €</p>
+            </article>
+            
+            <article class="job-card" data-cats="camera_operator">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-camera_operator">Kamera Operator / DoP</span></div>
+                <time class="job-date">22.12.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.xing.com/jobs/ismaning-dop-director-of-photography-live-tv-production-156675620" target="_blank" rel="noopener">DoP - Director of Photography Live TV Production (m/w/d)</a>
+              </h3>
+              <div class="job-meta">Home Shopping Europe GmbH · Ismaning <span class="job-src">· via XING Jobs</span></div>
+              <p class="job-desc">Vollzeit</p>
+            </article>
+            
+            <article class="job-card" data-cats="camera_operator">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-camera_operator">Kamera Operator / DoP</span></div>
+                <time class="job-date">22.12.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.xing.com/jobs/baesweiler-ai-video-creative-producer-158138685" target="_blank" rel="noopener">Camera Operator / AI Creative Producer (m/w/d)</a>
+              </h3>
+              <div class="job-meta">ULTRAVIEW AG · Baesweiler <span class="job-src">· via XING Jobs</span></div>
+              <p class="job-desc">Vollzeit · 41.500 € · – · 56.000 €</p>
+            </article>
+            
+            <article class="job-card" data-cats="camera_operator">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-camera_operator">Kamera Operator / DoP</span></div>
+                <time class="job-date">22.12.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.xing.com/jobs/greifswald-kameramann-kamerafrau-teilzeit-158470743" target="_blank" rel="noopener">Kameramann / Kamerafrau (m/w/d) in Teilzeit</a>
+              </h3>
+              <div class="job-meta">VisionBaltic UG (haftungsbeschränkt) · Greifswald <span class="job-src">· via XING Jobs</span></div>
+              <p class="job-desc">Teilzeit · 29.500 € · – · 42.000 €</p>
+            </article>
+            
+            <article class="job-card" data-cats="camera_operator">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-camera_operator">Kamera Operator / DoP</span></div>
+                <time class="job-date">22.12.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.xing.com/jobs/koeln-videooperator-videooperatorin-musicalproduktion-vollzeit-teilzeit-freiberuflich-158852750" target="_blank" rel="noopener">Videooperator / Videooperatorin (m/w/d) Musicalproduktion (Vollzeit / Teilzeit / freiberuflich)</a>
+              </h3>
+              <div class="job-meta">apiro Stage gemeinnützige GmbH · Köln <span class="job-src">· via XING Jobs</span></div>
+              <p class="job-desc">Vollzeit · 36.000 € · – · 48.000 €</p>
+            </article>
+            
+            <article class="job-card" data-cats="mediengestalter,camera_operator">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-mediengestalter">Mediengestalter Bild &amp; Ton</span><span class="tag tag-camera_operator">Kamera Operator / DoP</span></div>
+                <time class="job-date">22.12.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.xing.com/jobs/nauen-mediengestalter-bild-ton-kameramann-cutter-videoproduktion-149508541" target="_blank" rel="noopener">Mediengestalter Bild + Ton / Kameramann / Cutter &amp; für Videoproduktion / Content Creator</a>
+              </h3>
+              <div class="job-meta">Tier- und Naturschutzbund Berlin-Brandenburg e.V. - Tierlebenshof Nauen · Nauen <span class="job-src">· via XING Jobs</span></div>
+              <p class="job-desc">Vollzeit · 3.000 € · – · 5.000 €</p>
+            </article>
+            
+            <article class="job-card" data-cats="mediengestalter">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-mediengestalter">Mediengestalter Bild &amp; Ton</span></div>
+                <time class="job-date">22.12.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.xing.com/jobs/stuttgart-mediengestalter-bild-ton-vollzeit-157507339" target="_blank" rel="noopener">Mediengestalter/-in Bild und Ton - Vollzeit (m/w/d)</a>
+              </h3>
+              <div class="job-meta">Social Media Schwaben GmbH · Stuttgart <span class="job-src">· via XING Jobs</span></div>
+              <p class="job-desc">Vollzeit · 34.000 € · – · 45.500 €</p>
+            </article>
+            
+            <article class="job-card" data-cats="mediengestalter">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-mediengestalter">Mediengestalter Bild &amp; Ton</span></div>
+                <time class="job-date">22.12.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.xing.com/jobs/berlin-mediengestalter-bild-ton-159719083" target="_blank" rel="noopener">Mediengestalter Bild und Ton (m/w/d)</a>
+              </h3>
+              <div class="job-meta">Heizmüller GmbH · Berlin <span class="job-src">· via XING Jobs</span></div>
+              <p class="job-desc">Vollzeit · 35.000 € · – · 56.000 €</p>
+            </article>
+            
+            <article class="job-card" data-cats="mediengestalter">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-mediengestalter">Mediengestalter Bild &amp; Ton</span></div>
+                <time class="job-date">22.12.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.xing.com/jobs/baden-mediengestalter-mediengestalterin-abteilung-produktions-sendestudios-baden-159765094" target="_blank" rel="noopener">Mediengestalter / Mediengestalterin (w/m/d) in der Abteilung Produktions- und Sendestudios in Baden-Baden</a>
+              </h3>
+              <div class="job-meta">SWR Südwestrundfunk · Baden-Baden <span class="job-src">· via XING Jobs</span></div>
+              <p class="job-desc">Vollzeit · 45.000 € · – · 56.000 €</p>
+            </article>
+            
+            <article class="job-card" data-cats="mediengestalter">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-mediengestalter">Mediengestalter Bild &amp; Ton</span></div>
+                <time class="job-date">22.12.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.xing.com/jobs/kabelsketal-mediengestalter-bild-ton-157706161" target="_blank" rel="noopener">Mediengestalter*in Bild und Ton</a>
+              </h3>
+              <div class="job-meta">Dögel GmbH · Kabelsketal <span class="job-src">· via XING Jobs</span></div>
+              <p class="job-desc">Vollzeit · 38.000 € · – · 47.000 €</p>
+            </article>
+            
+            <article class="job-card" data-cats="mediengestalter">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-mediengestalter">Mediengestalter Bild &amp; Ton</span></div>
+                <time class="job-date">22.12.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.arbeitsagentur.de/jobsuche/jobdetail/12518-BNU181-XVI-S" target="_blank" rel="noopener">Mediengestalter Bild &amp; Ton / 2nd Broadcast Operator (m/w/d)</a>
+              </h3>
+              <div class="job-meta">AIDA Cruises · 18055 Rostock <span class="job-src">· via Kimeta, Bundesagentur für Arbeit</span></div>
+              <p class="job-desc">Mediengestalter Bild &amp; Ton / 2nd Broadcast Operator (m/w/d) bei AIDA Cruises - DWDL.jobs AIDA Cruises sucht Mediengestalter Bild &amp; Ton / 2nd Broadcast Operator (m/w/d) weltweit 23.11.2026 | Weitere Jobs in weltweit Aktuelle Highlights Neu b…</p>
+            </article>
+            
+            <article class="job-card" data-cats="mediengestalter">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-mediengestalter">Mediengestalter Bild &amp; Ton</span></div>
+                <time class="job-date">21.12.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.arbeitsagentur.de/jobsuche/jobdetail/13270-2026-00010350-1-S" target="_blank" rel="noopener">Bürosachbearbeitung Medien für Bild und Ton (m/w/d)</a>
+              </h3>
+              <div class="job-meta">Bundeswehr Standort · Ingolstadt, Donau <span class="job-src">· via Bundesagentur für Arbeit</span></div>
+              <p class="job-desc">Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: Bundeswehr Standort | Ort: Ingolstadt, Donau | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit</p>
+            </article>
+            
+            <article class="job-card" data-cats="mediengestalter">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-mediengestalter">Mediengestalter Bild &amp; Ton</span></div>
+                <time class="job-date">15.12.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.arbeitsagentur.de/jobsuche/jobdetail/12518-45FT20-ZSC-S" target="_blank" rel="noopener">Bildmischer / Bildregisseur (m/w/d)</a>
+              </h3>
+              <div class="job-meta">AIDA Cruises · Rostock <span class="job-src">· via Bundesagentur für Arbeit</span></div>
+              <p class="job-desc">Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: AIDA Cruises | Ort: Rostock | Art: ARBEIT | Vertrag: KEINE_ANGABE | Arbeitszeit: Vollzeit</p>
+            </article>
+            
+            <article class="job-card" data-cats="camera_operator">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-camera_operator">Kamera Operator / DoP</span></div>
+                <time class="job-date">15.12.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1004161132-S" target="_blank" rel="noopener">Freelancer Videograf (m/w/d) für Recruitingvideos</a>
+              </h3>
+              <div class="job-meta">TVG Telefonbuch-undVerzeichnis verlag GmbH &amp; Co. KG · Frankfurt am Main, Saarbrücken <span class="job-src">· via Bundesagentur für Arbeit</span></div>
+              <p class="job-desc">Beruf: Kameramann/-frau | Arbeitgeber: TVG Telefonbuch-undVerzeichnis verlag GmbH &amp; Co. KG | Ort: Frankfurt am Main, Saarbrücken | Art: SELBSTAENDIGKEIT | Vertrag: KEINE_ANGABE</p>
+            </article>
+            
+            <article class="job-card" data-cats="camera_operator,ac">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-camera_operator">Kamera Operator / DoP</span><span class="tag tag-ac">1. AC / 2. AC / Kameraassistenz</span></div>
+                <time class="job-date">14.12.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://de.stagepool.com/kameramann/262708/kameramanndirector_of_photography_wmd_fur_kurzfilmproduktion_in_berlin_gesucht" target="_blank" rel="noopener">Kameramann/Director of Photography (w/m/d) für Kurzfilmproduktion in Berlin gesucht (vergütet)</a>
+              </h3>
+              <div class="job-meta">StagePool · Berlin <span class="job-src">· via StagePool, XING Jobs</span></div>
+              <p class="job-desc">Produktion sucht Kameramann oder Kamerafrau (auch 1.Kameramann, DV Kameramann, Kamera-Assistent und EB Kameramann) für Kurzfilmproduktion in Berlin gesucht in Berlin (Deutschland).</p>
+            </article>
+            
+            <article class="job-card" data-cats="mediengestalter">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-mediengestalter">Mediengestalter Bild &amp; Ton</span></div>
+                <time class="job-date">14.12.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1004155128-S" target="_blank" rel="noopener">KI Video Cutter und Creative (m/w/d)</a>
+              </h3>
+              <div class="job-meta">Q-Pet GmbH · Kümmersbruck <span class="job-src">· via Bundesagentur für Arbeit</span></div>
+              <p class="job-desc">Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: Q-Pet GmbH | Ort: Kümmersbruck | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit</p>
+            </article>
+            
+            <article class="job-card" data-cats="mediengestalter">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-mediengestalter">Mediengestalter Bild &amp; Ton</span></div>
+                <time class="job-date">10.12.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.kimeta.de/display-job/theater-junge-generation-einrichtung-der-landeshauptstadt-dresden/tonmeister-in-medientechniker-in-fuer-bild-und-ton-fuer-die-arbeitsbereiche-ton-und-digitale-veranstaltungsprojekte/997402809.html" target="_blank" rel="noopener">Tonmeister*in / Medientechniker*in für Bild und Ton für die Arbeitsbereiche Ton und digitale Veranstaltungsprojekte</a>
+              </h3>
+              <div class="job-meta">theater junge generation - Einrichtung der Landeshauptstadt Dresden · Bühne <span class="job-src">· via Kimeta</span></div>
+              <p class="job-desc">August 2027 die NV-Bühne-Stelle Tonmeister*in / Medientechniker*in für Bild und Ton für die Arbeitsbereiche Ton und digitale Veranstaltungsprojektein Vollzeit neu zu besetzen.Das tjg.ist das Kinder- und Jugendtheater der Stadt Dresden und e…</p>
+            </article>
+            
+            <article class="job-card" data-cats="mediengestalter">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-mediengestalter">Mediengestalter Bild &amp; Ton</span></div>
+                <time class="job-date">08.12.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.kimeta.de/display-job/ufa-show-factual-gmbh/mediengestalter-in-bild-ton-all-genders/997200984.html" target="_blank" rel="noopener">Mediengestalter:in Bild &amp; Ton (all genders)</a>
+              </h3>
+              <div class="job-meta">UFA SHOW &amp; FACTUAL · Köln <span class="job-src">· via Kimeta</span></div>
+              <p class="job-desc">Mediengestalter:in Bild &amp; Ton (all genders) bei UFA SHOW &amp; FACTUAL - DWDL.jobs UFA SHOW &amp; FACTUAL sucht Mediengestalter:in Bild &amp; Ton (all genders) Köln 08.12.2026 | Weitere Jobs in Köln Aktuelle Highlights Neu bei DWDL.jobs Newsletter Mit …</p>
+            </article>
+            
+            <article class="job-card" data-cats="mediengestalter">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-mediengestalter">Mediengestalter Bild &amp; Ton</span></div>
+                <time class="job-date">08.12.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.kimeta.de/display-job/grundy-ufa-tv-produktions-gmbh/mediengestalter-in-bild-ton-all-genders-koeln/997201525.html" target="_blank" rel="noopener">Mediengestalter:in Bild &amp; Ton (all genders) / Köln</a>
+              </h3>
+              <div class="job-meta">UFA GmbH Abteilung Kommunikation · Köln <span class="job-src">· via Kimeta</span></div>
+              <p class="job-desc">Wir freuen uns auf deine Bewerbung inklusive Portfolio bzw.aussagekräftiger Arbeitsproben. Deine Aufgaben Schwerpunkt in der visuellen Gestaltung von Präsentationen und Trailern Interesse an konzeptionellen und inhaltlichen Themen Gestaltun…</p>
+            </article>
+            
+            <article class="job-card" data-cats="mediengestalter">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-mediengestalter">Mediengestalter Bild &amp; Ton</span></div>
+                <time class="job-date">08.12.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1004126652-S" target="_blank" rel="noopener">Technische:r Mitarbeiter:in Bereich Film (m/w/d)</a>
+              </h3>
+              <div class="job-meta">HMS Hamburg Media School GmbH · Hamburg <span class="job-src">· via Bundesagentur für Arbeit</span></div>
+              <p class="job-desc">Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: HMS Hamburg Media School GmbH | Ort: Hamburg | Art: ARBEIT | Vertrag: BEFRISTET | Arbeitszeit: Vollzeit</p>
+            </article>
+            
+            <article class="job-card" data-cats="mediengestalter,camera_operator">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-mediengestalter">Mediengestalter Bild &amp; Ton</span><span class="tag tag-camera_operator">Kamera Operator / DoP</span></div>
+                <time class="job-date">07.12.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.arbeitsagentur.de/jobsuche/jobdetail/12117-YF-54967-YF-S" target="_blank" rel="noopener">Videograf / Mediengestalter Bild &amp; Ton (m/w/d)</a>
+              </h3>
+              <div class="job-meta">buttinette Textil-Versandhaus GmbH · Wertingen <span class="job-src">· via Kimeta, Bundesagentur für Arbeit, XING Jobs</span></div>
+              <p class="job-desc">Videograf / Mediengestalter Bild &amp; Ton (m/w/d) Aufgaben Umsetzung und professionelle Nachbearbeitung von Videoinhalten, einschließlich Videoschnitt, Animation, Farbkorrektur, Sound- und Grafikdesign für verschie­denste Kanäle Planung und Ko…</p>
+            </article>
+            
+            <article class="job-card" data-cats="mediengestalter">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-mediengestalter">Mediengestalter Bild &amp; Ton</span></div>
+                <time class="job-date">02.12.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.arbeitsagentur.de/jobsuche/jobdetail/15138-0069122062-S" target="_blank" rel="noopener">Grafik- und Mediengestalter (m/w/d) - MedienHUS</a>
+              </h3>
+              <div class="job-meta">NGD Norddeutsche Gesellschaft für Diakonie e. V. · Husum, Nordsee <span class="job-src">· via Bundesagentur für Arbeit</span></div>
+              <p class="job-desc">Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: NGD Norddeutsche Gesellschaft für Diakonie e. V. | Ort: Husum, Nordsee | Art: ARBEIT | Vertrag: KEINE_ANGABE | Arbeitszeit: Vollzeit</p>
+            </article>
+            
+            <article class="job-card" data-cats="mediengestalter">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-mediengestalter">Mediengestalter Bild &amp; Ton</span></div>
+                <time class="job-date">30.11.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.arbeitsagentur.de/jobsuche/jobdetail/20888-526-S" target="_blank" rel="noopener">Mediengestalter Bild &amp; Ton (Mensch)</a>
+              </h3>
+              <div class="job-meta">Karls Markt OHG · Rövershagen <span class="job-src">· via Bundesagentur für Arbeit</span></div>
+              <p class="job-desc">Beruf: Mediengestalter/in - Digital-/Printmedien - Mediendesign | Arbeitgeber: Karls Markt OHG | Ort: Rövershagen | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit</p>
+            </article>
+            
+            <article class="job-card" data-cats="mediengestalter">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-mediengestalter">Mediengestalter Bild &amp; Ton</span></div>
+                <time class="job-date">23.11.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1004055502-S" target="_blank" rel="noopener">Mitarbeiter Social Media und Videoproduktion (m/w/d) – Quereinstieg willkommen</a>
+              </h3>
+              <div class="job-meta">Eichenstein SWS GmbH · Jüterbog <span class="job-src">· via Bundesagentur für Arbeit</span></div>
+              <p class="job-desc">Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: Eichenstein SWS GmbH | Ort: Jüterbog | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit, Teilzeit</p>
+            </article>
+            
+            <article class="job-card" data-cats="mediengestalter">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-mediengestalter">Mediengestalter Bild &amp; Ton</span></div>
+                <time class="job-date">20.11.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.kimeta.de/display-job/tv-ingolstadt-gmbh-co-kg/mediengestalterin-oder-mediengestalter-bild-und-ton-m-w-d/995475946.html" target="_blank" rel="noopener">Mediengestalterin oder Mediengestalter Bild und Ton (m/w/d)</a>
+              </h3>
+              <div class="job-meta">tv.ingolstadt GmbH &amp; Co. KG · Ingolstadt <span class="job-src">· via Kimeta</span></div>
+              
+            </article>
+            
+            <article class="job-card" data-cats="mediengestalter">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-mediengestalter">Mediengestalter Bild &amp; Ton</span></div>
+                <time class="job-date">18.11.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.arbeitsagentur.de/jobsuche/jobdetail/18989-984544989-S" target="_blank" rel="noopener">Mediengestalter Bild &amp; Ton (w/m/d)</a>
+              </h3>
+              <div class="job-meta">PricewaterhouseCoopers GmbH WPG · Frankfurt am Main <span class="job-src">· via Bundesagentur für Arbeit</span></div>
+              <p class="job-desc">Beruf: Büroassistent/in | Arbeitgeber: PricewaterhouseCoopers GmbH WPG | Ort: Frankfurt am Main | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit</p>
+            </article>
+            
+            <article class="job-card" data-cats="mediengestalter">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-mediengestalter">Mediengestalter Bild &amp; Ton</span></div>
+                <time class="job-date">18.11.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.arbeitsagentur.de/jobsuche/jobdetail/10000-1208717519-S" target="_blank" rel="noopener">Videograf:in / Video Producer (m/w/d)</a>
+              </h3>
+              <div class="job-meta">ConSense GmbH · Aachen <span class="job-src">· via Bundesagentur für Arbeit</span></div>
+              <p class="job-desc">Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: ConSense GmbH | Ort: Aachen | Art: ARBEIT | Vertrag: KEINE_ANGABE | Arbeitszeit: Vollzeit</p>
+            </article>
+            
+            <article class="job-card" data-cats="mediengestalter">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-mediengestalter">Mediengestalter Bild &amp; Ton</span></div>
+                <time class="job-date">18.11.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1004034628-S" target="_blank" rel="noopener">Postproduction Videoschnitte &amp; Grafik (m/w/d)</a>
+              </h3>
+              <div class="job-meta">Sidney R. Wolff Partner für Gemeinschaftsverpf · Bretzfeld <span class="job-src">· via Bundesagentur für Arbeit</span></div>
+              <p class="job-desc">Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: Sidney R. Wolff Partner für Gemeinschaftsverpf | Ort: Bretzfeld | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit</p>
+            </article>
+            
+            <article class="job-card" data-cats="mediengestalter">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-mediengestalter">Mediengestalter Bild &amp; Ton</span></div>
+                <time class="job-date">18.11.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1004034774-S" target="_blank" rel="noopener">Trainee Postproduction Videoschnitte &amp; Grafik (m/w/d)</a>
+              </h3>
+              <div class="job-meta">Sidney R. Wolff Partner für Gemeinschaftsverpf · Bretzfeld <span class="job-src">· via Bundesagentur für Arbeit</span></div>
+              <p class="job-desc">Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: Sidney R. Wolff Partner für Gemeinschaftsverpf | Ort: Bretzfeld | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit</p>
+            </article>
+            
+            <article class="job-card" data-cats="mediengestalter">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-mediengestalter">Mediengestalter Bild &amp; Ton</span></div>
+                <time class="job-date">18.11.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.arbeitsagentur.de/jobsuche/jobdetail/16341-3154058_4104410-S" target="_blank" rel="noopener">Digital Designer (m/w/d) Video &amp; Motion</a>
+              </h3>
+              <div class="job-meta">Hama GmbH &amp; Co KG · Monheim, Schwaben <span class="job-src">· via Bundesagentur für Arbeit</span></div>
+              <p class="job-desc">Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: Hama GmbH &amp; Co KG | Ort: Monheim, Schwaben | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit</p>
+            </article>
+            
+            <article class="job-card" data-cats="mediengestalter,camera_operator">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-mediengestalter">Mediengestalter Bild &amp; Ton</span><span class="tag tag-camera_operator">Kamera Operator / DoP</span></div>
+                <time class="job-date">17.11.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1004026931-S" target="_blank" rel="noopener">Videograf (m/w/d) – Produktion &amp; Postproduktion</a>
+              </h3>
+              <div class="job-meta">Fischkopp Films GmbH · Buchholz in der Nordheide <span class="job-src">· via Bundesagentur für Arbeit, Jobware</span></div>
+              <p class="job-desc">Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: Fischkopp Films GmbH | Ort: Buchholz in der Nordheide | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit, Homeoffice möglich</p>
+            </article>
+            
+            <article class="job-card" data-cats="mediengestalter">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-mediengestalter">Mediengestalter Bild &amp; Ton</span></div>
+                <time class="job-date">10.11.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://jobsearch.createyourowncareer.com/RTL/job/K%C3%B6ln-Mediengestalter-Bild-und-Ton-%28wmd%29-Hauptschaltraum-auf-Tagessatzbasis/1455648733" target="_blank" rel="noopener">Mediengestalter Bild und Ton (w/m/d) Hauptschaltraum auf Tagessatzbasis</a>
+              </h3>
+              <div class="job-meta">RTL Deutschland · Köln <span class="job-src">· via Kimeta, Bundesagentur für Arbeit, RTL / UFA Karriere</span></div>
+              <p class="job-desc">Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: RTL Deutschland GmbH | Art: ARBEIT | Vertrag: KEINE_ANGABE</p>
+            </article>
+            
+            <article class="job-card" data-cats="mediengestalter">
+              <div class="job-top">
+                <div class="tags"><span class="tag tag-mediengestalter">Mediengestalter Bild &amp; Ton</span></div>
+                <time class="job-date">09.11.2026</time>
+              </div>
+              <h3 class="job-title">
+                <a href="https://www.arbeitsagentur.de/jobsuche/jobdetail/10000-1208597358-S" target="_blank" rel="noopener">Senior Postproduction Manager (x/f/m)</a>
+              </h3>
+              <div class="job-meta">HelloFresh SE · Berlin <span class="job-src">· via Bundesagentur für Arbeit</span></div>
+              <p class="job-desc">Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: HelloFresh SE | Ort: Berlin | Art: ARBEIT | Vertrag: BEFRISTET | Arbeitszeit: Vollzeit</p>
+            </article>
+            
+      
+    </main>
+
+    <aside class="tip-box">
+      <strong>Branchen-Tipp für 1. AC (Focus Puller) &amp; 2. AC:</strong>
+      Viele kurzfristige Set-Buchungen in Deutschland laufen über geschlossene Netzwerke – vor allem
+      <a href="https://www.crew-united.com/de/jobs/" target="_blank" rel="noopener" style="color:var(--accent)">Crew United</a>
+      (Login erforderlich). Dieser RSS-Feed ergänzt Crew United optimal um alle öffentlich zugänglichen Film-, Broadcast-, TV- und Produktions-Jobbörsen.
+    </aside>
+  </div>
+
+  <script>
+    let activeCat = 'all';
+    function setCat(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilters();
+    }
+    function applyFilters() {
+      const q = (document.getElementById('searchBox').value || '').toLowerCase();
+      document.querySelectorAll('.job-card').forEach(card => {
+        const cats = (card.dataset.cats || '').split(',');
+        const catOk = activeCat === 'all' || cats.includes(activeCat);
+        const textOk = !q || card.textContent.toLowerCase().includes(q);
+        card.style.display = (catOk && textOk) ? '' : 'none';
+      });
+    }
+    function copyFeedUrl(filename, btn) {
+      const url = new URL(filename, window.location.href).href;
+      navigator.clipboard.writeText(url).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Kopiert ✓';
+        setTimeout(() => btn.textContent = orig, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
