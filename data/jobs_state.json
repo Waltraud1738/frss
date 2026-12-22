@@ -1,13 +1,31 @@
 {
-  "updated_at": "2026-12-22T12:15:22.581364+00:00",
-  "total_jobs": 33,
+  "updated_at": "2026-12-22T12:27:49.892596+00:00",
+  "total_jobs": 43,
   "sources": [
+    {
+      "name": "bavaria_film",
+      "label": "Bavaria Film",
+      "url": "https://www.bavaria-film.de/jobportal",
+      "fetched": 13,
+      "matched": 1,
+      "ok": true,
+      "error": ""
+    },
     {
       "name": "arbeitsagentur",
       "label": "Bundesagentur für Arbeit",
       "url": "https://www.arbeitsagentur.de/jobsuche/",
       "fetched": 101,
-      "matched": 27,
+      "matched": 28,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "constantin_film",
+      "label": "Constantin Film",
+      "url": "https://www.constantin.film/karriere/",
+      "fetched": 6,
+      "matched": 1,
       "ok": true,
       "error": ""
     },
@@ -30,11 +48,38 @@
       "error": ""
     },
     {
+      "name": "hr",
+      "label": "HR Karriere",
+      "url": "https://www.hr.de/karriere/alle-angebote/index.html",
+      "fetched": 2,
+      "matched": 0,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "jobs_ch",
+      "label": "jobs.ch",
+      "url": "https://www.jobs.ch/de/stellenangebote/",
+      "fetched": 81,
+      "matched": 0,
+      "ok": true,
+      "error": ""
+    },
+    {
       "name": "jobware",
       "label": "Jobware",
       "url": "https://www.jobware.de/",
       "fetched": 17,
       "matched": 5,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "karriere_at",
+      "label": "karriere.at",
+      "url": "https://www.karriere.at/",
+      "fetched": 17,
+      "matched": 0,
       "ok": true,
       "error": ""
     },
@@ -48,13 +93,40 @@
       "error": ""
     },
     {
+      "name": "linkedin_guest",
+      "label": "LinkedIn Jobs",
+      "url": "https://www.linkedin.com/jobs/",
+      "fetched": 39,
+      "matched": 2,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "ndr",
+      "label": "NDR Karriere",
+      "url": "https://jobs.ndr.de/Jobs/1?lang=ger&ContentOnly=",
+      "fetched": 0,
+      "matched": 0,
+      "ok": false,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "prosiebensat1",
+      "label": "ProSiebenSat.1 Karriere",
+      "url": "https://jobs.prosiebensat1.com/search/?q=&locale=de_DE",
+      "fetched": 28,
+      "matched": 0,
+      "ok": true,
+      "error": ""
+    },
+    {
       "name": "rtl_bertelsmann",
       "label": "RTL / UFA Karriere",
       "url": "https://jobsearch.createyourowncareer.com/RTL/",
-      "fetched": 51,
-      "matched": 1,
-      "ok": true,
-      "error": ""
+      "fetched": 0,
+      "matched": 0,
+      "ok": false,
+      "error": "<urlopen error timed out>; <urlopen error timed out>"
     },
     {
       "name": "slashcam",
@@ -75,31 +147,160 @@
       "error": ""
     },
     {
+      "name": "tvn_group",
+      "label": "TVN Group",
+      "url": "https://bewerbung.tvn.de/stellenangebote.html",
+      "fetched": 20,
+      "matched": 5,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "wdr",
+      "label": "WDR Karriere",
+      "url": "https://karriere.wdr.de/",
+      "fetched": 6,
+      "matched": 0,
+      "ok": true,
+      "error": ""
+    },
+    {
       "name": "xing",
       "label": "XING Jobs",
       "url": "https://www.xing.com/jobs",
       "fetched": 74,
-      "matched": 12,
+      "matched": 13,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "zdf",
+      "label": "ZDF Karriere",
+      "url": "https://jobs.zdf.de/search/?q=&locale=de_DE",
+      "fetched": 18,
+      "matched": 0,
       "ok": true,
       "error": ""
     }
   ],
   "jobs": [
     {
-      "job_id": "da35ec1b2978866a1a46",
-      "title": "Produktions-Assistenz / Set-Runner (m|w|d)",
-      "url": "https://www.xing.com/jobs/bremen-produktions-assistenz-set-runner-159837781",
+      "job_id": "9225302385308be8e1b8",
+      "title": "Postproduction Assistant / Operator (m/w/d)",
+      "url": "https://portal.recruiting-gruppe.de/8012-postproduction-assistant-operator-m-w-d/job.html",
+      "source": "Constantin Film",
+      "sources": [
+        "Constantin Film"
+      ],
+      "company": "Constantin Entertainment GmbH",
+      "location": "Ismaning bei München",
+      "description": "Direkt-Ausschreibung bei Constantin Entertainment GmbH (Ismaning bei München).",
+      "published_at": null,
+      "first_seen_at": "2026-12-22T12:26:43.475076+00:00",
+      "categories": [
+        "mediengestalter"
+      ]
+    },
+    {
+      "job_id": "795fe9c13f569d873ba3",
+      "title": "Freiberuflicher Kameramann in Köln (d/m/w)",
+      "url": "https://bewerbung.tvn.de/Freiberuflicher-Kameramann-in-Koeln-dmw-de-j4521.html",
+      "source": "TVN Group",
+      "sources": [
+        "TVN Group"
+      ],
+      "company": "TVN Group",
+      "location": "Köln",
+      "description": "Direkt-Ausschreibung der TVN Group (Broadcast, Live-TV, Kamera & Produktion).",
+      "published_at": null,
+      "first_seen_at": "2026-12-22T12:26:40.031469+00:00",
+      "categories": [
+        "camera_operator"
+      ]
+    },
+    {
+      "job_id": "3051dce62c2a5681bfdb",
+      "title": "Freiberuflicher Kameramann für News in Kiel (d/m/w)",
+      "url": "https://bewerbung.tvn.de/Freiberuflicher-Kameramann-fuer-News-in-Kiel-dmw-de-j4519.html",
+      "source": "TVN Group",
+      "sources": [
+        "TVN Group"
+      ],
+      "company": "TVN Group",
+      "location": "Kiel",
+      "description": "Direkt-Ausschreibung der TVN Group (Broadcast, Live-TV, Kamera & Produktion).",
+      "published_at": null,
+      "first_seen_at": "2026-12-22T12:26:40.031292+00:00",
+      "categories": [
+        "camera_operator"
+      ]
+    },
+    {
+      "job_id": "f9de51cfd1e148e91713",
+      "title": "Freiberuflicher Kameramann für News in Hannover (d/m/w)",
+      "url": "https://bewerbung.tvn.de/Freiberuflicher-Kameramann-fuer-News-in-Hannover-dmw-de-j4516.html",
+      "source": "TVN Group",
+      "sources": [
+        "TVN Group"
+      ],
+      "company": "TVN Group",
+      "location": "Hannover",
+      "description": "Direkt-Ausschreibung der TVN Group (Broadcast, Live-TV, Kamera & Produktion).",
+      "published_at": null,
+      "first_seen_at": "2026-12-22T12:26:40.031112+00:00",
+      "categories": [
+        "camera_operator"
+      ]
+    },
+    {
+      "job_id": "108a94d38d1534c97292",
+      "title": "Freiberuflicher Kameramann für News in Frankfurt (d/m/w)",
+      "url": "https://bewerbung.tvn.de/Freiberuflicher-Kameramann-fuer-News-in-Frankfurt-dmw-de-j4518.html",
+      "source": "TVN Group",
+      "sources": [
+        "TVN Group"
+      ],
+      "company": "TVN Group",
+      "location": "Frankfurt",
+      "description": "Direkt-Ausschreibung der TVN Group (Broadcast, Live-TV, Kamera & Produktion).",
+      "published_at": null,
+      "first_seen_at": "2026-12-22T12:26:40.030925+00:00",
+      "categories": [
+        "camera_operator"
+      ]
+    },
+    {
+      "job_id": "bf84aad5d5b8c35bd3e5",
+      "title": "Freiberuflicher Kameramann für News in Bremen (d/m/w)",
+      "url": "https://bewerbung.tvn.de/Freiberuflicher-Kameramann-fuer-News-in-Bremen-dmw-de-j4517.html",
+      "source": "TVN Group",
+      "sources": [
+        "TVN Group"
+      ],
+      "company": "TVN Group",
+      "location": "Bremen",
+      "description": "Direkt-Ausschreibung der TVN Group (Broadcast, Live-TV, Kamera & Produktion).",
+      "published_at": null,
+      "first_seen_at": "2026-12-22T12:26:40.030758+00:00",
+      "categories": [
+        "camera_operator"
+      ]
+    },
+    {
+      "job_id": "7336ed1141725d0784aa",
+      "title": "Visual Operator (m/w/d) - befristet für ein Jahr",
+      "url": "https://www.xing.com/jobs/ismaning-visual-operator-befristet-159775858",
       "source": "XING Jobs",
       "sources": [
         "XING Jobs"
       ],
-      "company": "Wiethe Content GmbH",
-      "location": "Bremen",
-      "description": "Vollzeit · 32.500 € · – · 42.000 €",
+      "company": "Home Shopping Europe GmbH",
+      "location": "Ismaning",
+      "description": "Vollzeit · 43.000 € · – · 54.000 €",
       "published_at": null,
-      "first_seen_at": "2026-12-22T12:09:38.219472+00:00",
+      "first_seen_at": "2026-12-22T12:26:36.165400+00:00",
       "categories": [
-        "ac"
+        "mediengestalter"
       ]
     },
     {
@@ -275,6 +476,24 @@
       ]
     },
     {
+      "job_id": "da35ec1b2978866a1a46",
+      "title": "Produktions-Assistenz / Set-Runner (m|w|d)",
+      "url": "https://de.linkedin.com/jobs/view/produktions-assistenz-set-runner-m-w-d-at-wiethe-content-gmbh-4505145913",
+      "source": "LinkedIn Jobs",
+      "sources": [
+        "LinkedIn Jobs",
+        "XING Jobs"
+      ],
+      "company": "Wiethe Content GmbH",
+      "location": "Bremen",
+      "description": "LinkedIn Stellenangebot bei Wiethe Content GmbH (Bremen).",
+      "published_at": "2026-12-22T00:00:00+00:00",
+      "first_seen_at": "2026-12-22T12:09:38.219472+00:00",
+      "categories": [
+        "ac"
+      ]
+    },
+    {
       "job_id": "b01706be2fb2c7da803e",
       "title": "Bürosachbearbeitung Medien für Bild und Ton (m/w/d)",
       "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/13270-2026-00010350-1-S",
@@ -287,6 +506,23 @@
       "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: Bundeswehr Standort | Ort: Ingolstadt, Donau | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit",
       "published_at": "2026-12-21T00:00:00+00:00",
       "first_seen_at": "2026-12-22T12:09:35.402125+00:00",
+      "categories": [
+        "mediengestalter"
+      ]
+    },
+    {
+      "job_id": "8ad9cf846b100f4a90e9",
+      "title": "Visual Operator (m/w/d) - befristet für ein Jahr",
+      "url": "https://de.linkedin.com/jobs/view/visual-operator-m-w-d-befristet-f%C3%BCr-ein-jahr-at-hse-home-shopping-europe-gmbh-4502118369",
+      "source": "LinkedIn Jobs",
+      "sources": [
+        "LinkedIn Jobs"
+      ],
+      "company": "HSE Home Shopping Europe GmbH",
+      "location": "Ismaning",
+      "description": "LinkedIn Stellenangebot bei HSE Home Shopping Europe GmbH (Ismaning).",
+      "published_at": "2026-12-16T00:00:00+00:00",
+      "first_seen_at": "2026-12-22T12:26:47.097613+00:00",
       "categories": [
         "mediengestalter"
       ]
@@ -467,6 +703,23 @@
       ]
     },
     {
+      "job_id": "16cc03a3ca27c7b4cff2",
+      "title": "EVS-Operator (w/m/d) in Vollzeit oder Teilzeit",
+      "url": "https://bavariafilm.pi-asp.de/bewerber-web?company=%2A-FIRMA-ID&lang=D#position,id=0a918962-a355-4a8c-9f96-bd89abd6af14,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
+      "source": "Bavaria Film",
+      "sources": [
+        "Bavaria Film"
+      ],
+      "company": "Bavaria Studios GmbH",
+      "location": "München",
+      "description": "Direkt-Ausschreibung im Jobportal der Bavaria Film Gruppe (Bavaria Studios GmbH).",
+      "published_at": "2026-12-01T07:00:00+00:00",
+      "first_seen_at": "2026-12-22T12:26:41.945642+00:00",
+      "categories": [
+        "mediengestalter"
+      ]
+    },
+    {
       "job_id": "f0de2489892f926fbd9e",
       "title": "Mediengestalter Bild & Ton (Mensch)",
       "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/20888-526-S",
@@ -598,6 +851,23 @@
       "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: Hama GmbH & Co KG | Ort: Monheim, Schwaben | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit",
       "published_at": "2026-11-18T00:00:00+00:00",
       "first_seen_at": "2026-12-22T12:09:35.402898+00:00",
+      "categories": [
+        "mediengestalter"
+      ]
+    },
+    {
+      "job_id": "c78dba6732036e63f976",
+      "title": "Ü-Wagenfahrer (m/w/d) Vollzeit",
+      "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10000-1208710748-S",
+      "source": "Bundesagentur für Arbeit",
+      "sources": [
+        "Bundesagentur für Arbeit"
+      ],
+      "company": "LIN. Media GmbH",
+      "location": "Langenhagen, Han",
+      "description": "Beruf: Produktionsfahrer/in (Film-, Fernsehproduktion) | Arbeitgeber: LIN. Media GmbH | Ort: Langenhagen, Han | Art: ARBEIT | Vertrag: KEINE_ANGABE | Arbeitszeit: Vollzeit",
+      "published_at": "2026-11-18T00:00:00+00:00",
+      "first_seen_at": "2026-12-22T12:26:40.276637+00:00",
       "categories": [
         "mediengestalter"
       ]
