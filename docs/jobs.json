@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-22T12:32:55.761126+00:00",
-  "total_jobs": 44,
+  "updated_at": "2026-12-22T12:40:13.022671+00:00",
+  "total_jobs": 48,
   "sources": [
     {
       "name": "bavaria_film",
@@ -15,7 +15,7 @@
       "name": "arbeitsagentur",
       "label": "Bundesagentur für Arbeit",
       "url": "https://www.arbeitsagentur.de/jobsuche/",
-      "fetched": 101,
+      "fetched": 103,
       "matched": 28,
       "ok": true,
       "error": ""
@@ -44,6 +44,15 @@
       "url": "https://www.film-tv-video.de/services/job-listing/",
       "fetched": 1,
       "matched": 0,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "freelancermap",
+      "label": "freelancermap",
+      "url": "https://www.freelancermap.de/projekte",
+      "fetched": 26,
+      "matched": 1,
       "ok": true,
       "error": ""
     },
@@ -96,8 +105,17 @@
       "name": "linkedin_guest",
       "label": "LinkedIn Jobs",
       "url": "https://www.linkedin.com/jobs/",
-      "fetched": 38,
-      "matched": 2,
+      "fetched": 32,
+      "matched": 0,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "ndr_freie",
+      "label": "NDR Freie Mitarbeit",
+      "url": "https://www.ndr.de/der_ndr/karriere/Jobboerse-fuer-freie-Mitarbeit,jobboerse-ndr-100.html",
+      "fetched": 2,
+      "matched": 0,
       "ok": true,
       "error": ""
     },
@@ -159,8 +177,8 @@
       "name": "xing",
       "label": "XING Jobs",
       "url": "https://www.xing.com/jobs",
-      "fetched": 74,
-      "matched": 13,
+      "fetched": 116,
+      "matched": 16,
       "ok": true,
       "error": ""
     },
@@ -176,6 +194,66 @@
   ],
   "jobs": [
     {
+      "title": "Video Kameramann oder Fotograf, bei Bedarf, als zusätzliche Hilfe gesucht.",
+      "url": "https://www.freelancermap.de/projekt/video-kameramann-oder-fotograf-bei-bedarf-als-zusaetzliche-hilfe-gesucht",
+      "company": "Alex Majewski Foto- und Videoproduktion",
+      "location": "Düsseldorf",
+      "description": "Freiberufliches Projekt über freelancermap.de.",
+      "categories": [
+        "camera_operator"
+      ],
+      "is_freelance": true,
+      "sources": [
+        "freelancermap"
+      ],
+      "effective_date": "2026-12-22T12:40:06.563403+00:00"
+    },
+    {
+      "title": "Videograf und Cutter - Freelance oder Angestellt",
+      "url": "https://www.xing.com/jobs/wuerzburg-videograf-cutter-freelance-angestellt-156942046",
+      "company": "VSL Media",
+      "location": "Würzburg",
+      "description": "Selbstständig · 2.200 € · – · 6.500 €",
+      "categories": [
+        "camera_operator"
+      ],
+      "is_freelance": true,
+      "sources": [
+        "XING Jobs"
+      ],
+      "effective_date": "2026-12-22T12:39:55.695717+00:00"
+    },
+    {
+      "title": "Videograf (m/w/d) Freelance",
+      "url": "https://www.xing.com/jobs/hamburg-videograf-freelance-159694806",
+      "company": "MWA Media Works Agency GmbH",
+      "location": "Hamburg",
+      "description": "Selbstständig",
+      "categories": [
+        "camera_operator"
+      ],
+      "is_freelance": true,
+      "sources": [
+        "XING Jobs"
+      ],
+      "effective_date": "2026-12-22T12:39:49.166577+00:00"
+    },
+    {
+      "title": "Foto- und Videograf (Nachrichten) (m/w/d)",
+      "url": "https://www.xing.com/jobs/darmstadt-foto-videograf-nachrichten-157238399",
+      "company": "5VISION GmbH",
+      "location": "Berlin",
+      "description": "Selbstständig",
+      "categories": [
+        "camera_operator"
+      ],
+      "is_freelance": true,
+      "sources": [
+        "XING Jobs"
+      ],
+      "effective_date": "2026-12-22T12:39:49.160513+00:00"
+    },
+    {
       "title": "DoP - Director of Photography Live TV Production (m/w/d)",
       "url": "https://www.xing.com/jobs/ismaning-dop-director-of-photography-live-tv-production-156675620",
       "company": "Home Shopping Europe GmbH",
@@ -184,6 +262,7 @@
       "categories": [
         "camera_operator"
       ],
+      "is_freelance": false,
       "sources": [
         "XING Jobs"
       ],
@@ -198,6 +277,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "XING Jobs"
       ],
@@ -212,6 +292,7 @@
       "categories": [
         "camera_operator"
       ],
+      "is_freelance": false,
       "sources": [
         "XING Jobs"
       ],
@@ -226,6 +307,7 @@
       "categories": [
         "camera_operator"
       ],
+      "is_freelance": false,
       "sources": [
         "XING Jobs"
       ],
@@ -240,6 +322,7 @@
       "categories": [
         "camera_operator"
       ],
+      "is_freelance": true,
       "sources": [
         "XING Jobs"
       ],
@@ -255,6 +338,7 @@
         "mediengestalter",
         "camera_operator"
       ],
+      "is_freelance": false,
       "sources": [
         "XING Jobs"
       ],
@@ -269,6 +353,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "XING Jobs"
       ],
@@ -283,6 +368,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "XING Jobs"
       ],
@@ -297,6 +383,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "XING Jobs"
       ],
@@ -311,6 +398,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "XING Jobs"
       ],
@@ -325,6 +413,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "Constantin Film"
       ],
@@ -339,6 +428,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "NDR Karriere"
       ],
@@ -353,6 +443,7 @@
       "categories": [
         "camera_operator"
       ],
+      "is_freelance": true,
       "sources": [
         "TVN Group"
       ],
@@ -367,6 +458,7 @@
       "categories": [
         "camera_operator"
       ],
+      "is_freelance": true,
       "sources": [
         "TVN Group"
       ],
@@ -381,6 +473,7 @@
       "categories": [
         "camera_operator"
       ],
+      "is_freelance": true,
       "sources": [
         "TVN Group"
       ],
@@ -395,6 +488,7 @@
       "categories": [
         "camera_operator"
       ],
+      "is_freelance": true,
       "sources": [
         "TVN Group"
       ],
@@ -409,6 +503,7 @@
       "categories": [
         "camera_operator"
       ],
+      "is_freelance": true,
       "sources": [
         "TVN Group"
       ],
@@ -423,6 +518,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "Bundesagentur für Arbeit",
         "Kimeta"
@@ -438,6 +534,7 @@
       "categories": [
         "ac"
       ],
+      "is_freelance": false,
       "sources": [
         "LinkedIn Jobs",
         "XING Jobs"
@@ -453,6 +550,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -467,6 +565,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "LinkedIn Jobs"
       ],
@@ -481,6 +580,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -495,6 +595,7 @@
       "categories": [
         "camera_operator"
       ],
+      "is_freelance": true,
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -509,6 +610,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -524,6 +626,7 @@
         "camera_operator",
         "ac"
       ],
+      "is_freelance": true,
       "sources": [
         "StagePool",
         "XING Jobs"
@@ -539,6 +642,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "Kimeta"
       ],
@@ -553,6 +657,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "Kimeta"
       ],
@@ -567,6 +672,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "Kimeta"
       ],
@@ -581,6 +687,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -596,6 +703,7 @@
         "mediengestalter",
         "camera_operator"
       ],
+      "is_freelance": false,
       "sources": [
         "Bundesagentur für Arbeit",
         "Kimeta",
@@ -612,6 +720,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -626,6 +735,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "Bavaria Film"
       ],
@@ -640,6 +750,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -654,6 +765,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -668,6 +780,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "Kimeta"
       ],
@@ -682,6 +795,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -696,6 +810,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -710,6 +825,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -724,6 +840,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -738,6 +855,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -752,6 +870,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -767,6 +886,7 @@
         "mediengestalter",
         "camera_operator"
       ],
+      "is_freelance": false,
       "sources": [
         "Bundesagentur für Arbeit",
         "Jobware"
@@ -782,6 +902,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": true,
       "sources": [
         "Bundesagentur für Arbeit",
         "Kimeta",
@@ -798,6 +919,7 @@
       "categories": [
         "mediengestalter"
       ],
+      "is_freelance": false,
       "sources": [
         "Bundesagentur für Arbeit"
       ],
