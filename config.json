@@ -8,8 +8,15 @@
     "max_age_days": 45
   },
   "filters": {
+    "enabled_roles": {
+      "mediengestalter": true,
+      "camera_operator": true,
+      "ac": true,
+      "custom": true
+    },
     "exclude_ausbildung_and_praktikum": true,
     "include_locations": [],
+    "custom_search_queries": [],
     "extra_include_keywords": [],
     "extra_exclude_keywords": []
   },

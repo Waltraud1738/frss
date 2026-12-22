@@ -87,6 +87,17 @@ class TestFilters(unittest.TestCase):
         self.assertIn("camera_operator", classify_job(j_ok, cfg))
         self.assertEqual(classify_job(j_no, cfg), [])
 
+    def test_enabled_roles_and_custom_queries(self) -> None:
+        cfg = dict(
+            DEFAULT_FILTER,
+            enabled_roles={"mediengestalter": False, "camera_operator": True, "ac": True, "custom": True},
+            custom_search_queries=["Steadicam", "DIT"],
+        )
+        j_mgbt = JobListing(title="Mediengestalter Bild & Ton (m/w/d)", url="https://example.com/m", source="Test")
+        j_custom = JobListing(title="DIT / Data Wrangler Spielfilm (m/w/d)", url="https://example.com/d", source="Test")
+        self.assertEqual(classify_job(j_mgbt, cfg), [])
+        self.assertEqual(classify_job(j_custom, cfg), ["custom"])
+
     def test_cross_source_deduplication(self) -> None:
         t1 = datetime(2026, 12, 20, 8, 0, tzinfo=timezone.utc)
         t2 = datetime(2026, 12, 21, 8, 0, tzinfo=timezone.utc)

@@ -138,32 +138,50 @@ def classify_job(job: JobListing, filter_cfg: dict) -> list[str]:
         if not any(loc in loc_haystack for loc in allowed_locations):
             return []
 
-    # 5. Match target categories
+    # 5. Match target categories (respecting enabled_roles toggles from config)
+    enabled_roles = filter_cfg.get("enabled_roles") or {}
+    role_on = lambda key: bool(enabled_roles.get(key, True))
+
     categories: list[str] = []
     title_has_domain_hint = bool(TITLE_DOMAIN_HINT_RE.search(title))
 
-    if any(p.search(title) for p in MEDIENGESTALTER_TITLE_PATTERNS) or (
-        title_has_domain_hint and any(p.search(body) for p in MEDIENGESTALTER_BODY_PATTERNS)
+    if role_on("mediengestalter") and (
+        any(p.search(title) for p in MEDIENGESTALTER_TITLE_PATTERNS)
+        or (title_has_domain_hint and any(p.search(body) for p in MEDIENGESTALTER_BODY_PATTERNS))
     ):
         categories.append("mediengestalter")
 
-    if any(p.search(title) for p in CAMERA_OPERATOR_TITLE_PATTERNS) or (
-        title_has_domain_hint
-        and any(p.search(body) for p in CAMERA_OPERATOR_BODY_PATTERNS)
-        and not re.search(r"vor\s+der\s+kamera|sicherheitstechnik|automotive|sensorik", combined, re.I)
+    if role_on("camera_operator") and (
+        any(p.search(title) for p in CAMERA_OPERATOR_TITLE_PATTERNS)
+        or (
+            title_has_domain_hint
+            and any(p.search(body) for p in CAMERA_OPERATOR_BODY_PATTERNS)
+            and not re.search(r"vor\s+der\s+kamera|sicherheitstechnik|automotive|sensorik", combined, re.I)
+        )
     ):
         categories.append("camera_operator")
 
-    if any(p.search(title) for p in AC_TITLE_PATTERNS) or (
-        title_has_domain_hint and any(p.search(body) for p in AC_BODY_PATTERNS)
+    if role_on("ac") and (
+        any(p.search(title) for p in AC_TITLE_PATTERNS)
+        or (title_has_domain_hint and any(p.search(body) for p in AC_BODY_PATTERNS))
     ):
         categories.append("ac")
 
-    # 6. User-configured extra include keywords (matches as camera_operator if none matched)
-    if not categories:
-        for kw in filter_cfg.get("extra_include_keywords", []):
-            if kw and kw.lower() in combined.lower():
-                categories.append("camera_operator")
+    # 6. User-configured custom search queries & extra include keywords
+    if role_on("custom"):
+        custom_terms = [
+            kw.strip()
+            for kw in (
+                list(filter_cfg.get("custom_search_queries") or [])
+                + list(filter_cfg.get("extra_include_keywords") or [])
+            )
+            if kw and kw.strip()
+        ]
+        for kw in custom_terms:
+            # Match whole-word / case-insensitive in title (or exact phrase in description)
+            pat = re.compile(r"(?<!\w)" + re.escape(kw) + r"(?!\w)", re.I)
+            if pat.search(title) or (len(kw) >= 4 and pat.search(body)):
+                categories.append("custom")
                 break
 
     return categories

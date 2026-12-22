@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from html import escape
+import json
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -177,6 +178,29 @@ def write_all_feeds(
         build_time=now,
     )
     (output_dir / "index.html").write_text(html, encoding="utf-8")
+
+    # Lightweight JSON snapshot for live filter previews on settings.html
+    snapshot = {
+        "updated_at": now.isoformat(),
+        "total_jobs": len(jobs),
+        "sources": [s.to_dict() for s in source_stats],
+        "jobs": [
+            {
+                "title": j.title,
+                "url": j.url,
+                "company": j.company,
+                "location": j.location,
+                "description": j.description[:280],
+                "categories": j.categories,
+                "sources": j.sources,
+                "effective_date": j.effective_date.isoformat(),
+            }
+            for j in jobs[:max_items]
+        ],
+    }
+    (output_dir / "jobs.json").write_text(
+        json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
     return counts
 
 
@@ -258,6 +282,7 @@ def build_dashboard_html(
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>{title}</title>
   <link rel="alternate" type="application/rss+xml" title="{title}" href="feed.xml" />
   <style>
@@ -468,6 +493,32 @@ def build_dashboard_html(
     .tag-mediengestalter {{ background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }}
     .tag-camera_operator {{ background: rgba(245, 158, 11, 0.16); color: #fcd34d; }}
     .tag-ac {{ background: rgba(52, 211, 153, 0.16); color: #6ee7b7; }}
+    .tag-custom {{ background: rgba(192, 132, 252, 0.16); color: #d8b4fe; }}
+    .header-row {{
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }}
+    .btn-settings {{
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.95rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }}
+    .btn-settings:hover {{
+      border-color: var(--accent);
+      color: var(--accent);
+    }}
     .job-date {{ font-size: 0.8rem; color: var(--muted); }}
     .job-title {{ margin: 0 0 0.25rem; font-size: 1.05rem; }}
     .job-title a {{ color: var(--text); text-decoration: none; }}
@@ -491,9 +542,14 @@ def build_dashboard_html(
 <body>
   <div class="wrap">
     <header>
-      <h1>🎬 {title}</h1>
-      <p class="subtitle">Automatische Job-Suche (2× täglich via GitHub Actions) für Mediengestalter Bild &amp; Ton, Kamera Operator, 1. AC (Focus Puller) &amp; 2. AC.</p>
-      <span class="updated">Letztes Update: {escape(updated_str)} · {len(jobs)} aktive Stellen</span>
+      <div class="header-row">
+        <div>
+          <h1>🎬 {title}</h1>
+          <p class="subtitle">Automatische Job-Suche (2× täglich via GitHub Actions) für Mediengestalter Bild &amp; Ton, Kamera Operator, 1. AC (Focus Puller) &amp; 2. AC.</p>
+          <span class="updated">Letztes Update: {escape(updated_str)} · {len(jobs)} aktive Stellen</span>
+        </div>
+        <a class="btn-settings" href="settings.html">⚙️ Sucheinstellungen</a>
+      </div>
     </header>
 
     <section class="feed-grid">
@@ -510,6 +566,7 @@ def build_dashboard_html(
         <button class="tab" type="button" onclick="setCat('mediengestalter', this)">Mediengestalter Bild &amp; Ton</button>
         <button class="tab" type="button" onclick="setCat('camera_operator', this)">Kamera Operator / DoP</button>
         <button class="tab" type="button" onclick="setCat('ac', this)">1. AC / 2. AC</button>
+        <button class="tab" type="button" onclick="setCat('custom', this)">Eigene Suche</button>
       </div>
       <input class="search-input" type="search" id="searchBox" placeholder="Jobs filtern (Stadt, Firma, Rolle)..." oninput="applyFilters()" />
     </section>

@@ -27,6 +27,7 @@ ROLE_LABELS: dict[str, str] = {
     "mediengestalter": "Mediengestalter Bild & Ton",
     "camera_operator": "Kamera Operator / DoP",
     "ac": "1. AC / 2. AC / Kameraassistenz",
+    "custom": "Eigene Suche",
 }
 
 

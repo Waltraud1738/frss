@@ -1,0 +1,807 @@
+{
+  "updated_at": "2026-12-22T12:32:55.761126+00:00",
+  "total_jobs": 44,
+  "sources": [
+    {
+      "name": "bavaria_film",
+      "label": "Bavaria Film",
+      "url": "https://www.bavaria-film.de/jobportal",
+      "fetched": 13,
+      "matched": 1,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "arbeitsagentur",
+      "label": "Bundesagentur für Arbeit",
+      "url": "https://www.arbeitsagentur.de/jobsuche/",
+      "fetched": 101,
+      "matched": 28,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "constantin_film",
+      "label": "Constantin Film",
+      "url": "https://www.constantin.film/karriere/",
+      "fetched": 6,
+      "matched": 1,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "dasauge",
+      "label": "dasauge",
+      "url": "https://dasauge.de/jobs/",
+      "fetched": 150,
+      "matched": 0,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "film_tv_video",
+      "label": "film-tv-video.de",
+      "url": "https://www.film-tv-video.de/services/job-listing/",
+      "fetched": 1,
+      "matched": 0,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "hr",
+      "label": "HR Karriere",
+      "url": "https://www.hr.de/karriere/alle-angebote/index.html",
+      "fetched": 2,
+      "matched": 0,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "jobs_ch",
+      "label": "jobs.ch",
+      "url": "https://www.jobs.ch/de/stellenangebote/",
+      "fetched": 82,
+      "matched": 0,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "jobware",
+      "label": "Jobware",
+      "url": "https://www.jobware.de/",
+      "fetched": 17,
+      "matched": 5,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "karriere_at",
+      "label": "karriere.at",
+      "url": "https://www.karriere.at/",
+      "fetched": 17,
+      "matched": 0,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "kimeta",
+      "label": "Kimeta",
+      "url": "https://www.kimeta.de/",
+      "fetched": 18,
+      "matched": 10,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "linkedin_guest",
+      "label": "LinkedIn Jobs",
+      "url": "https://www.linkedin.com/jobs/",
+      "fetched": 38,
+      "matched": 2,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "prosiebensat1",
+      "label": "ProSiebenSat.1 Karriere",
+      "url": "https://jobs.prosiebensat1.com/search/?q=&locale=de_DE",
+      "fetched": 28,
+      "matched": 0,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "rtl_bertelsmann",
+      "label": "RTL / UFA Karriere",
+      "url": "https://jobsearch.createyourowncareer.com/RTL/",
+      "fetched": 51,
+      "matched": 1,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "slashcam",
+      "label": "slashCAM Forum",
+      "url": "https://www.slashcam.de/forum/viewforum.php?f=50",
+      "fetched": 34,
+      "matched": 10,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "stagepool",
+      "label": "StagePool",
+      "url": "https://de.stagepool.com/jobs",
+      "fetched": 100,
+      "matched": 1,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "tvn_group",
+      "label": "TVN Group",
+      "url": "https://bewerbung.tvn.de/stellenangebote.html",
+      "fetched": 20,
+      "matched": 5,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "wdr",
+      "label": "WDR Karriere",
+      "url": "https://karriere.wdr.de/",
+      "fetched": 6,
+      "matched": 0,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "xing",
+      "label": "XING Jobs",
+      "url": "https://www.xing.com/jobs",
+      "fetched": 74,
+      "matched": 13,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "zdf",
+      "label": "ZDF Karriere",
+      "url": "https://jobs.zdf.de/search/?q=&locale=de_DE",
+      "fetched": 18,
+      "matched": 0,
+      "ok": true,
+      "error": ""
+    }
+  ],
+  "jobs": [
+    {
+      "title": "DoP - Director of Photography Live TV Production (m/w/d)",
+      "url": "https://www.xing.com/jobs/ismaning-dop-director-of-photography-live-tv-production-156675620",
+      "company": "Home Shopping Europe GmbH",
+      "location": "Ismaning",
+      "description": "Vollzeit",
+      "categories": [
+        "camera_operator"
+      ],
+      "sources": [
+        "XING Jobs"
+      ],
+      "effective_date": "2026-12-22T12:25:25.626267+00:00"
+    },
+    {
+      "title": "Visual Operator (m/w/d) - befristet für ein Jahr",
+      "url": "https://www.xing.com/jobs/ismaning-visual-operator-befristet-159775858",
+      "company": "Home Shopping Europe GmbH",
+      "location": "Ismaning",
+      "description": "Vollzeit · 43.000 € · – · 54.000 €",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "XING Jobs"
+      ],
+      "effective_date": "2026-12-22T12:25:24.390436+00:00"
+    },
+    {
+      "title": "Camera Operator / AI Creative Producer (m/w/d)",
+      "url": "https://www.xing.com/jobs/baesweiler-ai-video-creative-producer-158138685",
+      "company": "ULTRAVIEW AG",
+      "location": "Baesweiler",
+      "description": "Vollzeit · 41.500 € · – · 56.000 €",
+      "categories": [
+        "camera_operator"
+      ],
+      "sources": [
+        "XING Jobs"
+      ],
+      "effective_date": "2026-12-22T12:25:24.378890+00:00"
+    },
+    {
+      "title": "Kameramann / Kamerafrau (m/w/d) in Teilzeit",
+      "url": "https://www.xing.com/jobs/greifswald-kameramann-kamerafrau-teilzeit-158470743",
+      "company": "VisionBaltic UG (haftungsbeschränkt)",
+      "location": "Greifswald",
+      "description": "Teilzeit · 29.500 € · – · 42.000 €",
+      "categories": [
+        "camera_operator"
+      ],
+      "sources": [
+        "XING Jobs"
+      ],
+      "effective_date": "2026-12-22T12:25:24.377860+00:00"
+    },
+    {
+      "title": "Videooperator / Videooperatorin (m/w/d) Musicalproduktion (Vollzeit / Teilzeit / freiberuflich)",
+      "url": "https://www.xing.com/jobs/koeln-videooperator-videooperatorin-musicalproduktion-vollzeit-teilzeit-freiberuflich-158852750",
+      "company": "apiro Stage gemeinnützige GmbH",
+      "location": "Köln",
+      "description": "Vollzeit · 36.000 € · – · 48.000 €",
+      "categories": [
+        "camera_operator"
+      ],
+      "sources": [
+        "XING Jobs"
+      ],
+      "effective_date": "2026-12-22T12:25:24.373455+00:00"
+    },
+    {
+      "title": "Mediengestalter Bild + Ton / Kameramann / Cutter & für Videoproduktion / Content Creator",
+      "url": "https://www.xing.com/jobs/nauen-mediengestalter-bild-ton-kameramann-cutter-videoproduktion-149508541",
+      "company": "Tier- und Naturschutzbund Berlin-Brandenburg e.V. - Tierlebenshof Nauen",
+      "location": "Nauen",
+      "description": "Vollzeit · 3.000 € · – · 5.000 €",
+      "categories": [
+        "mediengestalter",
+        "camera_operator"
+      ],
+      "sources": [
+        "XING Jobs"
+      ],
+      "effective_date": "2026-12-22T12:25:23.797813+00:00"
+    },
+    {
+      "title": "Mediengestalter/-in Bild und Ton - Vollzeit (m/w/d)",
+      "url": "https://www.xing.com/jobs/stuttgart-mediengestalter-bild-ton-vollzeit-157507339",
+      "company": "Social Media Schwaben GmbH",
+      "location": "Stuttgart",
+      "description": "Vollzeit · 34.000 € · – · 45.500 €",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "XING Jobs"
+      ],
+      "effective_date": "2026-12-22T12:25:23.793822+00:00"
+    },
+    {
+      "title": "Mediengestalter Bild und Ton (m/w/d)",
+      "url": "https://www.xing.com/jobs/berlin-mediengestalter-bild-ton-159719083",
+      "company": "Heizmüller GmbH",
+      "location": "Berlin",
+      "description": "Vollzeit · 35.000 € · – · 56.000 €",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "XING Jobs"
+      ],
+      "effective_date": "2026-12-22T12:25:23.790467+00:00"
+    },
+    {
+      "title": "Mediengestalter / Mediengestalterin (w/m/d) in der Abteilung Produktions- und Sendestudios in Baden-Baden",
+      "url": "https://www.xing.com/jobs/baden-mediengestalter-mediengestalterin-abteilung-produktions-sendestudios-baden-159765094",
+      "company": "SWR Südwestrundfunk",
+      "location": "Baden-Baden",
+      "description": "Vollzeit · 45.000 € · – · 56.000 €",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "XING Jobs"
+      ],
+      "effective_date": "2026-12-22T12:25:23.788864+00:00"
+    },
+    {
+      "title": "Mediengestalter*in Bild und Ton",
+      "url": "https://www.xing.com/jobs/kabelsketal-mediengestalter-bild-ton-157706161",
+      "company": "Dögel GmbH",
+      "location": "Kabelsketal",
+      "description": "Vollzeit · 38.000 € · – · 47.000 €",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "XING Jobs"
+      ],
+      "effective_date": "2026-12-22T12:25:23.788213+00:00"
+    },
+    {
+      "title": "Postproduction Assistant / Operator (m/w/d)",
+      "url": "https://portal.recruiting-gruppe.de/8012-postproduction-assistant-operator-m-w-d/job.html",
+      "company": "Constantin Entertainment GmbH",
+      "location": "Ismaning bei München",
+      "description": "Direkt-Ausschreibung bei Constantin Entertainment GmbH (Ismaning bei München).",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "Constantin Film"
+      ],
+      "effective_date": "2026-12-22T12:25:23.761544+00:00"
+    },
+    {
+      "title": "Ü-Wagenleiter*in",
+      "url": "https://jobs.ndr.de/Vacancies/3351/Description/1",
+      "company": "NDR (Norddeutscher Rundfunk)",
+      "location": "Hamburg",
+      "description": "Bringe als Ü-Wagenleiter*in modernste Produktionstechnik, unterschiedliche Teams und spannende Außenübertragungen erfolgreich zusammen. Mit unseren crossmedialen Ü-Wagen setzt Du Produktionen für den NDR und die ARD um – von Norddeutschland bis weit darüber hinaus.",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "NDR Karriere"
+      ],
+      "effective_date": "2026-12-22T12:25:23.088115+00:00"
+    },
+    {
+      "title": "Freiberuflicher Kameramann in Köln (d/m/w)",
+      "url": "https://bewerbung.tvn.de/Freiberuflicher-Kameramann-in-Koeln-dmw-de-j4521.html",
+      "company": "TVN Group",
+      "location": "Köln",
+      "description": "Direkt-Ausschreibung der TVN Group (Broadcast, Live-TV, Kamera & Produktion).",
+      "categories": [
+        "camera_operator"
+      ],
+      "sources": [
+        "TVN Group"
+      ],
+      "effective_date": "2026-12-22T12:25:22.061368+00:00"
+    },
+    {
+      "title": "Freiberuflicher Kameramann für News in Kiel (d/m/w)",
+      "url": "https://bewerbung.tvn.de/Freiberuflicher-Kameramann-fuer-News-in-Kiel-dmw-de-j4519.html",
+      "company": "TVN Group",
+      "location": "Kiel",
+      "description": "Direkt-Ausschreibung der TVN Group (Broadcast, Live-TV, Kamera & Produktion).",
+      "categories": [
+        "camera_operator"
+      ],
+      "sources": [
+        "TVN Group"
+      ],
+      "effective_date": "2026-12-22T12:25:22.061054+00:00"
+    },
+    {
+      "title": "Freiberuflicher Kameramann für News in Hannover (d/m/w)",
+      "url": "https://bewerbung.tvn.de/Freiberuflicher-Kameramann-fuer-News-in-Hannover-dmw-de-j4516.html",
+      "company": "TVN Group",
+      "location": "Hannover",
+      "description": "Direkt-Ausschreibung der TVN Group (Broadcast, Live-TV, Kamera & Produktion).",
+      "categories": [
+        "camera_operator"
+      ],
+      "sources": [
+        "TVN Group"
+      ],
+      "effective_date": "2026-12-22T12:25:22.060738+00:00"
+    },
+    {
+      "title": "Freiberuflicher Kameramann für News in Frankfurt (d/m/w)",
+      "url": "https://bewerbung.tvn.de/Freiberuflicher-Kameramann-fuer-News-in-Frankfurt-dmw-de-j4518.html",
+      "company": "TVN Group",
+      "location": "Frankfurt",
+      "description": "Direkt-Ausschreibung der TVN Group (Broadcast, Live-TV, Kamera & Produktion).",
+      "categories": [
+        "camera_operator"
+      ],
+      "sources": [
+        "TVN Group"
+      ],
+      "effective_date": "2026-12-22T12:25:22.060421+00:00"
+    },
+    {
+      "title": "Freiberuflicher Kameramann für News in Bremen (d/m/w)",
+      "url": "https://bewerbung.tvn.de/Freiberuflicher-Kameramann-fuer-News-in-Bremen-dmw-de-j4517.html",
+      "company": "TVN Group",
+      "location": "Bremen",
+      "description": "Direkt-Ausschreibung der TVN Group (Broadcast, Live-TV, Kamera & Produktion).",
+      "categories": [
+        "camera_operator"
+      ],
+      "sources": [
+        "TVN Group"
+      ],
+      "effective_date": "2026-12-22T12:25:22.060102+00:00"
+    },
+    {
+      "title": "Mediengestalter Bild & Ton / 2nd Broadcast Operator (m/w/d)",
+      "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/12518-BNU181-XVI-S",
+      "company": "AIDA Cruises",
+      "location": "18055 Rostock",
+      "description": "Mediengestalter Bild & Ton / 2nd Broadcast Operator (m/w/d) bei AIDA Cruises - DWDL.jobs AIDA Cruises sucht Mediengestalter Bild & Ton / 2nd Broadcast Operator (m/w/d) weltweit 23.11.2026 | Weitere Jobs in weltweit Aktuelle Highlights Neu bei DWDL.jobs Newsletter Mit den Newslett",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "Bundesagentur für Arbeit",
+        "Kimeta"
+      ],
+      "effective_date": "2026-12-22T12:25:21.106568+00:00"
+    },
+    {
+      "title": "Produktions-Assistenz / Set-Runner (m|w|d)",
+      "url": "https://de.linkedin.com/jobs/view/produktions-assistenz-set-runner-m-w-d-at-wiethe-content-gmbh-4505145913",
+      "company": "Wiethe Content GmbH",
+      "location": "Bremen",
+      "description": "LinkedIn Stellenangebot bei Wiethe Content GmbH (Bremen).",
+      "categories": [
+        "ac"
+      ],
+      "sources": [
+        "LinkedIn Jobs",
+        "XING Jobs"
+      ],
+      "effective_date": "2026-12-22T00:00:00+00:00"
+    },
+    {
+      "title": "Bürosachbearbeitung Medien für Bild und Ton (m/w/d)",
+      "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/13270-2026-00010350-1-S",
+      "company": "Bundeswehr Standort",
+      "location": "Ingolstadt, Donau",
+      "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: Bundeswehr Standort | Ort: Ingolstadt, Donau | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "Bundesagentur für Arbeit"
+      ],
+      "effective_date": "2026-12-21T00:00:00+00:00"
+    },
+    {
+      "title": "Visual Operator (m/w/d) - befristet für ein Jahr",
+      "url": "https://de.linkedin.com/jobs/view/visual-operator-m-w-d-befristet-f%C3%BCr-ein-jahr-at-hse-home-shopping-europe-gmbh-4502118369",
+      "company": "HSE Home Shopping Europe GmbH",
+      "location": "Ismaning",
+      "description": "LinkedIn Stellenangebot bei HSE Home Shopping Europe GmbH (Ismaning).",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "LinkedIn Jobs"
+      ],
+      "effective_date": "2026-12-16T00:00:00+00:00"
+    },
+    {
+      "title": "Bildmischer / Bildregisseur (m/w/d)",
+      "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/12518-45FT20-ZSC-S",
+      "company": "AIDA Cruises",
+      "location": "Rostock",
+      "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: AIDA Cruises | Ort: Rostock | Art: ARBEIT | Vertrag: KEINE_ANGABE | Arbeitszeit: Vollzeit",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "Bundesagentur für Arbeit"
+      ],
+      "effective_date": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "title": "Freelancer Videograf (m/w/d) für Recruitingvideos",
+      "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1004161132-S",
+      "company": "TVG Telefonbuch-undVerzeichnis verlag GmbH & Co. KG",
+      "location": "Frankfurt am Main, Saarbrücken",
+      "description": "Beruf: Kameramann/-frau | Arbeitgeber: TVG Telefonbuch-undVerzeichnis verlag GmbH & Co. KG | Ort: Frankfurt am Main, Saarbrücken | Art: SELBSTAENDIGKEIT | Vertrag: KEINE_ANGABE",
+      "categories": [
+        "camera_operator"
+      ],
+      "sources": [
+        "Bundesagentur für Arbeit"
+      ],
+      "effective_date": "2026-12-15T00:00:00+00:00"
+    },
+    {
+      "title": "KI Video Cutter und Creative (m/w/d)",
+      "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1004155128-S",
+      "company": "Q-Pet GmbH",
+      "location": "Kümmersbruck",
+      "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: Q-Pet GmbH | Ort: Kümmersbruck | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "Bundesagentur für Arbeit"
+      ],
+      "effective_date": "2026-12-14T00:00:00+00:00"
+    },
+    {
+      "title": "Kameramann/Director of Photography (w/m/d) für Kurzfilmproduktion in Berlin gesucht (vergütet)",
+      "url": "https://de.stagepool.com/kameramann/262708/kameramanndirector_of_photography_wmd_fur_kurzfilmproduktion_in_berlin_gesucht",
+      "company": "StagePool",
+      "location": "Berlin",
+      "description": "Produktion sucht Kameramann oder Kamerafrau (auch 1.Kameramann, DV Kameramann, Kamera-Assistent und EB Kameramann) für Kurzfilmproduktion in Berlin gesucht in Berlin (Deutschland).",
+      "categories": [
+        "camera_operator",
+        "ac"
+      ],
+      "sources": [
+        "StagePool",
+        "XING Jobs"
+      ],
+      "effective_date": "2026-12-14T00:00:00+00:00"
+    },
+    {
+      "title": "Tonmeister*in / Medientechniker*in für Bild und Ton für die Arbeitsbereiche Ton und digitale Veranstaltungsprojekte",
+      "url": "https://www.kimeta.de/display-job/theater-junge-generation-einrichtung-der-landeshauptstadt-dresden/tonmeister-in-medientechniker-in-fuer-bild-und-ton-fuer-die-arbeitsbereiche-ton-und-digitale-veranstaltungsprojekte/997402809.html",
+      "company": "theater junge generation - Einrichtung der Landeshauptstadt Dresden",
+      "location": "Bühne",
+      "description": "August 2027 die NV-Bühne-Stelle Tonmeister*in / Medientechniker*in für Bild und Ton für die Arbeitsbereiche Ton und digitale Veranstaltungsprojektein Vollzeit neu zu besetzen.Das tjg.ist das Kinder- und Jugendtheater der Stadt Dresden und eines der ältesten und größten im deutsch",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "Kimeta"
+      ],
+      "effective_date": "2026-12-10T12:00:00+00:00"
+    },
+    {
+      "title": "Mediengestalter:in Bild & Ton (all genders)",
+      "url": "https://www.kimeta.de/display-job/ufa-show-factual-gmbh/mediengestalter-in-bild-ton-all-genders/997200984.html",
+      "company": "UFA SHOW & FACTUAL",
+      "location": "Köln",
+      "description": "Mediengestalter:in Bild & Ton (all genders) bei UFA SHOW & FACTUAL - DWDL.jobs UFA SHOW & FACTUAL sucht Mediengestalter:in Bild & Ton (all genders) Köln 08.12.2026 | Weitere Jobs in Köln Aktuelle Highlights Neu bei DWDL.jobs Newsletter Mit den Newslettern unserer Redaktion sind S",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "Kimeta"
+      ],
+      "effective_date": "2026-12-08T12:00:00+00:00"
+    },
+    {
+      "title": "Mediengestalter:in Bild & Ton (all genders) / Köln",
+      "url": "https://www.kimeta.de/display-job/grundy-ufa-tv-produktions-gmbh/mediengestalter-in-bild-ton-all-genders-koeln/997201525.html",
+      "company": "UFA GmbH Abteilung Kommunikation",
+      "location": "Köln",
+      "description": "Wir freuen uns auf deine Bewerbung inklusive Portfolio bzw.aussagekräftiger Arbeitsproben. Deine Aufgaben Schwerpunkt in der visuellen Gestaltung von Präsentationen und Trailern Interesse an konzeptionellen und inhaltlichen Themen Gestaltung von Pitch-Präsentationen, Formatkonzep",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "Kimeta"
+      ],
+      "effective_date": "2026-12-08T12:00:00+00:00"
+    },
+    {
+      "title": "Technische:r Mitarbeiter:in Bereich Film (m/w/d)",
+      "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1004126652-S",
+      "company": "HMS Hamburg Media School GmbH",
+      "location": "Hamburg",
+      "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: HMS Hamburg Media School GmbH | Ort: Hamburg | Art: ARBEIT | Vertrag: BEFRISTET | Arbeitszeit: Vollzeit",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "Bundesagentur für Arbeit"
+      ],
+      "effective_date": "2026-12-08T00:00:00+00:00"
+    },
+    {
+      "title": "Videograf / Mediengestalter Bild & Ton (m/w/d)",
+      "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/12117-YF-54967-YF-S",
+      "company": "buttinette Textil-Versandhaus GmbH",
+      "location": "Wertingen",
+      "description": "Videograf / Mediengestalter Bild & Ton (m/w/d) Aufgaben Umsetzung und professionelle Nachbearbeitung von Videoinhalten, einschließlich Videoschnitt, Animation, Farbkorrektur, Sound- und Grafikdesign für verschie­denste Kanäle Planung und Konzeption von Videoprojekten in Zusammena",
+      "categories": [
+        "mediengestalter",
+        "camera_operator"
+      ],
+      "sources": [
+        "Bundesagentur für Arbeit",
+        "Kimeta",
+        "XING Jobs"
+      ],
+      "effective_date": "2026-12-07T00:00:00+00:00"
+    },
+    {
+      "title": "Grafik- und Mediengestalter (m/w/d) - MedienHUS",
+      "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/15138-0069122062-S",
+      "company": "NGD Norddeutsche Gesellschaft für Diakonie e. V.",
+      "location": "Husum, Nordsee",
+      "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: NGD Norddeutsche Gesellschaft für Diakonie e. V. | Ort: Husum, Nordsee | Art: ARBEIT | Vertrag: KEINE_ANGABE | Arbeitszeit: Vollzeit",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "Bundesagentur für Arbeit"
+      ],
+      "effective_date": "2026-12-02T00:00:00+00:00"
+    },
+    {
+      "title": "EVS-Operator (w/m/d) in Vollzeit oder Teilzeit",
+      "url": "https://bavariafilm.pi-asp.de/bewerber-web?company=%2A-FIRMA-ID&lang=D#position,id=0a918962-a355-4a8c-9f96-bd89abd6af14,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
+      "company": "Bavaria Studios GmbH, Bavaria Studios GmbH",
+      "location": "München",
+      "description": "Direkt-Ausschreibung im Jobportal der Bavaria Film Gruppe (Bavaria Studios GmbH, Bavaria Studios GmbH).",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "Bavaria Film"
+      ],
+      "effective_date": "2026-12-01T07:00:00+00:00"
+    },
+    {
+      "title": "Mediengestalter Bild & Ton (Mensch)",
+      "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/20888-526-S",
+      "company": "Karls Markt OHG",
+      "location": "Rövershagen",
+      "description": "Beruf: Mediengestalter/in - Digital-/Printmedien - Mediendesign | Arbeitgeber: Karls Markt OHG | Ort: Rövershagen | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "Bundesagentur für Arbeit"
+      ],
+      "effective_date": "2026-11-30T00:00:00+00:00"
+    },
+    {
+      "title": "Mitarbeiter Social Media und Videoproduktion (m/w/d) – Quereinstieg willkommen",
+      "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1004055502-S",
+      "company": "Eichenstein SWS GmbH",
+      "location": "Jüterbog",
+      "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: Eichenstein SWS GmbH | Ort: Jüterbog | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit, Teilzeit",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "Bundesagentur für Arbeit"
+      ],
+      "effective_date": "2026-11-23T00:00:00+00:00"
+    },
+    {
+      "title": "Mediengestalterin oder Mediengestalter Bild und Ton (m/w/d)",
+      "url": "https://www.kimeta.de/display-job/tv-ingolstadt-gmbh-co-kg/mediengestalterin-oder-mediengestalter-bild-und-ton-m-w-d/995475946.html",
+      "company": "tv.ingolstadt GmbH & Co. KG",
+      "location": "Ingolstadt",
+      "description": "",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "Kimeta"
+      ],
+      "effective_date": "2026-11-20T12:00:00+00:00"
+    },
+    {
+      "title": "Mediengestalter Bild & Ton (w/m/d)",
+      "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/18989-984544989-S",
+      "company": "PricewaterhouseCoopers GmbH WPG",
+      "location": "Frankfurt am Main",
+      "description": "Beruf: Büroassistent/in | Arbeitgeber: PricewaterhouseCoopers GmbH WPG | Ort: Frankfurt am Main | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "Bundesagentur für Arbeit"
+      ],
+      "effective_date": "2026-11-18T00:00:00+00:00"
+    },
+    {
+      "title": "Videograf:in / Video Producer (m/w/d)",
+      "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10000-1208717519-S",
+      "company": "ConSense GmbH",
+      "location": "Aachen",
+      "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: ConSense GmbH | Ort: Aachen | Art: ARBEIT | Vertrag: KEINE_ANGABE | Arbeitszeit: Vollzeit",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "Bundesagentur für Arbeit"
+      ],
+      "effective_date": "2026-11-18T00:00:00+00:00"
+    },
+    {
+      "title": "Postproduction Videoschnitte & Grafik (m/w/d)",
+      "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1004034628-S",
+      "company": "Sidney R. Wolff Partner für Gemeinschaftsverpf",
+      "location": "Bretzfeld",
+      "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: Sidney R. Wolff Partner für Gemeinschaftsverpf | Ort: Bretzfeld | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "Bundesagentur für Arbeit"
+      ],
+      "effective_date": "2026-11-18T00:00:00+00:00"
+    },
+    {
+      "title": "Trainee Postproduction Videoschnitte & Grafik (m/w/d)",
+      "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1004034774-S",
+      "company": "Sidney R. Wolff Partner für Gemeinschaftsverpf",
+      "location": "Bretzfeld",
+      "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: Sidney R. Wolff Partner für Gemeinschaftsverpf | Ort: Bretzfeld | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "Bundesagentur für Arbeit"
+      ],
+      "effective_date": "2026-11-18T00:00:00+00:00"
+    },
+    {
+      "title": "Digital Designer (m/w/d) Video & Motion",
+      "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/16341-3154058_4104410-S",
+      "company": "Hama GmbH & Co KG",
+      "location": "Monheim, Schwaben",
+      "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: Hama GmbH & Co KG | Ort: Monheim, Schwaben | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "Bundesagentur für Arbeit"
+      ],
+      "effective_date": "2026-11-18T00:00:00+00:00"
+    },
+    {
+      "title": "Ü-Wagenfahrer (m/w/d) Vollzeit",
+      "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10000-1208710748-S",
+      "company": "LIN. Media GmbH",
+      "location": "Langenhagen, Han",
+      "description": "Beruf: Produktionsfahrer/in (Film-, Fernsehproduktion) | Arbeitgeber: LIN. Media GmbH | Ort: Langenhagen, Han | Art: ARBEIT | Vertrag: KEINE_ANGABE | Arbeitszeit: Vollzeit",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "Bundesagentur für Arbeit"
+      ],
+      "effective_date": "2026-11-18T00:00:00+00:00"
+    },
+    {
+      "title": "Videograf (m/w/d) – Produktion & Postproduktion",
+      "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1004026931-S",
+      "company": "Fischkopp Films GmbH",
+      "location": "Buchholz in der Nordheide",
+      "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: Fischkopp Films GmbH | Ort: Buchholz in der Nordheide | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit, Homeoffice möglich",
+      "categories": [
+        "mediengestalter",
+        "camera_operator"
+      ],
+      "sources": [
+        "Bundesagentur für Arbeit",
+        "Jobware"
+      ],
+      "effective_date": "2026-11-17T00:00:00+00:00"
+    },
+    {
+      "title": "Mediengestalter Bild und Ton (w/m/d) Hauptschaltraum auf Tagessatzbasis",
+      "url": "https://jobsearch.createyourowncareer.com/RTL/job/K%C3%B6ln-Mediengestalter-Bild-und-Ton-%28wmd%29-Hauptschaltraum-auf-Tagessatzbasis/1455648733",
+      "company": "RTL Deutschland",
+      "location": "Köln",
+      "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: RTL Deutschland GmbH | Art: ARBEIT | Vertrag: KEINE_ANGABE",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "Bundesagentur für Arbeit",
+        "Kimeta",
+        "RTL / UFA Karriere"
+      ],
+      "effective_date": "2026-11-10T12:00:00+00:00"
+    },
+    {
+      "title": "Senior Postproduction Manager (x/f/m)",
+      "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10000-1208597358-S",
+      "company": "HelloFresh SE",
+      "location": "Berlin",
+      "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: HelloFresh SE | Ort: Berlin | Art: ARBEIT | Vertrag: BEFRISTET | Arbeitszeit: Vollzeit",
+      "categories": [
+        "mediengestalter"
+      ],
+      "sources": [
+        "Bundesagentur für Arbeit"
+      ],
+      "effective_date": "2026-11-09T00:00:00+00:00"
+    }
+  ]
+}

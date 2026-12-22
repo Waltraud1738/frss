@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-22T12:27:49.892596+00:00",
-  "total_jobs": 43,
+  "updated_at": "2026-12-22T12:32:55.768193+00:00",
+  "total_jobs": 44,
   "sources": [
     {
       "name": "bavaria_film",
@@ -60,7 +60,7 @@
       "name": "jobs_ch",
       "label": "jobs.ch",
       "url": "https://www.jobs.ch/de/stellenangebote/",
-      "fetched": 81,
+      "fetched": 82,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -96,19 +96,10 @@
       "name": "linkedin_guest",
       "label": "LinkedIn Jobs",
       "url": "https://www.linkedin.com/jobs/",
-      "fetched": 39,
+      "fetched": 38,
       "matched": 2,
       "ok": true,
       "error": ""
-    },
-    {
-      "name": "ndr",
-      "label": "NDR Karriere",
-      "url": "https://jobs.ndr.de/Jobs/1?lang=ger&ContentOnly=",
-      "fetched": 0,
-      "matched": 0,
-      "ok": false,
-      "error": "HTTP Error 403: Forbidden"
     },
     {
       "name": "prosiebensat1",
@@ -123,10 +114,10 @@
       "name": "rtl_bertelsmann",
       "label": "RTL / UFA Karriere",
       "url": "https://jobsearch.createyourowncareer.com/RTL/",
-      "fetched": 0,
-      "matched": 0,
-      "ok": false,
-      "error": "<urlopen error timed out>; <urlopen error timed out>"
+      "fetched": 51,
+      "matched": 1,
+      "ok": true,
+      "error": ""
     },
     {
       "name": "slashcam",
@@ -185,103 +176,18 @@
   ],
   "jobs": [
     {
-      "job_id": "9225302385308be8e1b8",
-      "title": "Postproduction Assistant / Operator (m/w/d)",
-      "url": "https://portal.recruiting-gruppe.de/8012-postproduction-assistant-operator-m-w-d/job.html",
-      "source": "Constantin Film",
+      "job_id": "2b2bd2553b0233c1fa44",
+      "title": "DoP - Director of Photography Live TV Production (m/w/d)",
+      "url": "https://www.xing.com/jobs/ismaning-dop-director-of-photography-live-tv-production-156675620",
+      "source": "XING Jobs",
       "sources": [
-        "Constantin Film"
+        "XING Jobs"
       ],
-      "company": "Constantin Entertainment GmbH",
-      "location": "Ismaning bei München",
-      "description": "Direkt-Ausschreibung bei Constantin Entertainment GmbH (Ismaning bei München).",
+      "company": "Home Shopping Europe GmbH",
+      "location": "Ismaning",
+      "description": "Vollzeit",
       "published_at": null,
-      "first_seen_at": "2026-12-22T12:26:43.475076+00:00",
-      "categories": [
-        "mediengestalter"
-      ]
-    },
-    {
-      "job_id": "795fe9c13f569d873ba3",
-      "title": "Freiberuflicher Kameramann in Köln (d/m/w)",
-      "url": "https://bewerbung.tvn.de/Freiberuflicher-Kameramann-in-Koeln-dmw-de-j4521.html",
-      "source": "TVN Group",
-      "sources": [
-        "TVN Group"
-      ],
-      "company": "TVN Group",
-      "location": "Köln",
-      "description": "Direkt-Ausschreibung der TVN Group (Broadcast, Live-TV, Kamera & Produktion).",
-      "published_at": null,
-      "first_seen_at": "2026-12-22T12:26:40.031469+00:00",
-      "categories": [
-        "camera_operator"
-      ]
-    },
-    {
-      "job_id": "3051dce62c2a5681bfdb",
-      "title": "Freiberuflicher Kameramann für News in Kiel (d/m/w)",
-      "url": "https://bewerbung.tvn.de/Freiberuflicher-Kameramann-fuer-News-in-Kiel-dmw-de-j4519.html",
-      "source": "TVN Group",
-      "sources": [
-        "TVN Group"
-      ],
-      "company": "TVN Group",
-      "location": "Kiel",
-      "description": "Direkt-Ausschreibung der TVN Group (Broadcast, Live-TV, Kamera & Produktion).",
-      "published_at": null,
-      "first_seen_at": "2026-12-22T12:26:40.031292+00:00",
-      "categories": [
-        "camera_operator"
-      ]
-    },
-    {
-      "job_id": "f9de51cfd1e148e91713",
-      "title": "Freiberuflicher Kameramann für News in Hannover (d/m/w)",
-      "url": "https://bewerbung.tvn.de/Freiberuflicher-Kameramann-fuer-News-in-Hannover-dmw-de-j4516.html",
-      "source": "TVN Group",
-      "sources": [
-        "TVN Group"
-      ],
-      "company": "TVN Group",
-      "location": "Hannover",
-      "description": "Direkt-Ausschreibung der TVN Group (Broadcast, Live-TV, Kamera & Produktion).",
-      "published_at": null,
-      "first_seen_at": "2026-12-22T12:26:40.031112+00:00",
-      "categories": [
-        "camera_operator"
-      ]
-    },
-    {
-      "job_id": "108a94d38d1534c97292",
-      "title": "Freiberuflicher Kameramann für News in Frankfurt (d/m/w)",
-      "url": "https://bewerbung.tvn.de/Freiberuflicher-Kameramann-fuer-News-in-Frankfurt-dmw-de-j4518.html",
-      "source": "TVN Group",
-      "sources": [
-        "TVN Group"
-      ],
-      "company": "TVN Group",
-      "location": "Frankfurt",
-      "description": "Direkt-Ausschreibung der TVN Group (Broadcast, Live-TV, Kamera & Produktion).",
-      "published_at": null,
-      "first_seen_at": "2026-12-22T12:26:40.030925+00:00",
-      "categories": [
-        "camera_operator"
-      ]
-    },
-    {
-      "job_id": "bf84aad5d5b8c35bd3e5",
-      "title": "Freiberuflicher Kameramann für News in Bremen (d/m/w)",
-      "url": "https://bewerbung.tvn.de/Freiberuflicher-Kameramann-fuer-News-in-Bremen-dmw-de-j4517.html",
-      "source": "TVN Group",
-      "sources": [
-        "TVN Group"
-      ],
-      "company": "TVN Group",
-      "location": "Bremen",
-      "description": "Direkt-Ausschreibung der TVN Group (Broadcast, Live-TV, Kamera & Produktion).",
-      "published_at": null,
-      "first_seen_at": "2026-12-22T12:26:40.030758+00:00",
+      "first_seen_at": "2026-12-22T12:25:25.626267+00:00",
       "categories": [
         "camera_operator"
       ]
@@ -298,26 +204,9 @@
       "location": "Ismaning",
       "description": "Vollzeit · 43.000 € · – · 54.000 €",
       "published_at": null,
-      "first_seen_at": "2026-12-22T12:26:36.165400+00:00",
+      "first_seen_at": "2026-12-22T12:25:24.390436+00:00",
       "categories": [
         "mediengestalter"
-      ]
-    },
-    {
-      "job_id": "2b2bd2553b0233c1fa44",
-      "title": "DoP - Director of Photography Live TV Production (m/w/d)",
-      "url": "https://www.xing.com/jobs/ismaning-dop-director-of-photography-live-tv-production-156675620",
-      "source": "XING Jobs",
-      "sources": [
-        "XING Jobs"
-      ],
-      "company": "Home Shopping Europe GmbH",
-      "location": "Ismaning",
-      "description": "Vollzeit",
-      "published_at": null,
-      "first_seen_at": "2026-12-22T12:09:37.666916+00:00",
-      "categories": [
-        "camera_operator"
       ]
     },
     {
@@ -332,7 +221,7 @@
       "location": "Baesweiler",
       "description": "Vollzeit · 41.500 € · – · 56.000 €",
       "published_at": null,
-      "first_seen_at": "2026-12-22T12:09:36.515115+00:00",
+      "first_seen_at": "2026-12-22T12:25:24.378890+00:00",
       "categories": [
         "camera_operator"
       ]
@@ -349,7 +238,7 @@
       "location": "Greifswald",
       "description": "Teilzeit · 29.500 € · – · 42.000 €",
       "published_at": null,
-      "first_seen_at": "2026-12-22T12:09:36.513334+00:00",
+      "first_seen_at": "2026-12-22T12:25:24.377860+00:00",
       "categories": [
         "camera_operator"
       ]
@@ -366,7 +255,7 @@
       "location": "Köln",
       "description": "Vollzeit · 36.000 € · – · 48.000 €",
       "published_at": null,
-      "first_seen_at": "2026-12-22T12:09:36.507822+00:00",
+      "first_seen_at": "2026-12-22T12:25:24.373455+00:00",
       "categories": [
         "camera_operator"
       ]
@@ -383,7 +272,7 @@
       "location": "Nauen",
       "description": "Vollzeit · 3.000 € · – · 5.000 €",
       "published_at": null,
-      "first_seen_at": "2026-12-22T12:09:35.916042+00:00",
+      "first_seen_at": "2026-12-22T12:25:23.797813+00:00",
       "categories": [
         "camera_operator",
         "mediengestalter"
@@ -401,7 +290,7 @@
       "location": "Stuttgart",
       "description": "Vollzeit · 34.000 € · – · 45.500 €",
       "published_at": null,
-      "first_seen_at": "2026-12-22T12:09:35.910292+00:00",
+      "first_seen_at": "2026-12-22T12:25:23.793822+00:00",
       "categories": [
         "mediengestalter"
       ]
@@ -418,7 +307,7 @@
       "location": "Berlin",
       "description": "Vollzeit · 35.000 € · – · 56.000 €",
       "published_at": null,
-      "first_seen_at": "2026-12-22T12:09:35.904503+00:00",
+      "first_seen_at": "2026-12-22T12:25:23.790467+00:00",
       "categories": [
         "mediengestalter"
       ]
@@ -435,7 +324,7 @@
       "location": "Baden-Baden",
       "description": "Vollzeit · 45.000 € · – · 56.000 €",
       "published_at": null,
-      "first_seen_at": "2026-12-22T12:09:35.902323+00:00",
+      "first_seen_at": "2026-12-22T12:25:23.788864+00:00",
       "categories": [
         "mediengestalter"
       ]
@@ -452,9 +341,128 @@
       "location": "Kabelsketal",
       "description": "Vollzeit · 38.000 € · – · 47.000 €",
       "published_at": null,
-      "first_seen_at": "2026-12-22T12:09:35.900822+00:00",
+      "first_seen_at": "2026-12-22T12:25:23.788213+00:00",
       "categories": [
         "mediengestalter"
+      ]
+    },
+    {
+      "job_id": "9225302385308be8e1b8",
+      "title": "Postproduction Assistant / Operator (m/w/d)",
+      "url": "https://portal.recruiting-gruppe.de/8012-postproduction-assistant-operator-m-w-d/job.html",
+      "source": "Constantin Film",
+      "sources": [
+        "Constantin Film"
+      ],
+      "company": "Constantin Entertainment GmbH",
+      "location": "Ismaning bei München",
+      "description": "Direkt-Ausschreibung bei Constantin Entertainment GmbH (Ismaning bei München).",
+      "published_at": null,
+      "first_seen_at": "2026-12-22T12:25:23.761544+00:00",
+      "categories": [
+        "mediengestalter"
+      ]
+    },
+    {
+      "job_id": "6cbb742ed4de993a6fe5",
+      "title": "Ü-Wagenleiter*in",
+      "url": "https://jobs.ndr.de/Vacancies/3351/Description/1",
+      "source": "NDR Karriere",
+      "sources": [
+        "NDR Karriere"
+      ],
+      "company": "NDR (Norddeutscher Rundfunk)",
+      "location": "Hamburg",
+      "description": "Bringe als Ü-Wagenleiter*in modernste Produktionstechnik, unterschiedliche Teams und spannende Außenübertragungen erfolgreich zusammen. Mit unseren crossmedialen Ü-Wagen setzt Du Produktionen für den NDR und die ARD um – von Norddeutschland bis weit darüber hinaus.",
+      "published_at": null,
+      "first_seen_at": "2026-12-22T12:25:23.088115+00:00",
+      "categories": [
+        "mediengestalter"
+      ]
+    },
+    {
+      "job_id": "795fe9c13f569d873ba3",
+      "title": "Freiberuflicher Kameramann in Köln (d/m/w)",
+      "url": "https://bewerbung.tvn.de/Freiberuflicher-Kameramann-in-Koeln-dmw-de-j4521.html",
+      "source": "TVN Group",
+      "sources": [
+        "TVN Group"
+      ],
+      "company": "TVN Group",
+      "location": "Köln",
+      "description": "Direkt-Ausschreibung der TVN Group (Broadcast, Live-TV, Kamera & Produktion).",
+      "published_at": null,
+      "first_seen_at": "2026-12-22T12:25:22.061368+00:00",
+      "categories": [
+        "camera_operator"
+      ]
+    },
+    {
+      "job_id": "3051dce62c2a5681bfdb",
+      "title": "Freiberuflicher Kameramann für News in Kiel (d/m/w)",
+      "url": "https://bewerbung.tvn.de/Freiberuflicher-Kameramann-fuer-News-in-Kiel-dmw-de-j4519.html",
+      "source": "TVN Group",
+      "sources": [
+        "TVN Group"
+      ],
+      "company": "TVN Group",
+      "location": "Kiel",
+      "description": "Direkt-Ausschreibung der TVN Group (Broadcast, Live-TV, Kamera & Produktion).",
+      "published_at": null,
+      "first_seen_at": "2026-12-22T12:25:22.061054+00:00",
+      "categories": [
+        "camera_operator"
+      ]
+    },
+    {
+      "job_id": "f9de51cfd1e148e91713",
+      "title": "Freiberuflicher Kameramann für News in Hannover (d/m/w)",
+      "url": "https://bewerbung.tvn.de/Freiberuflicher-Kameramann-fuer-News-in-Hannover-dmw-de-j4516.html",
+      "source": "TVN Group",
+      "sources": [
+        "TVN Group"
+      ],
+      "company": "TVN Group",
+      "location": "Hannover",
+      "description": "Direkt-Ausschreibung der TVN Group (Broadcast, Live-TV, Kamera & Produktion).",
+      "published_at": null,
+      "first_seen_at": "2026-12-22T12:25:22.060738+00:00",
+      "categories": [
+        "camera_operator"
+      ]
+    },
+    {
+      "job_id": "108a94d38d1534c97292",
+      "title": "Freiberuflicher Kameramann für News in Frankfurt (d/m/w)",
+      "url": "https://bewerbung.tvn.de/Freiberuflicher-Kameramann-fuer-News-in-Frankfurt-dmw-de-j4518.html",
+      "source": "TVN Group",
+      "sources": [
+        "TVN Group"
+      ],
+      "company": "TVN Group",
+      "location": "Frankfurt",
+      "description": "Direkt-Ausschreibung der TVN Group (Broadcast, Live-TV, Kamera & Produktion).",
+      "published_at": null,
+      "first_seen_at": "2026-12-22T12:25:22.060421+00:00",
+      "categories": [
+        "camera_operator"
+      ]
+    },
+    {
+      "job_id": "bf84aad5d5b8c35bd3e5",
+      "title": "Freiberuflicher Kameramann für News in Bremen (d/m/w)",
+      "url": "https://bewerbung.tvn.de/Freiberuflicher-Kameramann-fuer-News-in-Bremen-dmw-de-j4517.html",
+      "source": "TVN Group",
+      "sources": [
+        "TVN Group"
+      ],
+      "company": "TVN Group",
+      "location": "Bremen",
+      "description": "Direkt-Ausschreibung der TVN Group (Broadcast, Live-TV, Kamera & Produktion).",
+      "published_at": null,
+      "first_seen_at": "2026-12-22T12:25:22.060102+00:00",
+      "categories": [
+        "camera_operator"
       ]
     },
     {
@@ -469,8 +477,8 @@
       "company": "AIDA Cruises",
       "location": "18055 Rostock",
       "description": "Mediengestalter Bild & Ton / 2nd Broadcast Operator (m/w/d) bei AIDA Cruises - DWDL.jobs AIDA Cruises sucht Mediengestalter Bild & Ton / 2nd Broadcast Operator (m/w/d) weltweit 23.11.2026 | Weitere Jobs in weltweit Aktuelle Highlights Neu bei DWDL.jobs Newsletter Mit den Newslettern unserer Redaktion sind Sie werktäglich und am Sonntag kompakt bestens informiert. Leider ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut. ...",
-      "published_at": "2026-12-22T12:09:35.478533+00:00",
-      "first_seen_at": "2026-12-22T12:09:35.402239+00:00",
+      "published_at": "2026-12-22T12:25:21.106568+00:00",
+      "first_seen_at": "2026-12-22T12:25:21.037325+00:00",
       "categories": [
         "mediengestalter"
       ]
@@ -488,7 +496,7 @@
       "location": "Bremen",
       "description": "LinkedIn Stellenangebot bei Wiethe Content GmbH (Bremen).",
       "published_at": "2026-12-22T00:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:09:38.219472+00:00",
+      "first_seen_at": "2026-12-22T12:25:26.391597+00:00",
       "categories": [
         "ac"
       ]
@@ -505,7 +513,7 @@
       "location": "Ingolstadt, Donau",
       "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: Bundeswehr Standort | Ort: Ingolstadt, Donau | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit",
       "published_at": "2026-12-21T00:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:09:35.402125+00:00",
+      "first_seen_at": "2026-12-22T12:25:21.037226+00:00",
       "categories": [
         "mediengestalter"
       ]
@@ -522,7 +530,7 @@
       "location": "Ismaning",
       "description": "LinkedIn Stellenangebot bei HSE Home Shopping Europe GmbH (Ismaning).",
       "published_at": "2026-12-16T00:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:26:47.097613+00:00",
+      "first_seen_at": "2026-12-22T12:25:28.437953+00:00",
       "categories": [
         "mediengestalter"
       ]
@@ -539,7 +547,7 @@
       "location": "Rostock",
       "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: AIDA Cruises | Ort: Rostock | Art: ARBEIT | Vertrag: KEINE_ANGABE | Arbeitszeit: Vollzeit",
       "published_at": "2026-12-15T00:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:09:35.402290+00:00",
+      "first_seen_at": "2026-12-22T12:25:21.037372+00:00",
       "categories": [
         "mediengestalter"
       ]
@@ -556,27 +564,8 @@
       "location": "Frankfurt am Main, Saarbrücken",
       "description": "Beruf: Kameramann/-frau | Arbeitgeber: TVG Telefonbuch-undVerzeichnis verlag GmbH & Co. KG | Ort: Frankfurt am Main, Saarbrücken | Art: SELBSTAENDIGKEIT | Vertrag: KEINE_ANGABE",
       "published_at": "2026-12-15T00:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:09:35.708744+00:00",
+      "first_seen_at": "2026-12-22T12:25:21.361550+00:00",
       "categories": [
-        "camera_operator"
-      ]
-    },
-    {
-      "job_id": "27f8f129602cd63bae2c",
-      "title": "Kameramann/Director of Photography (w/m/d) für Kurzfilmproduktion in Berlin gesucht (vergütet)",
-      "url": "https://de.stagepool.com/kameramann/262708/kameramanndirector_of_photography_wmd_fur_kurzfilmproduktion_in_berlin_gesucht",
-      "source": "StagePool",
-      "sources": [
-        "StagePool",
-        "XING Jobs"
-      ],
-      "company": "StagePool",
-      "location": "Berlin",
-      "description": "Produktion sucht Kameramann oder Kamerafrau (auch 1.Kameramann, DV Kameramann, Kamera-Assistent und EB Kameramann) für Kurzfilmproduktion in Berlin gesucht in Berlin (Deutschland).",
-      "published_at": "2026-12-14T00:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:09:36.205070+00:00",
-      "categories": [
-        "ac",
         "camera_operator"
       ]
     },
@@ -592,9 +581,28 @@
       "location": "Kümmersbruck",
       "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: Q-Pet GmbH | Ort: Kümmersbruck | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit",
       "published_at": "2026-12-14T00:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:09:35.402547+00:00",
+      "first_seen_at": "2026-12-22T12:25:21.037633+00:00",
       "categories": [
         "mediengestalter"
+      ]
+    },
+    {
+      "job_id": "27f8f129602cd63bae2c",
+      "title": "Kameramann/Director of Photography (w/m/d) für Kurzfilmproduktion in Berlin gesucht (vergütet)",
+      "url": "https://de.stagepool.com/kameramann/262708/kameramanndirector_of_photography_wmd_fur_kurzfilmproduktion_in_berlin_gesucht",
+      "source": "StagePool",
+      "sources": [
+        "StagePool",
+        "XING Jobs"
+      ],
+      "company": "StagePool",
+      "location": "Berlin",
+      "description": "Produktion sucht Kameramann oder Kamerafrau (auch 1.Kameramann, DV Kameramann, Kamera-Assistent und EB Kameramann) für Kurzfilmproduktion in Berlin gesucht in Berlin (Deutschland).",
+      "published_at": "2026-12-14T00:00:00+00:00",
+      "first_seen_at": "2026-12-22T12:25:24.375613+00:00",
+      "categories": [
+        "ac",
+        "camera_operator"
       ]
     },
     {
@@ -609,7 +617,7 @@
       "location": "Bühne",
       "description": "August 2027 die NV-Bühne-Stelle Tonmeister*in / Medientechniker*in für Bild und Ton für die Arbeitsbereiche Ton und digitale Veranstaltungsprojektein Vollzeit neu zu besetzen.Das tjg.ist das Kinder- und Jugendtheater der Stadt Dresden und eines der ältesten und größten im deutschsprachigen Raum. Es ist ein Haus für Geschichten und künstlerische Experimente auf der Bühne, die sich mit den Lebenswirklichkeiten junger Menschen auseinandersetzen. Es ist auch ein offener Ort des Austausches der Stadtgesellschaft und der Begegnung über Generationen hinweg.Das tjg.hat drei Sparten – Schauspiel, Puppe",
       "published_at": "2026-12-10T12:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:09:36.073412+00:00",
+      "first_seen_at": "2026-12-22T12:25:21.710866+00:00",
       "categories": [
         "mediengestalter"
       ]
@@ -626,7 +634,7 @@
       "location": "Köln",
       "description": "Mediengestalter:in Bild & Ton (all genders) bei UFA SHOW & FACTUAL - DWDL.jobs UFA SHOW & FACTUAL sucht Mediengestalter:in Bild & Ton (all genders) Köln 08.12.2026 | Weitere Jobs in Köln Aktuelle Highlights Neu bei DWDL.jobs Newsletter Mit den Newslettern unserer Redaktion sind Sie werktäglich und am Sonntag kompakt bestens informiert. Leider ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut. ...",
       "published_at": "2026-12-08T12:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:09:35.479476+00:00",
+      "first_seen_at": "2026-12-22T12:25:21.107417+00:00",
       "categories": [
         "mediengestalter"
       ]
@@ -643,7 +651,7 @@
       "location": "Köln",
       "description": "Wir freuen uns auf deine Bewerbung inklusive Portfolio bzw.aussagekräftiger Arbeitsproben. Deine Aufgaben Schwerpunkt in der visuellen Gestaltung von Präsentationen und Trailern Interesse an konzeptionellen und inhaltlichen Themen Gestaltung von Pitch-Präsentationen, Formatkonzepten und Moodboards für TV-Sender und Streaming-Plattformen Schnitt und Gestaltung von Format-Trailern Entwicklung von Bildwelten, Key Visuals, Logoentwürfen und Präsentationslayouts Bildrecherche sowie professionelle Bildbearbeitung, Fotomontage und KI-gestützte Bildgenerierung Enge Zusammenarbeit mit der Formatentwick",
       "published_at": "2026-12-08T12:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:09:35.479952+00:00",
+      "first_seen_at": "2026-12-22T12:25:21.107772+00:00",
       "categories": [
         "mediengestalter"
       ]
@@ -660,7 +668,7 @@
       "location": "Hamburg",
       "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: HMS Hamburg Media School GmbH | Ort: Hamburg | Art: ARBEIT | Vertrag: BEFRISTET | Arbeitszeit: Vollzeit",
       "published_at": "2026-12-08T00:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:09:35.402313+00:00",
+      "first_seen_at": "2026-12-22T12:25:21.037399+00:00",
       "categories": [
         "mediengestalter"
       ]
@@ -679,7 +687,7 @@
       "location": "Wertingen",
       "description": "Videograf / Mediengestalter Bild & Ton (m/w/d) Aufgaben Umsetzung und professionelle Nachbearbeitung von Videoinhalten, einschließlich Videoschnitt, Animation, Farbkorrektur, Sound- und Grafikdesign für verschie­denste Kanäle Planung und Konzeption von Videoprojekten in Zusammenarbeit mit unserem Social Media Team Sicherstellung der technischen Qualität und Konsis­tenz aller Videoinhalte gelegentliches Mitwirken in der Fotoproduktion und -bearbeitung Profil fundierte Kenntnisse und praktische Erfahrung im Bereich Videodreh und -bearbeitung versierter Umgang mit gängigen Videobearbeitungs­progr",
       "published_at": "2026-12-07T00:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:09:35.402099+00:00",
+      "first_seen_at": "2026-12-22T12:25:21.037201+00:00",
       "categories": [
         "camera_operator",
         "mediengestalter"
@@ -697,7 +705,7 @@
       "location": "Husum, Nordsee",
       "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: NGD Norddeutsche Gesellschaft für Diakonie e. V. | Ort: Husum, Nordsee | Art: ARBEIT | Vertrag: KEINE_ANGABE | Arbeitszeit: Vollzeit",
       "published_at": "2026-12-02T00:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:09:35.402185+00:00",
+      "first_seen_at": "2026-12-22T12:25:21.037278+00:00",
       "categories": [
         "mediengestalter"
       ]
@@ -710,11 +718,11 @@
       "sources": [
         "Bavaria Film"
       ],
-      "company": "Bavaria Studios GmbH",
+      "company": "Bavaria Studios GmbH, Bavaria Studios GmbH",
       "location": "München",
-      "description": "Direkt-Ausschreibung im Jobportal der Bavaria Film Gruppe (Bavaria Studios GmbH).",
+      "description": "Direkt-Ausschreibung im Jobportal der Bavaria Film Gruppe (Bavaria Studios GmbH, Bavaria Studios GmbH).",
       "published_at": "2026-12-01T07:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:26:41.945642+00:00",
+      "first_seen_at": "2026-12-22T12:25:23.334093+00:00",
       "categories": [
         "mediengestalter"
       ]
@@ -731,7 +739,7 @@
       "location": "Rövershagen",
       "description": "Beruf: Mediengestalter/in - Digital-/Printmedien - Mediendesign | Arbeitgeber: Karls Markt OHG | Ort: Rövershagen | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit",
       "published_at": "2026-11-30T00:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:09:35.402072+00:00",
+      "first_seen_at": "2026-12-22T12:25:21.037174+00:00",
       "categories": [
         "mediengestalter"
       ]
@@ -748,7 +756,7 @@
       "location": "Jüterbog",
       "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: Eichenstein SWS GmbH | Ort: Jüterbog | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit, Teilzeit",
       "published_at": "2026-11-23T00:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:09:35.403028+00:00",
+      "first_seen_at": "2026-12-22T12:25:21.038059+00:00",
       "categories": [
         "mediengestalter"
       ]
@@ -765,7 +773,7 @@
       "location": "Ingolstadt",
       "description": "",
       "published_at": "2026-11-20T12:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:09:35.480577+00:00",
+      "first_seen_at": "2026-12-22T12:25:21.108256+00:00",
       "categories": [
         "mediengestalter"
       ]
@@ -782,7 +790,7 @@
       "location": "Frankfurt am Main",
       "description": "Beruf: Büroassistent/in | Arbeitgeber: PricewaterhouseCoopers GmbH WPG | Ort: Frankfurt am Main | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit",
       "published_at": "2026-11-18T00:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:09:35.402043+00:00",
+      "first_seen_at": "2026-12-22T12:25:21.037147+00:00",
       "categories": [
         "mediengestalter"
       ]
@@ -799,7 +807,7 @@
       "location": "Aachen",
       "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: ConSense GmbH | Ort: Aachen | Art: ARBEIT | Vertrag: KEINE_ANGABE | Arbeitszeit: Vollzeit",
       "published_at": "2026-11-18T00:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:09:35.402523+00:00",
+      "first_seen_at": "2026-12-22T12:25:21.037611+00:00",
       "categories": [
         "mediengestalter"
       ]
@@ -816,7 +824,7 @@
       "location": "Bretzfeld",
       "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: Sidney R. Wolff Partner für Gemeinschaftsverpf | Ort: Bretzfeld | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit",
       "published_at": "2026-11-18T00:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:09:35.402641+00:00",
+      "first_seen_at": "2026-12-22T12:25:21.037701+00:00",
       "categories": [
         "mediengestalter"
       ]
@@ -833,7 +841,7 @@
       "location": "Bretzfeld",
       "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: Sidney R. Wolff Partner für Gemeinschaftsverpf | Ort: Bretzfeld | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit",
       "published_at": "2026-11-18T00:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:09:35.402872+00:00",
+      "first_seen_at": "2026-12-22T12:25:21.037917+00:00",
       "categories": [
         "mediengestalter"
       ]
@@ -850,7 +858,7 @@
       "location": "Monheim, Schwaben",
       "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: Hama GmbH & Co KG | Ort: Monheim, Schwaben | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit",
       "published_at": "2026-11-18T00:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:09:35.402898+00:00",
+      "first_seen_at": "2026-12-22T12:25:21.037940+00:00",
       "categories": [
         "mediengestalter"
       ]
@@ -867,7 +875,7 @@
       "location": "Langenhagen, Han",
       "description": "Beruf: Produktionsfahrer/in (Film-, Fernsehproduktion) | Arbeitgeber: LIN. Media GmbH | Ort: Langenhagen, Han | Art: ARBEIT | Vertrag: KEINE_ANGABE | Arbeitszeit: Vollzeit",
       "published_at": "2026-11-18T00:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:26:40.276637+00:00",
+      "first_seen_at": "2026-12-22T12:25:22.072580+00:00",
       "categories": [
         "mediengestalter"
       ]
@@ -885,7 +893,7 @@
       "location": "Buchholz in der Nordheide",
       "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: Fischkopp Films GmbH | Ort: Buchholz in der Nordheide | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit, Homeoffice möglich",
       "published_at": "2026-11-17T00:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:09:35.402813+00:00",
+      "first_seen_at": "2026-12-22T12:25:21.037861+00:00",
       "categories": [
         "camera_operator",
         "mediengestalter"
@@ -905,7 +913,7 @@
       "location": "Köln",
       "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: RTL Deutschland GmbH | Art: ARBEIT | Vertrag: KEINE_ANGABE",
       "published_at": "2026-11-10T12:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:09:35.401969+00:00",
+      "first_seen_at": "2026-12-22T12:25:21.037062+00:00",
       "categories": [
         "mediengestalter"
       ]
@@ -922,7 +930,7 @@
       "location": "Berlin",
       "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: HelloFresh SE | Ort: Berlin | Art: ARBEIT | Vertrag: BEFRISTET | Arbeitszeit: Vollzeit",
       "published_at": "2026-11-09T00:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:09:35.402364+00:00",
+      "first_seen_at": "2026-12-22T12:25:21.037449+00:00",
       "categories": [
         "mediengestalter"
       ]

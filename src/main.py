@@ -85,26 +85,40 @@ def run(config_path: Path, state_path: Path, output_dir: Path) -> int:
     timeout = int(http_cfg.get("timeout_seconds", 15))
     max_workers = int(http_cfg.get("max_workers", 6))
     include_ausbildung = not bool(filter_cfg.get("exclude_ausbildung_and_praktikum", True))
+    custom_queries = [
+        q.strip()
+        for q in (filter_cfg.get("custom_search_queries") or [])
+        if isinstance(q, str) and q.strip()
+    ]
 
     fetchers: list[tuple[str, Callable[[], tuple[list[JobListing], SourceStats] | None]]] = []
     if source_cfg.get("arbeitsagentur", True):
-        fetchers.append(("arbeitsagentur", lambda: fetch_arbeitsagentur(timeout=timeout, include_ausbildung=include_ausbildung)))
+        fetchers.append(
+            (
+                "arbeitsagentur",
+                lambda: fetch_arbeitsagentur(
+                    timeout=timeout, include_ausbildung=include_ausbildung, extra_queries=custom_queries
+                ),
+            )
+        )
     if source_cfg.get("dasauge", True):
         fetchers.append(("dasauge", lambda: fetch_dasauge(timeout=timeout)))
     if source_cfg.get("xing", True):
-        fetchers.append(("xing", lambda: fetch_xing(timeout=timeout)))
+        fetchers.append(("xing", lambda: fetch_xing(timeout=timeout, extra_queries=custom_queries)))
     if source_cfg.get("kimeta", True):
         fetchers.append(("kimeta", lambda: fetch_kimeta(timeout=timeout)))
     if source_cfg.get("jobware", True):
-        fetchers.append(("jobware", lambda: fetch_jobware(timeout=timeout)))
+        fetchers.append(("jobware", lambda: fetch_jobware(timeout=timeout, extra_queries=custom_queries)))
     if source_cfg.get("rtl_bertelsmann", True):
-        fetchers.append(("rtl_bertelsmann", lambda: fetch_rtl_bertelsmann(timeout=timeout)))
+        fetchers.append(
+            ("rtl_bertelsmann", lambda: fetch_rtl_bertelsmann(timeout=timeout, extra_queries=custom_queries))
+        )
     if source_cfg.get("tvn_group", True):
         fetchers.append(("tvn_group", lambda: fetch_tvn_group(timeout=timeout)))
     if source_cfg.get("zdf", True):
-        fetchers.append(("zdf", lambda: fetch_zdf(timeout=timeout)))
+        fetchers.append(("zdf", lambda: fetch_zdf(timeout=timeout, extra_queries=custom_queries)))
     if source_cfg.get("prosiebensat1", True):
-        fetchers.append(("prosiebensat1", lambda: fetch_prosiebensat1(timeout=timeout)))
+        fetchers.append(("prosiebensat1", lambda: fetch_prosiebensat1(timeout=timeout, extra_queries=custom_queries)))
     if source_cfg.get("ndr", True):
         fetchers.append(("ndr", lambda: fetch_ndr(timeout=timeout)))
     if source_cfg.get("wdr", True):
@@ -118,9 +132,9 @@ def run(config_path: Path, state_path: Path, output_dir: Path) -> int:
     if source_cfg.get("karriere_at", True):
         fetchers.append(("karriere_at", lambda: fetch_karriere_at(timeout=timeout)))
     if source_cfg.get("jobs_ch", True):
-        fetchers.append(("jobs_ch", lambda: fetch_jobs_ch(timeout=timeout)))
+        fetchers.append(("jobs_ch", lambda: fetch_jobs_ch(timeout=timeout, extra_queries=custom_queries)))
     if source_cfg.get("linkedin_guest", True):
-        fetchers.append(("linkedin_guest", lambda: fetch_linkedin_guest(timeout=timeout)))
+        fetchers.append(("linkedin_guest", lambda: fetch_linkedin_guest(timeout=timeout, extra_queries=custom_queries)))
     if source_cfg.get("slashcam", True):
         fetchers.append(("slashcam", lambda: fetch_slashcam(timeout=timeout)))
     if source_cfg.get("film_tv_video", True):
@@ -128,7 +142,9 @@ def run(config_path: Path, state_path: Path, output_dir: Path) -> int:
     if source_cfg.get("stagepool", True):
         fetchers.append(("stagepool", lambda: fetch_stagepool(timeout=timeout)))
     if source_cfg.get("adzuna_optional", True):
-        fetchers.append(("adzuna_optional", lambda: fetch_adzuna_optional(timeout=timeout)))
+        fetchers.append(
+            ("adzuna_optional", lambda: fetch_adzuna_optional(timeout=timeout, extra_queries=custom_queries))
+        )
 
     all_matched: list[JobListing] = []
     stats_list: list[SourceStats] = []

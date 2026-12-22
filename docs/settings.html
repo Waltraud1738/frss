@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Sucheinstellungen – RSS Job-Feed</title>
+  <style>
+    :root {
+      --bg: #0d0f14;
+      --surface: #151923;
+      --surface-2: #1c2230;
+      --surface-3: #232b3d;
+      --border: #283044;
+      --text: #eef1f7;
+      --muted: #9aa5bc;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --purple: #c084fc;
+      --purple-soft: rgba(192, 132, 252, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 6.5rem;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 2rem;
+    }
+    a { color: var(--accent); }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+    }
+    .back-link:hover { color: var(--accent); }
+    h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+    }
+    .conn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .conn-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .conn-pill.connected {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: var(--green-soft);
+      color: #a7f3d0;
+    }
+    .conn-pill.connected .dot { background: var(--green); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.3rem 1.35rem;
+      margin-bottom: 1.25rem;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .card h2 {
+      margin: 0 0 0.2rem;
+      font-size: 1.12rem;
+    }
+    .card-sub {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .role-toggle {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 0.9rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      user-select: none;
+    }
+    .role-toggle:hover { border-color: #3d4b6a; }
+    .role-toggle.active {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .role-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .role-name { font-weight: 600; font-size: 0.94rem; }
+    .role-desc { font-size: 0.79rem; color: var(--muted); }
+    /* Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #334155;
+      border-radius: 999px;
+      transition: background 0.18s;
+      cursor: pointer;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      left: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.18s;
+    }
+    .switch input:checked + .slider { background: var(--accent); }
+    .switch input:checked + .slider::before { transform: translateX(18px); }
+
+    .field-group { margin-bottom: 1.15rem; }
+    .field-group:last-child { margin-bottom: 0; }
+    .field-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.2rem;
+    }
+    .field-help {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 0 0 0.55rem;
+    }
+    .tag-editor {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.5rem 0.65rem;
+      min-height: 46px;
+    }
+    .tag-editor:focus-within { border-color: var(--accent); }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .chip-include { background: var(--purple-soft); border-color: rgba(192, 132, 252, 0.35); color: #e9d5ff; }
+    .chip-location { background: var(--blue-soft); border-color: rgba(56, 189, 248, 0.35); color: #bae6fd; }
+    .chip-exclude { background: var(--red-soft); border-color: rgba(248, 113, 113, 0.35); color: #fecaca; }
+    .chip button {
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      padding: 0;
+      font-size: 0.95rem;
+      line-height: 1;
+      opacity: 0.75;
+    }
+    .chip button:hover { opacity: 1; }
+    .tag-input-row {
+      display: flex;
+      gap: 0.45rem;
+      flex: 1;
+      min-width: 180px;
+    }
+    .tag-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 0.88rem;
+      outline: none;
+      min-width: 120px;
+    }
+    .suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      margin-top: 0.5rem;
+    }
+    .sugg-btn {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 999px;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .sugg-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .row-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .text-input {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.9rem;
+    }
+    .text-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .source-group-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 1rem 0 0.5rem;
+    }
+    .source-group-title:first-of-type { margin-top: 0.25rem; }
+    .sources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 0.55rem;
+    }
+    .source-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+    }
+    .source-meta { min-width: 0; }
+    .source-name { font-size: 0.88rem; font-weight: 600; }
+    .source-note { font-size: 0.75rem; color: var(--muted); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.5rem 0.9rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-sm { font-size: 0.78rem; padding: 0.34rem 0.65rem; }
+    .btn-danger { border-color: rgba(248, 113, 113, 0.4); color: #fca5a5; }
+    .btn-danger:hover { border-color: var(--red); background: var(--red-soft); }
+
+    .preview-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .preview-num { font-size: 1.05rem; font-weight: 700; color: var(--accent); }
+    .preview-list {
+      max-height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .preview-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.83rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .preview-row.dropped { opacity: 0.52; }
+    .preview-row a { color: var(--text); text-decoration: none; font-weight: 500; }
+    .preview-row a:hover { color: var(--accent); }
+    .reason-pill {
+      font-size: 0.72rem;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .reason-ok { background: var(--green-soft); color: #6ee7b7; }
+    .reason-drop { background: var(--red-soft); color: #fca5a5; }
+
+    .token-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 1rem;
+    }
+    .steps-ol {
+      margin: 0.5rem 0 0.85rem;
+      padding-left: 1.25rem;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .steps-ol li { margin-bottom: 0.3rem; }
+    .steps-ol strong { color: var(--text); }
+    .token-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .token-row input { flex: 1; min-width: 220px; }
+
+    .status-banner {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      border: 1px solid var(--border);
+    }
+    .status-banner.show { display: block; }
+    .status-info { background: var(--blue-soft); border-color: rgba(56, 189, 248, 0.35); color: #e0f2fe; }
+    .status-ok { background: var(--green-soft); border-color: rgba(52, 211, 153, 0.4); color: #d1fae5; }
+    .status-err { background: var(--red-soft); border-color: rgba(248, 113, 113, 0.4); color: #fee2e2; }
+
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(13, 15, 20, 0.94);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 0.85rem 1.25rem;
+      z-index: 50;
+    }
+    .sticky-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .dirty-badge {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .dirty-badge.dirty { color: var(--accent); font-weight: 600; }
+    .sticky-actions {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+    details summary {
+      cursor: pointer;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+    pre.json-preview {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.85rem;
+      font-size: 0.78rem;
+      overflow-x: auto;
+      color: #cbd5e1;
+      max-height: 260px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <a class="back-link" href="./">&larr; Zurück zur Job-Übersicht &amp; RSS-Feeds</a>
+        <h1>⚙️ Sucheinstellungen</h1>
+      </div>
+      <button type="button" id="connPill" class="conn-pill" onclick="document.getElementById('githubCard').scrollIntoView({behavior:'smooth'})">
+        <span class="dot"></span>
+        <span id="connText">GitHub nicht verbunden</span>
+      </button>
+    </div>
+
+    <div id="loadError" class="status-banner status-err"></div>
+
+    <!-- 1. Rollen & aktive Suchbegriffe -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>1. Nach welchen Jobs gesucht wird</h2>
+          <p class="card-sub">Wähle die aktiven Rollen für deinen Haupt-RSS-Feed und ergänze eigene Suchbegriffe.</p>
+        </div>
+      </div>
+
+      <div class="roles-grid" id="rolesGrid"></div>
+
+      <div class="field-group">
+        <label class="field-label" for="customQueryInput">Eigene Suchbegriffe (aktiv auf Portalen suchen + im RSS aufnehmen)</label>
+        <p class="field-help">Diese Begriffe werden bei den Jobportalen aktiv abgefragt und landen unter „Eigene Suche“ in deinem RSS-Feed.</p>
+        <div class="tag-editor" id="customQueryEditor">
+          <div class="tag-input-row">
+            <input id="customQueryInput" class="tag-input" type="text" placeholder="z. B. DIT, Steadicam, Gaffer, Tonmeister..." />
+            <button type="button" class="btn btn-sm" onclick="addTagFromInput('custom_search_queries', 'customQueryInput')">+ Hinzufügen</button>
+          </div>
+        </div>
+        <div class="suggestions" id="customQuerySugg"></div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="extraIncludeInput">Zusätzliche Filter-Wörter (nur filtern, ohne zusätzliche Suchanfragen)</label>
+        <p class="field-help">Optional: Begriffe, die in bereits geladenen Feeds (wie dasauge, slashCAM, StagePool, TVN, Bavaria) zusätzlich matchen sollen.</p>
+        <div class="tag-editor" id="extraIncludeEditor">
+          <div class="tag-input-row">
+            <input id="extraIncludeInput" class="tag-input" type="text" placeholder="z. B. Bildregie, Live-Produktion, Kran..." />
+            <button type="button" class="btn btn-sm" onclick="addTagFromInput('extra_include_keywords', 'extraIncludeInput')">+ Hinzufügen</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Filter: Was beim RSS ankommt -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>2. Was beim RSS-Feed ankommt (Filter)</h2>
+          <p class="card-sub">Grenze Regionen ein, blende unerwünschte Stellen aus und steuere Alter &amp; Umfang des Feeds.</p>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="row-toggle">
+          <div>
+            <div class="field-label" style="margin:0">Ausbildung, Praktikum &amp; Werkstudent ausblenden</div>
+            <div class="field-help" style="margin:0.15rem 0 0">Blendet Azubi-, Praktikums-, Volontariats- und Werkstudentenstellen automatisch aus.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="excludeAusbildung" onchange="onSimpleChange()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="locationInput">Nur bestimmte Orte / Regionen (leer = gesamter DACH-Raum)</label>
+        <p class="field-help">Wenn hier mindestens ein Ort steht, kommen nur noch passende Stellen aus diesen Städten/Regionen im RSS-Feed an.</p>
+        <div class="tag-editor" id="locationEditor">
+          <div class="tag-input-row">
+            <input id="locationInput" class="tag-input" type="text" placeholder="z. B. Berlin, Köln, München, Hamburg..." />
+            <button type="button" class="btn btn-sm" onclick="addTagFromInput('include_locations', 'locationInput')">+ Hinzufügen</button>
+          </div>
+        </div>
+        <div class="suggestions" id="locationSugg"></div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="excludeInput">Ausschluss-Wörter (diese Jobs niemals im RSS anzeigen)</label>
+        <p class="field-help">Sobald eines dieser Wörter in Titel oder Beschreibung vorkommt, wird die Stelle herausgefiltert.</p>
+        <div class="tag-editor" id="excludeEditor">
+          <div class="tag-input-row">
+            <input id="excludeInput" class="tag-input" type="text" placeholder="z. B. Teilzeit, befristet, No Budget, Social Media..." />
+            <button type="button" class="btn btn-sm" onclick="addTagFromInput('extra_exclude_keywords', 'excludeInput')">+ Hinzufügen</button>
+          </div>
+        </div>
+        <div class="suggestions" id="excludeSugg"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field-group">
+          <label class="field-label" for="maxAgeInput">Max. Alter im Feed (Tage)</label>
+          <input id="maxAgeInput" class="text-input" type="number" min="3" max="180" step="1" onchange="onSimpleChange()" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="maxItemsInput">Max. Einträge pro Feed</label>
+          <input id="maxItemsInput" class="text-input" type="number" min="10" max="500" step="10" onchange="onSimpleChange()" />
+        </div>
+        <div class="field-group" style="grid-column: 1 / -1;">
+          <label class="field-label" for="feedTitleInput">Feed-Titel im RSS-Reader</label>
+          <input id="feedTitleInput" class="text-input" type="text" onchange="onSimpleChange()" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Quellen -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>3. Aktive Job-Quellen</h2>
+          <p class="card-sub">Schalte einzelne Portale, Sender oder Filmstudios jederzeit ein oder aus.</p>
+        </div>
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" onclick="setAllSources(true)">Alle aktivieren</button>
+          <button type="button" class="btn btn-sm" onclick="resetRecommendedSources()">Empfohlene</button>
+        </div>
+      </div>
+      <div id="sourcesContainer"></div>
+    </section>
+
+    <!-- 4. Live-Vorschau -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>4. Live-Vorschau deiner Filter</h2>
+          <p class="card-sub">Simuliert sofort auf den zuletzt geladenen Stellen, was mit deinen aktuellen Einstellungen im RSS-Feed ankommt.</p>
+        </div>
+        <label style="font-size:0.82rem; color:var(--muted); display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
+          <input type="checkbox" id="showDroppedToggle" onchange="renderPreview()" />
+          Auch herausgefilterte zeigen
+        </label>
+      </div>
+      <div class="preview-summary">
+        <div>
+          <span class="preview-num" id="previewStats">Lade aktuelle Jobs…</span>
+          <div style="font-size:0.78rem; color:var(--muted)" id="previewHint">Hinweis: Neu hinzugefügte „Eigene Suchbegriffe“ bringen zusätzliche Stellen erst nach dem nächsten Abruf.</div>
+        </div>
+      </div>
+      <div class="preview-list" id="previewList"></div>
+    </section>
+
+    <!-- 5. GitHub-Verbindung zum direkten Speichern -->
+    <section class="card" id="githubCard">
+      <div class="card-head">
+        <div>
+          <h2>5. Direkt auf GitHub speichern &amp; Feed neu laden</h2>
+          <p class="card-sub">Damit diese Seite deine Änderungen direkt in <code>config.json</code> speichern und den RSS-Feed sofort aktualisieren kann, brauchst du einmalig einen auf dieses Repo begrenzten GitHub-Token.</p>
+        </div>
+      </div>
+
+      <div class="token-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap; margin-bottom:0.5rem;">
+          <strong style="font-size:0.9rem;">Einmalige Einrichtung (ca. 30 Sekunden)</strong>
+          <a class="btn btn-sm" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">🔑 Token bei GitHub erstellen &rarr;</a>
+        </div>
+        <ol class="steps-ol">
+          <li>Klicke oben auf <strong>„Token bei GitHub erstellen“</strong> (Fine-Grained Personal Access Token).</li>
+          <li>Wähle unter <strong>Repository access → Only select repositories</strong> nur dein Repo <strong id="repoNameLabel">Waltraud1738/frss</strong>.</li>
+          <li>Vergib unter <strong>Permissions → Repository permissions</strong> genau zwei Rechte: <strong>Contents: Read and write</strong> und <strong>Actions: Read and write</strong>.</li>
+          <li>Token unten einfügen und speichern. Er bleibt <strong>ausschließlich lokal in diesem Browser</strong> (<code>localStorage</code>) und wird niemals hochgeladen.</li>
+        </ol>
+
+        <div class="token-row">
+          <input id="tokenInput" class="text-input" type="password" placeholder="github_pat_..." autocomplete="off" />
+          <button type="button" class="btn btn-primary" onclick="saveAndTestToken()">Verbinden &amp; testen</button>
+          <button type="button" class="btn btn-danger" id="clearTokenBtn" onclick="clearToken()" style="display:none">Token löschen</button>
+        </div>
+        <div id="tokenStatus" class="status-banner"></div>
+      </div>
+
+      <details>
+        <summary>Aktuelle <code>config.json</code> anzeigen / manuell exportieren (ohne Token)</summary>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin:0.65rem 0;">
+          <button type="button" class="btn btn-sm" onclick="copyConfigJson()">📋 JSON kopieren</button>
+          <button type="button" class="btn btn-sm" onclick="downloadConfigJson()">⬇️ config.json herunterladen</button>
+          <a class="btn btn-sm" id="editOnGithubLink" href="#" target="_blank" rel="noopener">↗ Direkt auf GitHub bearbeiten</a>
+        </div>
+        <pre class="json-preview" id="jsonPreview"></pre>
+      </details>
+
+      <div id="saveStatus" class="status-banner"></div>
+    </section>
+  </div>
+
+  <!-- Sticky Save Footer -->
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="dirty-badge" id="dirtyBadge">Geladen aus GitHub</div>
+      <div class="sticky-actions">
+        <button type="button" class="btn" id="saveOnlyBtn" onclick="saveToGitHub(false)">💾 Nur speichern</button>
+        <button type="button" class="btn btn-primary" id="saveAndRunBtn" onclick="saveToGitHub(true)">🚀 Speichern &amp; RSS sofort aktualisieren</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Auto-detect owner/repo from GitHub Pages URL (e.g. waltraud1738.github.io/frss/)
+    function detectRepo() {
+      const host = window.location.hostname;
+      const pathParts = window.location.pathname.split('/').filter(Boolean);
+      if (host.endsWith('.github.io') && pathParts.length >= 1) {
+        return { owner: host.replace('.github.io', ''), repo: pathParts[0] };
+      }
+      return { owner: 'Waltraud1738', repo: 'frss' };
+    }
+
+    const REPO = detectRepo();
+    const TOKEN_KEY = `frss_gh_token_${REPO.owner}_${REPO.repo}`;
+    document.getElementById('repoNameLabel').textContent = `${REPO.owner}/${REPO.repo}`;
+    document.getElementById('editOnGithubLink').href = `https://github.com/${REPO.owner}/${REPO.repo}/edit/main/config.json`;
+
+    const ROLES_META = [
+      {
+        key: 'mediengestalter',
+        name: 'Mediengestalter Bild & Ton',
+        desc: 'Inkl. Broadcast / EVS / Visual Operator, Sendestudio, Hauptschaltraum & Ü-Wagen',
+      },
+      {
+        key: 'camera_operator',
+        name: 'Kamera Operator / DoP',
+        desc: 'Camera Operator, Kameramann / Kamerafrau, EB-Kamera, Live- & Studiokamera',
+      },
+      {
+        key: 'ac',
+        name: '1. AC (Focus Puller) & 2. AC',
+        desc: '1./2. Kameraassistenz, Schärfeassistenz, Clapper Loader, Materialassistenz',
+      },
+      {
+        key: 'custom',
+        name: 'Eigene Suchbegriffe',
+        desc: 'Alle Treffer aus deinen eigenen Suchbegriffen & Zusatz-Keywords unten',
+      },
+    ];
+
+    const SOURCE_GROUPS = [
+      {
+        title: 'Große Jobportale & APIs',
+        items: [
+          { key: 'arbeitsagentur', label: 'Bundesagentur für Arbeit', note: 'Offizielle REST API v6 (DE)' },
+          { key: 'xing', label: 'XING Jobs', note: 'Sender, Studios, Produktionen' },
+          { key: 'kimeta', label: 'Kimeta', note: 'Meta-Suche (u. a. UFA, StepStone)' },
+          { key: 'jobware', label: 'Jobware', note: 'Fach-Stellenbörse (DE)' },
+          { key: 'linkedin_guest', label: 'LinkedIn Jobs', note: 'Öffentliche Jobsuche (DE)' },
+          { key: 'karriere_at', label: 'karriere.at', note: 'Österreichs größtes Portal' },
+          { key: 'jobs_ch', label: 'jobs.ch', note: 'Schweizer Jobportal' },
+        ],
+      },
+      {
+        title: 'Film-, Kreativ- & Crew-Börsen',
+        items: [
+          { key: 'dasauge', label: 'dasauge (DE / AT / CH)', note: 'Offizielle Atom-Feeds (DACH)' },
+          { key: 'slashcam', label: 'slashCAM Forum', note: 'Crew- & Job-Börse (Freelance)' },
+          { key: 'stagepool', label: 'StagePool', note: 'Offizieller RSS-Feed (gefiltert)' },
+          { key: 'film_tv_video', label: 'film-tv-video.de', note: 'Broadcast- & Filmtechnik-Portal' },
+        ],
+      },
+      {
+        title: 'TV-Sender & Filmstudios direkt',
+        items: [
+          { key: 'tvn_group', label: 'TVN Group', note: 'Live-TV, Ü-Wagen, freie Kameraleute' },
+          { key: 'rtl_bertelsmann', label: 'RTL / UFA Karriere', note: 'Direktportal inkl. Tagessatzbasis' },
+          { key: 'bavaria_film', label: 'Bavaria Film & Studios', note: 'München / Köln (EVS, Studio)' },
+          { key: 'constantin_film', label: 'Constantin Film', note: 'Film- & TV-Produktion' },
+          { key: 'zdf', label: 'ZDF Karriere', note: 'Mainz & Landesstudios' },
+          { key: 'prosiebensat1', label: 'ProSiebenSat.1', note: 'Unterföhring / Köln / Berlin' },
+          { key: 'wdr', label: 'WDR Karriere', note: 'NRW (Fest & Freie Mitarbeit)' },
+          { key: 'hr', label: 'Hessischer Rundfunk', note: 'Frankfurt (Direkt & Frei)' },
+          { key: 'ndr', label: 'NDR Karriere', note: 'Hinweis: blockt oft US-Cloud-IPs' },
+          { key: 'adzuna_optional', label: 'Adzuna (optional)', note: 'Nur aktiv mit GitHub Secrets' },
+        ],
+      },
+    ];
+
+    const SUGGESTIONS = {
+      custom_search_queries: ['DIT', 'Steadicam', 'Gaffer', 'Oberbeleuchter', 'Tonmeister', 'Colorist', 'Drohnenpilot', 'Video Assist', 'Cutter'],
+      include_locations: ['Berlin', 'Köln', 'München', 'Hamburg', 'Frankfurt', 'Stuttgart', 'Leipzig', 'Wien', 'Zürich', 'Remote'],
+      extra_exclude_keywords: ['Teilzeit', 'befristet', 'No Budget', 'Social Media', 'Quereinstieg', 'Kreuzfahrt'],
+    };
+
+    const SOURCE_KEY_BY_LABEL = {
+      'Bundesagentur für Arbeit': 'arbeitsagentur',
+      'dasauge': 'dasauge',
+      'XING Jobs': 'xing',
+      'Kimeta': 'kimeta',
+      'Jobware': 'jobware',
+      'RTL / UFA Karriere': 'rtl_bertelsmann',
+      'TVN Group': 'tvn_group',
+      'ZDF Karriere': 'zdf',
+      'ProSiebenSat.1 Karriere': 'prosiebensat1',
+      'NDR Karriere': 'ndr',
+      'WDR Karriere': 'wdr',
+      'HR Karriere': 'hr',
+      'Bavaria Film': 'bavaria_film',
+      'Constantin Film': 'constantin_film',
+      'karriere.at': 'karriere_at',
+      'jobs.ch': 'jobs_ch',
+      'LinkedIn Jobs': 'linkedin_guest',
+      'slashCAM Forum': 'slashcam',
+      'film-tv-video.de': 'film_tv_video',
+      'StagePool': 'stagepool',
+      'Adzuna': 'adzuna_optional',
+    };
+
+    let config = null;
+    let configSha = null;
+    let initialJson = '';
+    let snapshotJobs = [];
+
+    function getToken() {
+      return (localStorage.getItem(TOKEN_KEY) || '').trim();
+    }
+
+    function updateConnBadge(connectedUser) {
+      const pill = document.getElementById('connPill');
+      const txt = document.getElementById('connText');
+      const clearBtn = document.getElementById('clearTokenBtn');
+      const token = getToken();
+      if (token) {
+        pill.classList.add('connected');
+        txt.textContent = connectedUser ? `Verbunden (${connectedUser}) ✓` : `GitHub-Token gespeichert ✓`;
+        clearBtn.style.display = '';
+      } else {
+        pill.classList.remove('connected');
+        txt.textContent = 'GitHub nicht verbunden';
+        clearBtn.style.display = 'none';
+      }
+    }
+
+    function showBanner(id, type, html) {
+      const el = document.getElementById(id);
+      el.className = `status-banner show status-${type}`;
+      el.innerHTML = html;
+    }
+
+    function hideBanner(id) {
+      document.getElementById(id).className = 'status-banner';
+    }
+
+    function ensureConfigShape(cfg) {
+      cfg.feed = cfg.feed || {};
+      cfg.filters = cfg.filters || {};
+      cfg.filters.enabled_roles = Object.assign(
+        { mediengestalter: true, camera_operator: true, ac: true, custom: true },
+        cfg.filters.enabled_roles || {}
+      );
+      cfg.filters.include_locations = cfg.filters.include_locations || [];
+      cfg.filters.custom_search_queries = cfg.filters.custom_search_queries || [];
+      cfg.filters.extra_include_keywords = cfg.filters.extra_include_keywords || [];
+      cfg.filters.extra_exclude_keywords = cfg.filters.extra_exclude_keywords || [];
+      if (typeof cfg.filters.exclude_ausbildung_and_praktikum !== 'boolean') {
+        cfg.filters.exclude_ausbildung_and_praktikum = true;
+      }
+      cfg.sources = cfg.sources || {};
+      cfg.http = cfg.http || { timeout_seconds: 15, max_workers: 6 };
+      return cfg;
+    }
+
+    async function loadConfig() {
+      const token = getToken();
+      const headers = { Accept: 'application/vnd.github+json' };
+      if (token) headers.Authorization = `Bearer ${token}`;
+
+      try {
+        const resp = await fetch(
+          `https://api.github.com/repos/${REPO.owner}/${REPO.repo}/contents/config.json?ref=main&t=${Date.now()}`,
+          { headers, cache: 'no-store' }
+        );
+        if (!resp.ok) throw new Error(`GitHub API HTTP ${resp.status}`);
+        const data = await resp.json();
+        configSha = data.sha;
+        const decoded = new TextDecoder().decode(
+          Uint8Array.from(atob(data.content.replace(/\n/g, '')), c => c.charCodeAt(0))
+        );
+        config = ensureConfigShape(JSON.parse(decoded));
+      } catch (err) {
+        // Fallback to raw.githubusercontent.com
+        try {
+          const r2 = await fetch(
+            `https://raw.githubusercontent.com/${REPO.owner}/${REPO.repo}/main/config.json?t=${Date.now()}`,
+            { cache: 'no-store' }
+          );
+          if (!r2.ok) throw new Error(`HTTP ${r2.status}`);
+          config = ensureConfigShape(await r2.json());
+        } catch (err2) {
+          showBanner('loadError', 'err', `Konnte <code>config.json</code> nicht laden (${err2.message}).`);
+          return;
+        }
+      }
+      initialJson = JSON.stringify(config, null, 2);
+      renderAll();
+    }
+
+    async function loadJobsSnapshot() {
+      try {
+        const resp = await fetch(`./jobs.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (resp.ok) {
+          const data = await resp.json();
+          snapshotJobs = data.jobs || [];
+          renderPreview();
+        }
+      } catch (_) {}
+    }
+
+    function renderAll() {
+      renderRoles();
+      renderTagList('custom_search_queries', 'customQueryEditor', 'chip-include');
+      renderTagList('extra_include_keywords', 'extraIncludeEditor', 'chip-include');
+      renderTagList('include_locations', 'locationEditor', 'chip-location');
+      renderTagList('extra_exclude_keywords', 'excludeEditor', 'chip-exclude');
+      renderSuggestions('custom_search_queries', 'customQuerySugg');
+      renderSuggestions('include_locations', 'locationSugg');
+      renderSuggestions('extra_exclude_keywords', 'excludeSugg');
+
+      document.getElementById('excludeAusbildung').checked = !!config.filters.exclude_ausbildung_and_praktikum;
+      document.getElementById('maxAgeInput').value = config.feed.max_age_days ?? 45;
+      document.getElementById('maxItemsInput').value = config.feed.max_items ?? 150;
+      document.getElementById('feedTitleInput').value = config.feed.title || '';
+
+      renderSources();
+      updateDerivedUi();
+    }
+
+    function renderRoles() {
+      const grid = document.getElementById('rolesGrid');
+      grid.innerHTML = ROLES_META.map(r => {
+        const on = !!config.filters.enabled_roles[r.key];
+        return `
+          <label class="role-toggle ${on ? 'active' : ''}">
+            <div class="role-top">
+              <span class="role-name">${r.name}</span>
+              <span class="switch">
+                <input type="checkbox" ${on ? 'checked' : ''} onchange="toggleRole('${r.key}', this.checked)" />
+                <span class="slider"></span>
+              </span>
+            </div>
+            <span class="role-desc">${r.desc}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleRole(key, checked) {
+      config.filters.enabled_roles[key] = checked;
+      renderRoles();
+      updateDerivedUi();
+    }
+
+    function renderTagList(field, editorId, chipClass) {
+      const editor = document.getElementById(editorId);
+      const inputRow = editor.querySelector('.tag-input-row');
+      editor.querySelectorAll('.chip').forEach(el => el.remove());
+      const list = config.filters[field] || [];
+      list.forEach((val, idx) => {
+        const chip = document.createElement('span');
+        chip.className = `chip ${chipClass}`;
+        chip.innerHTML = `${escapeHtml(val)} <button type="button" title="Entfernen" onclick="removeTag('${field}', ${idx})">&times;</button>`;
+        editor.insertBefore(chip, inputRow);
+      });
+    }
+
+    function renderSuggestions(field, containerId) {
+      const el = document.getElementById(containerId);
+      const current = new Set((config.filters[field] || []).map(v => v.toLowerCase()));
+      const items = (SUGGESTIONS[field] || []).filter(s => !current.has(s.toLowerCase()));
+      el.innerHTML = items.map(s =>
+        `<button type="button" class="sugg-btn" onclick="addTag('${field}', '${s.replace(/'/g, "\\'")}')">+ ${escapeHtml(s)}</button>`
+      ).join('');
+    }
+
+    function addTag(field, rawValue) {
+      const parts = String(rawValue || '').split(',').map(s => s.trim()).filter(Boolean);
+      if (!parts.length) return;
+      const list = config.filters[field] || [];
+      const existing = new Set(list.map(v => v.toLowerCase()));
+      parts.forEach(p => {
+        if (!existing.has(p.toLowerCase())) {
+          list.push(p);
+          existing.add(p.toLowerCase());
+        }
+      });
+      config.filters[field] = list;
+      renderAll();
+    }
+
+    function addTagFromInput(field, inputId) {
+      const inp = document.getElementById(inputId);
+      addTag(field, inp.value);
+      inp.value = '';
+      inp.focus();
+    }
+
+    function removeTag(field, idx) {
+      config.filters[field].splice(idx, 1);
+      renderAll();
+    }
+
+    function onSimpleChange() {
+      config.filters.exclude_ausbildung_and_praktikum = document.getElementById('excludeAusbildung').checked;
+      config.feed.max_age_days = Math.max(3, parseInt(document.getElementById('maxAgeInput').value || '45', 10));
+      config.feed.max_items = Math.max(10, parseInt(document.getElementById('maxItemsInput').value || '150', 10));
+      config.feed.title = document.getElementById('feedTitleInput').value.trim() || 'Film, TV & Kamera Jobs (DACH)';
+      updateDerivedUi();
+    }
+
+    function renderSources() {
+      const container = document.getElementById('sourcesContainer');
+      container.innerHTML = SOURCE_GROUPS.map(g => {
+        const cards = g.items.map(s => {
+          const on = config.sources[s.key] !== false;
+          return `
+            <div class="source-item">
+              <div class="source-meta">
+                <div class="source-name">${escapeHtml(s.label)}</div>
+                <div class="source-note">${escapeHtml(s.note)}</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" ${on ? 'checked' : ''} onchange="toggleSource('${s.key}', this.checked)" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          `;
+        }).join('');
+        return `<div class="source-group-title">${escapeHtml(g.title)}</div><div class="sources-grid">${cards}</div>`;
+      }).join('');
+    }
+
+    function toggleSource(key, checked) {
+      config.sources[key] = checked;
+      updateDerivedUi();
+    }
+
+    function setAllSources(val) {
+      SOURCE_GROUPS.forEach(g => g.items.forEach(s => {
+        if (s.key !== 'ndr') config.sources[s.key] = val;
+      }));
+      renderSources();
+      updateDerivedUi();
+    }
+
+    function resetRecommendedSources() {
+      SOURCE_GROUPS.forEach(g => g.items.forEach(s => {
+        config.sources[s.key] = s.key !== 'ndr';
+      }));
+      renderSources();
+      updateDerivedUi();
+    }
+
+    function evaluateJobAgainstConfig(job) {
+      const f = config.filters;
+      const combined = `${job.title || ''} ${job.description || ''}`.toLowerCase();
+
+      // Check source toggle
+      const srcs = job.sources || [];
+      if (srcs.length) {
+        const anySrcEnabled = srcs.some(lbl => {
+          const key = SOURCE_KEY_BY_LABEL[lbl];
+          return !key || config.sources[key] !== false;
+        });
+        if (!anySrcEnabled) return { ok: false, reason: 'Quelle deaktiviert' };
+      }
+
+      // Check age
+      if (job.effective_date) {
+        const ageDays = (Date.now() - Date.parse(job.effective_date)) / 86400000;
+        if (ageDays > (config.feed.max_age_days || 45)) {
+          return { ok: false, reason: `Älter als ${config.feed.max_age_days} Tage` };
+        }
+      }
+
+      // Check Ausbildung / Praktikum
+      if (f.exclude_ausbildung_and_praktikum) {
+        if (/\b(ausbildungs?(platz|stelle|vertrag)?|auszubildende[rn]?|azubi|praktikum|praktikant|pflichtpraktikum|werkstudent|duales\s+studium|volontariat)\b/i.test(job.title || '')) {
+          return { ok: false, reason: 'Ausbildung/Praktikum' };
+        }
+      }
+
+      // Check exclude keywords
+      for (const kw of f.extra_exclude_keywords || []) {
+        if (kw && combined.includes(kw.toLowerCase())) {
+          return { ok: false, reason: `Ausgeschlossen: „${kw}“` };
+        }
+      }
+
+      // Check location filter
+      const locs = (f.include_locations || []).map(l => l.toLowerCase()).filter(Boolean);
+      if (locs.length) {
+        const hay = `${job.location || ''} ${job.title || ''} ${job.description || ''}`.toLowerCase();
+        if (!locs.some(l => hay.includes(l))) {
+          return { ok: false, reason: 'Ort außerhalb Filter' };
+        }
+      }
+
+      // Check enabled roles + custom keywords
+      const cats = (job.categories || []).filter(c => f.enabled_roles[c] !== false);
+      const customTerms = [...(f.custom_search_queries || []), ...(f.extra_include_keywords || [])].filter(Boolean);
+      const customHit = f.enabled_roles.custom !== false && customTerms.some(kw => combined.includes(kw.toLowerCase()));
+      if (!cats.length && !customHit) {
+        return { ok: false, reason: 'Rolle deaktiviert' };
+      }
+
+      return { ok: true, reason: 'Im Feed ✓' };
+    }
+
+    function renderPreview() {
+      const statsEl = document.getElementById('previewStats');
+      const listEl = document.getElementById('previewList');
+      if (!config || !snapshotJobs.length) {
+        statsEl.textContent = snapshotJobs.length ? '' : 'Noch keine Vorschau-Daten (jobs.json) vorhanden.';
+        listEl.innerHTML = '';
+        return;
+      }
+
+      const showDropped = document.getElementById('showDroppedToggle').checked;
+      const evaluated = snapshotJobs.map(j => ({ job: j, res: evaluateJobAgainstConfig(j) }));
+      const kept = evaluated.filter(e => e.res.ok);
+      statsEl.textContent = `${kept.length} von ${snapshotJobs.length} aktuellen Jobs bleiben im RSS-Feed`;
+
+      const toShow = showDropped ? evaluated : kept;
+      listEl.innerHTML = toShow.slice(0, 60).map(({ job, res }) => `
+        <div class="preview-row ${res.ok ? '' : 'dropped'}">
+          <div style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+            <a href="${escapeHtml(job.url)}" target="_blank" rel="noopener">${escapeHtml(job.title)}</a>
+            <span style="color:var(--muted)"> · ${escapeHtml([job.company, job.location].filter(Boolean).join(' · '))}</span>
+          </div>
+          <span class="reason-pill ${res.ok ? 'reason-ok' : 'reason-drop'}">${escapeHtml(res.reason)}</span>
+        </div>
+      `).join('');
+    }
+
+    function updateDerivedUi() {
+      const currentJson = JSON.stringify(config, null, 2);
+      document.getElementById('jsonPreview').textContent = currentJson;
+      const dirty = currentJson !== initialJson;
+      const badge = document.getElementById('dirtyBadge');
+      badge.textContent = dirty ? '● Ungespeicherte Änderungen' : 'Alle Änderungen gespeichert';
+      badge.className = dirty ? 'dirty-badge dirty' : 'dirty-badge';
+      renderPreview();
+    }
+
+    async function saveAndTestToken() {
+      const token = document.getElementById('tokenInput').value.trim();
+      if (!token) {
+        showBanner('tokenStatus', 'err', 'Bitte zuerst einen GitHub Personal Access Token einfügen.');
+        return;
+      }
+      showBanner('tokenStatus', 'info', 'Prüfe Verbindung zu GitHub…');
+      try {
+        const resp = await fetch(`https://api.github.com/repos/${REPO.owner}/${REPO.repo}`, {
+          headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' },
+        });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status} – Token ungültig oder kein Zugriff auf ${REPO.owner}/${REPO.repo}`);
+        const repoData = await resp.json();
+        const canPush = repoData.permissions && repoData.permissions.push;
+        localStorage.setItem(TOKEN_KEY, token);
+        document.getElementById('tokenInput').value = '';
+        updateConnBadge(REPO.owner);
+        if (!canPush) {
+          showBanner('tokenStatus', 'err', 'Token erkannt, aber Schreibrechte (<strong>Contents: Read and write</strong>) fehlen möglicherweise.');
+        } else {
+          showBanner('tokenStatus', 'ok', `Verbunden mit <strong>${REPO.owner}/${REPO.repo}</strong> ✓ Du kannst jetzt unten direkt speichern &amp; den RSS-Feed aktualisieren.`);
+        }
+        await loadConfig();
+      } catch (err) {
+        showBanner('tokenStatus', 'err', `Verbindung fehlgeschlagen: ${escapeHtml(err.message)}`);
+      }
+    }
+
+    function clearToken() {
+      localStorage.removeItem(TOKEN_KEY);
+      updateConnBadge();
+      showBanner('tokenStatus', 'info', 'Token wurde aus diesem Browser gelöscht.');
+    }
+
+    async function saveToGitHub(triggerWorkflow) {
+      // Auto-commit any text left in tag input fields
+      [
+        ['customQueryInput', 'custom_search_queries'],
+        ['extraIncludeInput', 'extra_include_keywords'],
+        ['locationInput', 'include_locations'],
+        ['excludeInput', 'extra_exclude_keywords'],
+      ].forEach(([inpId, field]) => {
+        const inp = document.getElementById(inpId);
+        if (inp && inp.value.trim()) {
+          addTag(field, inp.value);
+          inp.value = '';
+        }
+      });
+
+      const token = getToken();
+      if (!token) {
+        document.getElementById('githubCard').scrollIntoView({ behavior: 'smooth' });
+        showBanner('saveStatus', 'err', 'Bitte verbinde zuerst oben deinen GitHub-Token (oder nutze unten „JSON kopieren“ / „Direkt auf GitHub bearbeiten“).');
+        return;
+      }
+
+      const saveBtn = document.getElementById('saveOnlyBtn');
+      const runBtn = document.getElementById('saveAndRunBtn');
+      saveBtn.disabled = true;
+      runBtn.disabled = true;
+
+      try {
+        showBanner('saveStatus', 'info', 'Speichere <code>config.json</code> auf GitHub…');
+        const headers = {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+        };
+
+        // Fetch fresh SHA to avoid 409 conflicts
+        const curResp = await fetch(
+          `https://api.github.com/repos/${REPO.owner}/${REPO.repo}/contents/config.json?ref=main&t=${Date.now()}`,
+          { headers, cache: 'no-store' }
+        );
+        if (!curResp.ok) throw new Error(`Konnte aktuelle config.json nicht abrufen (HTTP ${curResp.status})`);
+        const curData = await curResp.json();
+        configSha = curData.sha;
+
+        const contentStr = JSON.stringify(config, null, 2) + '\n';
+        const utf8Bytes = new TextEncoder().encode(contentStr);
+        let binary = '';
+        utf8Bytes.forEach(b => { binary += String.fromCharCode(b); });
+        const b64 = btoa(binary);
+
+        const putResp = await fetch(
+          `https://api.github.com/repos/${REPO.owner}/${REPO.repo}/contents/config.json`,
+          {
+            method: 'PUT',
+            headers,
+            body: JSON.stringify({
+              message: 'chore(config): update search settings via web UI',
+              branch: 'main',
+              sha: configSha,
+              content: b64,
+            }),
+          }
+        );
+        if (!putResp.ok) {
+          const errBody = await putResp.text();
+          throw new Error(`Speichern fehlgeschlagen (HTTP ${putResp.status}): ${errBody.slice(0, 180)}`);
+        }
+        const putData = await putResp.json();
+        configSha = putData.content.sha;
+        initialJson = JSON.stringify(config, null, 2);
+        updateDerivedUi();
+
+        if (!triggerWorkflow) {
+          showBanner('saveStatus', 'ok', '✅ <strong>config.json gespeichert!</strong> Die neuen Einstellungen greifen automatisch beim nächsten Lauf (2× täglich).');
+          return;
+        }
+
+        showBanner('saveStatus', 'info', '✅ Gespeichert! Starte jetzt den GitHub-Actions-Lauf für deine neuen Feeds…');
+        const dispatchTime = Date.now();
+        const dispResp = await fetch(
+          `https://api.github.com/repos/${REPO.owner}/${REPO.repo}/actions/workflows/update-feed.yml/dispatches`,
+          {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ ref: 'main' }),
+          }
+        );
+        if (!dispResp.ok) {
+          throw new Error(`Config gespeichert, aber Workflow-Start fehlgeschlagen (HTTP ${dispResp.status} – prüfe „Actions: Read and write“ im Token).`);
+        }
+
+        await pollWorkflowRun(headers, dispatchTime);
+      } catch (err) {
+        showBanner('saveStatus', 'err', `❌ ${escapeHtml(err.message)}`);
+      } finally {
+        saveBtn.disabled = false;
+        runBtn.disabled = false;
+      }
+    }
+
+    async function pollWorkflowRun(headers, startedAtMs) {
+      for (let attempt = 0; attempt < 35; attempt++) {
+        await new Promise(r => setTimeout(r, 4000));
+        try {
+          const r = await fetch(
+            `https://api.github.com/repos/${REPO.owner}/${REPO.repo}/actions/workflows/update-feed.yml/runs?per_page=3&t=${Date.now()}`,
+            { headers, cache: 'no-store' }
+          );
+          if (!r.ok) continue;
+          const d = await r.json();
+          const run = (d.workflow_runs || []).find(x => Date.parse(x.created_at) >= startedAtMs - 15000);
+          if (!run) {
+            showBanner('saveStatus', 'info', '⏳ Workflow ist eingereiht, warte auf Start…');
+            continue;
+          }
+          if (run.status !== 'completed') {
+            showBanner(
+              'saveStatus',
+              'info',
+              `⏳ Suche läuft auf GitHub Actions (Status: <strong>${escapeHtml(run.status)}</strong>)… <a href="${run.html_url}" target="_blank" rel="noopener">Live-Log öffnen</a>`
+            );
+            continue;
+          }
+          if (run.conclusion === 'success') {
+            showBanner(
+              'saveStatus',
+              'ok',
+              `🎉 <strong>Fertig!</strong> Der Workflow lief erfolgreich durch. GitHub Pages aktualisiert <a href="./feed.xml" target="_blank">feed.xml</a> und die <a href="./">Übersicht</a> in ca. 30 Sekunden.`
+            );
+            setTimeout(loadJobsSnapshot, 35000);
+            return;
+          } else {
+            showBanner(
+              'saveStatus',
+              'err',
+              `⚠️ Workflow beendet mit Status <strong>${escapeHtml(run.conclusion || 'failed')}</strong>. <a href="${run.html_url}" target="_blank" rel="noopener">Log prüfen</a>`
+            );
+            return;
+          }
+        } catch (_) {}
+      }
+      showBanner('saveStatus', 'info', `Workflow läuft noch im Hintergrund – <a href="https://github.com/${REPO.owner}/${REPO.repo}/actions" target="_blank" rel="noopener">Status auf GitHub ansehen</a>.`);
+    }
+
+    function copyConfigJson() {
+      navigator.clipboard.writeText(JSON.stringify(config, null, 2) + '\n').then(() => {
+        showBanner('saveStatus', 'ok', '📋 <code>config.json</code> wurde in die Zwischenablage kopiert.');
+      });
+    }
+
+    function downloadConfigJson() {
+      const blob = new Blob([JSON.stringify(config, null, 2) + '\n'], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'config.json';
+      a.click();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Bind Enter key on tag inputs
+    [
+      ['customQueryInput', 'custom_search_queries'],
+      ['extraIncludeInput', 'extra_include_keywords'],
+      ['locationInput', 'include_locations'],
+      ['excludeInput', 'extra_exclude_keywords'],
+    ].forEach(([inpId, field]) => {
+      document.getElementById(inpId).addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addTagFromInput(field, inpId);
+        }
+      });
+    });
+
+    updateConnBadge();
+    loadConfig();
+    loadJobsSnapshot();
+  </script>
+</body>
+</html>

@@ -35,11 +35,26 @@ def http_get(url: str, headers: dict[str, str] | None = None, timeout: int = 15)
         return raw.decode(charset, errors="replace")
 
 
+def _merge_queries(base: list[str], extra: list[str] | None) -> list[str]:
+    seen = {q.lower() for q in base}
+    merged = list(base)
+    for q in extra or []:
+        cleaned = clean_whitespace(q)
+        if cleaned and cleaned.lower() not in seen:
+            seen.add(cleaned.lower())
+            merged.append(cleaned)
+    return merged
+
+
 # ---------------------------------------------------------------------------
 # 1. Bundesagentur für Arbeit — Offizielle Jobsuche REST API v6
 # ---------------------------------------------------------------------------
 
-def fetch_arbeitsagentur(timeout: int = 15, include_ausbildung: bool = False) -> tuple[list[JobListing], SourceStats]:
+def fetch_arbeitsagentur(
+    timeout: int = 15,
+    include_ausbildung: bool = False,
+    extra_queries: list[str] | None = None,
+) -> tuple[list[JobListing], SourceStats]:
     stats = SourceStats(
         name="arbeitsagentur",
         label="Bundesagentur für Arbeit",
@@ -55,6 +70,12 @@ def fetch_arbeitsagentur(timeout: int = 15, include_ausbildung: bool = False) ->
         ("Broadcast Operator", 25),
         ("Broadcast", 50),
     ]
+    existing_ba = {q[0].lower() for q in queries}
+    for eq in extra_queries or []:
+        cleaned = clean_whitespace(eq)
+        if cleaned and cleaned.lower() not in existing_ba:
+            existing_ba.add(cleaned.lower())
+            queries.append((cleaned, 25))
     angebotsarten = [1, 2] + ([4] if include_ausbildung else [])
     headers = {"X-API-Key": "jobboerse-jobsuche"}
 
@@ -267,21 +288,24 @@ class _CardTextCollector(HTMLParser):
             self.texts.append(text)
 
 
-def fetch_xing(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
+def fetch_xing(timeout: int = 15, extra_queries: list[str] | None = None) -> tuple[list[JobListing], SourceStats]:
     stats = SourceStats(
         name="xing",
         label="XING Jobs",
         url="https://www.xing.com/jobs",
     )
-    queries = [
-        "Mediengestalter Bild und Ton",
-        "Camera Operator",
-        "Kamera Operator",
-        "Kameramann",
-        "Kameraassistent",
-        "Focus Puller",
-        "1. AC Kamera",
-    ]
+    queries = _merge_queries(
+        [
+            "Mediengestalter Bild und Ton",
+            "Camera Operator",
+            "Kamera Operator",
+            "Kameramann",
+            "Kameraassistent",
+            "Focus Puller",
+            "1. AC Kamera",
+        ],
+        extra_queries,
+    )
     jobs: list[JobListing] = []
     seen_urls: set[str] = set()
     errors: list[str] = []
@@ -454,19 +478,22 @@ def fetch_kimeta(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
 # 5. Jobware — Deutsche Fach-Stellenbörse (inkl. Deutsche Welle, ÖRR, Studios)
 # ---------------------------------------------------------------------------
 
-def fetch_jobware(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
+def fetch_jobware(timeout: int = 15, extra_queries: list[str] | None = None) -> tuple[list[JobListing], SourceStats]:
     stats = SourceStats(
         name="jobware",
         label="Jobware",
         url="https://www.jobware.de/",
     )
-    queries = [
-        "Mediengestalter Bild und Ton",
-        "Kameramann",
-        "Camera Operator",
-        "Kameraassistent",
-        "Broadcast Operator",
-    ]
+    queries = _merge_queries(
+        [
+            "Mediengestalter Bild und Ton",
+            "Kameramann",
+            "Camera Operator",
+            "Kameraassistent",
+            "Broadcast Operator",
+        ],
+        extra_queries,
+    )
     jobs: list[JobListing] = []
     seen_urls: set[str] = set()
     errors: list[str] = []
@@ -530,7 +557,7 @@ def fetch_jobware(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
 # 6. RTL / UFA / Bertelsmann Karriereportal (Direct Broadcaster Jobs)
 # ---------------------------------------------------------------------------
 
-def fetch_rtl_bertelsmann(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
+def fetch_rtl_bertelsmann(timeout: int = 15, extra_queries: list[str] | None = None) -> tuple[list[JobListing], SourceStats]:
     stats = SourceStats(
         name="rtl_bertelsmann",
         label="RTL / UFA Karriere",
@@ -543,6 +570,12 @@ def fetch_rtl_bertelsmann(timeout: int = 15) -> tuple[list[JobListing], SourceSt
         "https://jobsearch.createyourowncareer.com/search/?q=Mediengestalter+Bild+und+Ton",
         "https://jobsearch.createyourowncareer.com/search/?q=Camera+Operator",
     ]
+    for eq in extra_queries or []:
+        cleaned = clean_whitespace(eq)
+        if cleaned:
+            endpoints.append(
+                "https://jobsearch.createyourowncareer.com/RTL/search/?" + urllib.parse.urlencode({"q": cleaned})
+            )
     jobs: list[JobListing] = []
     seen_urls: set[str] = set()
     errors: list[str] = []
@@ -649,9 +682,10 @@ def _fetch_successfactors_portal(
     base_url: str,
     company: str,
     timeout: int = 15,
+    extra_queries: list[str] | None = None,
 ) -> tuple[list[JobListing], SourceStats]:
     stats = SourceStats(name=name, label=label, url=f"{base_url}/search/?q=&locale=de_DE")
-    queries = ["", "Kamera", "Mediengestalter", "Broadcast", "Operator"]
+    queries = _merge_queries(["", "Kamera", "Mediengestalter", "Broadcast", "Operator"], extra_queries)
     jobs: list[JobListing] = []
     seen_urls: set[str] = set()
     errors: list[str] = []
@@ -698,23 +732,25 @@ def _fetch_successfactors_portal(
     return jobs, stats
 
 
-def fetch_zdf(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
+def fetch_zdf(timeout: int = 15, extra_queries: list[str] | None = None) -> tuple[list[JobListing], SourceStats]:
     return _fetch_successfactors_portal(
         name="zdf",
         label="ZDF Karriere",
         base_url="https://jobs.zdf.de",
         company="ZDF",
         timeout=timeout,
+        extra_queries=extra_queries,
     )
 
 
-def fetch_prosiebensat1(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
+def fetch_prosiebensat1(timeout: int = 15, extra_queries: list[str] | None = None) -> tuple[list[JobListing], SourceStats]:
     return _fetch_successfactors_portal(
         name="prosiebensat1",
         label="ProSiebenSat.1 Karriere",
         base_url="https://jobs.prosiebensat1.com",
         company="ProSiebenSat.1",
         timeout=timeout,
+        extra_queries=extra_queries,
     )
 
 
@@ -1085,13 +1121,13 @@ def _find_jobsch_list(obj: object) -> list[dict]:
     return []
 
 
-def fetch_jobs_ch(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
+def fetch_jobs_ch(timeout: int = 15, extra_queries: list[str] | None = None) -> tuple[list[JobListing], SourceStats]:
     stats = SourceStats(
         name="jobs_ch",
         label="jobs.ch",
         url="https://www.jobs.ch/de/stellenangebote/",
     )
-    terms = ["Kamera", "Camera Operator", "Mediengestalter Bild und Ton", "Kameramann", "Broadcast"]
+    terms = _merge_queries(["Kamera", "Camera Operator", "Mediengestalter Bild und Ton", "Kameramann", "Broadcast"], extra_queries)
     jobs: list[JobListing] = []
     seen_ids: set[str] = set()
     errors: list[str] = []
@@ -1154,19 +1190,22 @@ def fetch_jobs_ch(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
 # 21. LinkedIn Jobs (Public Guest Preview — höflich gepaced & fail-soft)
 # ---------------------------------------------------------------------------
 
-def fetch_linkedin_guest(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
+def fetch_linkedin_guest(timeout: int = 15, extra_queries: list[str] | None = None) -> tuple[list[JobListing], SourceStats]:
     stats = SourceStats(
         name="linkedin_guest",
         label="LinkedIn Jobs",
         url="https://www.linkedin.com/jobs/",
     )
-    queries = [
-        "Camera Operator",
-        "Mediengestalter Bild und Ton",
-        "Kameraassistent",
-        "Focus Puller",
-        "Kameramann",
-    ]
+    queries = _merge_queries(
+        [
+            "Camera Operator",
+            "Mediengestalter Bild und Ton",
+            "Kameraassistent",
+            "Focus Puller",
+            "Kameramann",
+        ],
+        extra_queries,
+    )
     jobs: list[JobListing] = []
     seen_urls: set[str] = set()
     errors: list[str] = []
@@ -1386,7 +1425,7 @@ def fetch_stagepool(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
 # 10. Optional: Adzuna DE API (nur aktiv, wenn Secrets ADZUNA_APP_ID & ADZUNA_APP_KEY gesetzt sind)
 # ---------------------------------------------------------------------------
 
-def fetch_adzuna_optional(timeout: int = 15) -> tuple[list[JobListing], SourceStats] | None:
+def fetch_adzuna_optional(timeout: int = 15, extra_queries: list[str] | None = None) -> tuple[list[JobListing], SourceStats] | None:
     app_id = os.environ.get("ADZUNA_APP_ID", "").strip()
     app_key = os.environ.get("ADZUNA_APP_KEY", "").strip()
     if not app_id or not app_key:
@@ -1397,13 +1436,16 @@ def fetch_adzuna_optional(timeout: int = 15) -> tuple[list[JobListing], SourceSt
         label="Adzuna",
         url="https://www.adzuna.de/",
     )
-    queries = [
-        "Mediengestalter Bild und Ton",
-        "Camera Operator",
-        "Kameraassistent",
-        "Focus Puller",
-        "Kameramann",
-    ]
+    queries = _merge_queries(
+        [
+            "Mediengestalter Bild und Ton",
+            "Camera Operator",
+            "Kameraassistent",
+            "Focus Puller",
+            "Kameramann",
+        ],
+        extra_queries,
+    )
     jobs: list[JobListing] = []
     seen_ids: set[str] = set()
     errors: list[str] = []
