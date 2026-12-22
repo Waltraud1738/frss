@@ -69,6 +69,8 @@ def fetch_arbeitsagentur(
         ("Focus Puller", 25),
         ("Broadcast Operator", 25),
         ("Broadcast", 50),
+        ("Freiberuflich Kamera", 25),
+        ("Kamera Tagessatz", 25),
     ]
     existing_ba = {q[0].lower() for q in queries}
     for eq in extra_queries or []:
@@ -76,6 +78,7 @@ def fetch_arbeitsagentur(
         if cleaned and cleaned.lower() not in existing_ba:
             existing_ba.add(cleaned.lower())
             queries.append((cleaned, 25))
+    # angebotsart: 1 = Arbeit, 2 = Selbstständigkeit/Freiberuflich, 4 = Ausbildung
     angebotsarten = [1, 2] + ([4] if include_ausbildung else [])
     headers = {"X-API-Key": "jobboerse-jobsuche"}
 
@@ -85,7 +88,7 @@ def fetch_arbeitsagentur(
 
     for term, size in queries:
         for art in angebotsarten:
-            if art != 1 and term not in ("Mediengestalter Bild und Ton", "Kameramann"):
+            if art == 4 and term not in ("Mediengestalter Bild und Ton", "Kameramann"):
                 continue
             params = urllib.parse.urlencode({"was": term, "size": size, "angebotsart": art})
             url = f"https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v6/jobs?{params}"
@@ -154,6 +157,7 @@ def fetch_arbeitsagentur(
                         location=location,
                         description=" | ".join(desc_bits),
                         published_at=parse_datetime(pub_raw),
+                        is_freelance=(art == 2 or str(art_label or "").upper() == "SELBSTAENDIGKEIT"),
                     )
                 )
 
@@ -303,6 +307,10 @@ def fetch_xing(timeout: int = 15, extra_queries: list[str] | None = None) -> tup
             "Kameraassistent",
             "Focus Puller",
             "1. AC Kamera",
+            "Freiberuflich Kamera",
+            "Freelance Camera Operator",
+            "Freier Kameramann",
+            "Mediengestalter Bild und Ton freiberuflich",
         ],
         extra_queries,
     )
@@ -397,6 +405,8 @@ def fetch_kimeta(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
         "stellenangebote-camera-operator",
         "stellenangebote-kamera-operator",
         "stellenangebote-bild-und-ton",
+        "stellenangebote-freelance-videograf",
+        "stellenangebote-freiberuflich-kamera",
     ]
     jobs: list[JobListing] = []
     seen_urls: set[str] = set()
@@ -623,6 +633,7 @@ def fetch_rtl_bertelsmann(timeout: int = 15, extra_queries: list[str] | None = N
     return jobs, stats
 
 
+
 # ---------------------------------------------------------------------------
 # 11. TVN Group — Live-Broadcast, Ü-Wagen, Kamera & Mediengestalter Bild & Ton
 # ---------------------------------------------------------------------------
@@ -730,6 +741,7 @@ def _fetch_successfactors_portal(
         stats.ok = False
         stats.error = "; ".join(errors[:2])
     return jobs, stats
+
 
 
 def fetch_zdf(timeout: int = 15, extra_queries: list[str] | None = None) -> tuple[list[JobListing], SourceStats]:
@@ -910,6 +922,7 @@ def fetch_hr(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
                     company="Hessischer Rundfunk (hr)",
                     location="Frankfurt am Main",
                     description=f"Stellenausschreibung beim Hessischen Rundfunk ({slug.replace('-', ' ').title()}).",
+                    is_freelance=(slug == "freie-mitarbeit"),
                 )
             )
 
@@ -1105,6 +1118,7 @@ def fetch_karriere_at(timeout: int = 15) -> tuple[list[JobListing], SourceStats]
     return jobs, stats
 
 
+
 # ---------------------------------------------------------------------------
 # 20. jobs.ch — Größtes Schweizer Jobportal (DACH, __INIT__ JSON)
 # ---------------------------------------------------------------------------
@@ -1186,6 +1200,7 @@ def fetch_jobs_ch(timeout: int = 15, extra_queries: list[str] | None = None) -> 
     return jobs, stats
 
 
+
 # ---------------------------------------------------------------------------
 # 21. LinkedIn Jobs (Public Guest Preview — höflich gepaced & fail-soft)
 # ---------------------------------------------------------------------------
@@ -1206,16 +1221,22 @@ def fetch_linkedin_guest(timeout: int = 15, extra_queries: list[str] | None = No
         ],
         extra_queries,
     )
+    # Also run a targeted Contract/Freelance search (f_JT=C) on LinkedIn
+    request_specs: list[tuple[str, bool]] = [(q, False) for q in queries] + [
+        ("Camera Operator", True),
+        ("Mediengestalter Bild und Ton", True),
+    ]
     jobs: list[JobListing] = []
     seen_urls: set[str] = set()
     errors: list[str] = []
 
-    for i, q in enumerate(queries):
+    for i, (q, contract_only) in enumerate(request_specs):
         if i > 0:
             time.sleep(1.5)
-        params = urllib.parse.urlencode(
-            {"keywords": q, "location": "Germany", "f_TPR": "r2592000", "start": 0}
-        )
+        query_params = {"keywords": q, "location": "Germany", "f_TPR": "r2592000", "start": 0}
+        if contract_only:
+            query_params["f_JT"] = "C"
+        params = urllib.parse.urlencode(query_params)
         url = f"https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?{params}"
         try:
             html = http_get(url, timeout=timeout)
@@ -1255,8 +1276,13 @@ def fetch_linkedin_guest(timeout: int = 15, extra_queries: list[str] | None = No
                     source=stats.label,
                     company=company,
                     location=location,
-                    description=f"LinkedIn Stellenangebot bei {company} ({location}).".strip(),
+                    description=(
+                        f"LinkedIn Projekt-/Contract-Ausschreibung bei {company} ({location})."
+                        if contract_only
+                        else f"LinkedIn Stellenangebot bei {company} ({location})."
+                    ).strip(),
                     published_at=pub,
+                    is_freelance=contract_only,
                 )
             )
 
@@ -1265,6 +1291,7 @@ def fetch_linkedin_guest(timeout: int = 15, extra_queries: list[str] | None = No
         stats.ok = False
         stats.error = "; ".join(errors[:2])
     return jobs, stats
+
 
 
 # ---------------------------------------------------------------------------
@@ -1488,4 +1515,122 @@ def fetch_adzuna_optional(timeout: int = 15, extra_queries: list[str] | None = N
     if errors and not jobs:
         stats.ok = False
         stats.error = "; ".join(errors[:2])
+    return jobs, stats
+
+# ---------------------------------------------------------------------------
+# 22. freelancermap.de — Projektbörse für Freiberufler & Projekte (DACH)
+# ---------------------------------------------------------------------------
+
+def fetch_freelancermap(timeout: int = 15, extra_queries: list[str] | None = None) -> tuple[list[JobListing], SourceStats]:
+    stats = SourceStats(
+        name="freelancermap",
+        label="freelancermap",
+        url="https://www.freelancermap.de/projekte",
+    )
+    queries = _merge_queries(
+        ["Kamera", "Broadcast", "Mediengestalter", "Videoproduktion", "Filmproduktion", "Camera Operator"],
+        extra_queries,
+    )
+    jobs: list[JobListing] = []
+    seen_urls: set[str] = set()
+    errors: list[str] = []
+
+    for q in queries:
+        url = "https://www.freelancermap.de/projekte?" + urllib.parse.urlencode(
+            {"query": q, "countries[0]": "1", "sort": "1"}
+        )
+        try:
+            html = http_get(url, timeout=timeout)
+        except Exception as exc:
+            errors.append(f"{q}: {exc}")
+            continue
+
+        for card in html.split('<div class="project-card">')[1:]:
+            card = card[:5000]
+            m_link = re.search(
+                r'data-testid="title"[^>]*href=["\'](/projekt/[^"\']+)["\'][^>]*>(.*?)</a>',
+                card,
+                re.S | re.I,
+            )
+            if not m_link:
+                m_link = re.search(r'href=["\'](/projekt/[^"\']+)["\'][^>]*>(.*?)</a>', card, re.S | re.I)
+            if not m_link:
+                continue
+
+            proj_url = f"https://www.freelancermap.de{m_link.group(1)}"
+            title = clean_whitespace(strip_html(m_link.group(2)))
+            if not title or proj_url in seen_urls:
+                continue
+            seen_urls.add(proj_url)
+
+            m_co = re.search(r'class="[^"]*company-name[^"]*"[^>]*>(.*?)</div>', card, re.S | re.I)
+            company = clean_whitespace(strip_html(m_co.group(1))) if m_co else "freelancermap Projekt"
+
+            m_city = re.search(r'class="[^"]*\bcity\b[^"]*"[^>]*>(.*?)</a>', card, re.S | re.I)
+            location = clean_whitespace(strip_html(m_city.group(1))).strip(", ") if m_city else ""
+
+            m_desc = re.search(r'data-testid="description"[^>]*>(.*?)</div>', card, re.S | re.I)
+            desc = clean_whitespace(strip_html(m_desc.group(1)))[:600] if m_desc else "Freiberufliches Projekt über freelancermap.de."
+
+            jobs.append(
+                JobListing(
+                    title=title,
+                    url=proj_url,
+                    source=stats.label,
+                    company=company,
+                    location=location,
+                    description=desc,
+                    is_freelance=True,
+                )
+            )
+
+    stats.fetched = len(jobs)
+    if errors and not jobs:
+        stats.ok = False
+        stats.error = "; ".join(errors[:2])
+    return jobs, stats
+
+
+# ---------------------------------------------------------------------------
+# 23. NDR Freie Mitarbeit (www.ndr.de — ohne Geo-Block auf GitHub Actions!)
+# ---------------------------------------------------------------------------
+
+def fetch_ndr_freie(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
+    stats = SourceStats(
+        name="ndr_freie",
+        label="NDR Freie Mitarbeit",
+        url="https://www.ndr.de/der_ndr/karriere/Jobboerse-fuer-freie-Mitarbeit,jobboerse-ndr-100.html",
+    )
+    jobs: list[JobListing] = []
+    try:
+        html = http_get(stats.url, timeout=timeout)
+    except Exception as exc:
+        stats.ok = False
+        stats.error = str(exc)
+        return jobs, stats
+
+    seen: set[str] = set()
+    for m in re.finditer(
+        r'href=["\'](/der_ndr/karriere/freie_mitarbeit/[^"\']+\.html)["\'][^>]*>(.*?)</a>',
+        html,
+        re.S | re.I,
+    ):
+        url = f"https://www.ndr.de{m.group(1)}"
+        title = clean_whitespace(strip_html(m.group(2)))
+        if not title or len(title) < 6 or url in seen:
+            continue
+        seen.add(url)
+        jobs.append(
+            JobListing(
+                title=title,
+                url=url,
+                source=stats.label,
+                company="NDR (Freie Mitarbeit)",
+                location="Norddeutschland",
+                description="Ausschreibung in der NDR Jobbörse für freie Mitarbeit.",
+                is_freelance=True,
+            )
+        )
+
+    stats.fetched = len(jobs)
     return jobs, stats

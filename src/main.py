@@ -21,6 +21,7 @@ from .sources import (
     fetch_constantin_film,
     fetch_dasauge,
     fetch_film_tv_video,
+    fetch_freelancermap,
     fetch_hr,
     fetch_jobs_ch,
     fetch_jobware,
@@ -28,6 +29,7 @@ from .sources import (
     fetch_kimeta,
     fetch_linkedin_guest,
     fetch_ndr,
+    fetch_ndr_freie,
     fetch_prosiebensat1,
     fetch_rtl_bertelsmann,
     fetch_slashcam,
@@ -121,6 +123,8 @@ def run(config_path: Path, state_path: Path, output_dir: Path) -> int:
         fetchers.append(("prosiebensat1", lambda: fetch_prosiebensat1(timeout=timeout, extra_queries=custom_queries)))
     if source_cfg.get("ndr", True):
         fetchers.append(("ndr", lambda: fetch_ndr(timeout=timeout)))
+    if source_cfg.get("ndr_freie", True):
+        fetchers.append(("ndr_freie", lambda: fetch_ndr_freie(timeout=timeout)))
     if source_cfg.get("wdr", True):
         fetchers.append(("wdr", lambda: fetch_wdr(timeout=timeout)))
     if source_cfg.get("hr", True):
@@ -135,6 +139,8 @@ def run(config_path: Path, state_path: Path, output_dir: Path) -> int:
         fetchers.append(("jobs_ch", lambda: fetch_jobs_ch(timeout=timeout, extra_queries=custom_queries)))
     if source_cfg.get("linkedin_guest", True):
         fetchers.append(("linkedin_guest", lambda: fetch_linkedin_guest(timeout=timeout, extra_queries=custom_queries)))
+    if source_cfg.get("freelancermap", True):
+        fetchers.append(("freelancermap", lambda: fetch_freelancermap(timeout=timeout, extra_queries=custom_queries)))
     if source_cfg.get("slashcam", True):
         fetchers.append(("slashcam", lambda: fetch_slashcam(timeout=timeout)))
     if source_cfg.get("film_tv_video", True):

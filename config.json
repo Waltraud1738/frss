@@ -14,6 +14,7 @@
       "ac": true,
       "custom": true
     },
+    "employment_filter": "all",
     "exclude_ausbildung_and_praktikum": true,
     "include_locations": [],
     "custom_search_queries": [],
@@ -31,6 +32,7 @@
     "zdf": true,
     "prosiebensat1": true,
     "ndr": false,
+    "ndr_freie": true,
     "wdr": true,
     "hr": true,
     "bavaria_film": true,
@@ -38,6 +40,7 @@
     "karriere_at": true,
     "jobs_ch": true,
     "linkedin_guest": true,
+    "freelancermap": true,
     "slashcam": true,
     "film_tv_video": true,
     "stagepool": true,

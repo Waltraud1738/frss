@@ -137,6 +137,7 @@ class JobListing:
     first_seen_at: datetime = field(default_factory=utc_now)
     categories: list[str] = field(default_factory=list)
     sources: list[str] = field(default_factory=list)
+    is_freelance: bool = False
     job_id: str = ""
 
     def __post_init__(self) -> None:
@@ -170,6 +171,7 @@ class JobListing:
             "published_at": self.published_at.isoformat() if self.published_at else None,
             "first_seen_at": self.first_seen_at.isoformat(),
             "categories": sorted(set(self.categories)),
+            "is_freelance": bool(self.is_freelance),
         }
 
     @classmethod
@@ -186,6 +188,7 @@ class JobListing:
             published_at=parse_datetime(data.get("published_at")),
             first_seen_at=parse_datetime(data.get("first_seen_at")) or utc_now(),
             categories=list(data.get("categories", [])),
+            is_freelance=bool(data.get("is_freelance", False)),
         )
 
 

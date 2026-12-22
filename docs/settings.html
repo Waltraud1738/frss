@@ -529,6 +529,16 @@
       </div>
 
       <div class="field-group">
+        <label class="field-label" for="employmentFilter">Anstellungsart / Projekt-Filter</label>
+        <p class="field-help">Wähle, ob du Festanstellungen, freiberufliche / projektbezogene Einsätze oder beides im Haupt-Feed erhalten möchtest. (Unabhängig davon gibt es immer auch den separaten <a href="feed-freelance.xml" target="_blank">feed-freelance.xml</a>.)</p>
+        <select id="employmentFilter" class="text-input" onchange="onSimpleChange()">
+          <option value="all">Alle Jobs (Festanstellung + Freiberuflich &amp; Projektbezogen)</option>
+          <option value="freelance_only">Nur Freiberuflich / Projektbezogen / Tagessatz / Freie Mitarbeit</option>
+          <option value="permanent_only">Nur Festanstellung (keine reinen Freelance-Anzeigen)</option>
+        </select>
+      </div>
+
+      <div class="field-group">
         <div class="row-toggle">
           <div>
             <div class="field-label" style="margin:0">Ausbildung, Praktikum &amp; Werkstudent ausblenden</div>
@@ -726,9 +736,10 @@
       {
         title: 'Film-, Kreativ- & Crew-Börsen',
         items: [
-          { key: 'dasauge', label: 'dasauge (DE / AT / CH)', note: 'Offizielle Atom-Feeds (DACH)' },
-          { key: 'slashcam', label: 'slashCAM Forum', note: 'Crew- & Job-Börse (Freelance)' },
-          { key: 'stagepool', label: 'StagePool', note: 'Offizieller RSS-Feed (gefiltert)' },
+          { key: 'dasauge', label: 'dasauge (DE / AT / CH)', note: 'Offizielle Atom-Feeds (Fest & Freelance)' },
+          { key: 'freelancermap', label: 'freelancermap.de', note: 'Projektbörse für Freiberufler (DACH)' },
+          { key: 'slashcam', label: 'slashCAM Forum', note: 'Crew- & Job-Börse (Freelance / Projekte)' },
+          { key: 'stagepool', label: 'StagePool', note: 'Projekt-/Dreh-Gigs (gefiltert)' },
           { key: 'film_tv_video', label: 'film-tv-video.de', note: 'Broadcast- & Filmtechnik-Portal' },
         ],
       },
@@ -742,8 +753,9 @@
           { key: 'zdf', label: 'ZDF Karriere', note: 'Mainz & Landesstudios' },
           { key: 'prosiebensat1', label: 'ProSiebenSat.1', note: 'Unterföhring / Köln / Berlin' },
           { key: 'wdr', label: 'WDR Karriere', note: 'NRW (Fest & Freie Mitarbeit)' },
-          { key: 'hr', label: 'Hessischer Rundfunk', note: 'Frankfurt (Direkt & Frei)' },
-          { key: 'ndr', label: 'NDR Karriere', note: 'Hinweis: blockt oft US-Cloud-IPs' },
+          { key: 'hr', label: 'Hessischer Rundfunk', note: 'Frankfurt (Direkt & Freie Mitarbeit)' },
+          { key: 'ndr_freie', label: 'NDR Freie Mitarbeit', note: 'NDR Jobbörse für freie Mitarbeit' },
+          { key: 'ndr', label: 'NDR Stellenportal', note: 'Hinweis: blockt oft US-Cloud-IPs' },
           { key: 'adzuna_optional', label: 'Adzuna (optional)', note: 'Nur aktiv mit GitHub Secrets' },
         ],
       },
@@ -766,6 +778,7 @@
       'ZDF Karriere': 'zdf',
       'ProSiebenSat.1 Karriere': 'prosiebensat1',
       'NDR Karriere': 'ndr',
+      'NDR Freie Mitarbeit': 'ndr_freie',
       'WDR Karriere': 'wdr',
       'HR Karriere': 'hr',
       'Bavaria Film': 'bavaria_film',
@@ -773,6 +786,7 @@
       'karriere.at': 'karriere_at',
       'jobs.ch': 'jobs_ch',
       'LinkedIn Jobs': 'linkedin_guest',
+      'freelancermap': 'freelancermap',
       'slashCAM Forum': 'slashcam',
       'film-tv-video.de': 'film_tv_video',
       'StagePool': 'stagepool',
@@ -825,6 +839,9 @@
       cfg.filters.custom_search_queries = cfg.filters.custom_search_queries || [];
       cfg.filters.extra_include_keywords = cfg.filters.extra_include_keywords || [];
       cfg.filters.extra_exclude_keywords = cfg.filters.extra_exclude_keywords || [];
+      if (!cfg.filters.employment_filter) {
+        cfg.filters.employment_filter = 'all';
+      }
       if (typeof cfg.filters.exclude_ausbildung_and_praktikum !== 'boolean') {
         cfg.filters.exclude_ausbildung_and_praktikum = true;
       }
@@ -889,6 +906,7 @@
       renderSuggestions('include_locations', 'locationSugg');
       renderSuggestions('extra_exclude_keywords', 'excludeSugg');
 
+      document.getElementById('employmentFilter').value = config.filters.employment_filter || 'all';
       document.getElementById('excludeAusbildung').checked = !!config.filters.exclude_ausbildung_and_praktikum;
       document.getElementById('maxAgeInput').value = config.feed.max_age_days ?? 45;
       document.getElementById('maxItemsInput').value = config.feed.max_items ?? 150;
@@ -973,6 +991,7 @@
     }
 
     function onSimpleChange() {
+      config.filters.employment_filter = document.getElementById('employmentFilter').value || 'all';
       config.filters.exclude_ausbildung_and_praktikum = document.getElementById('excludeAusbildung').checked;
       config.feed.max_age_days = Math.max(3, parseInt(document.getElementById('maxAgeInput').value || '45', 10));
       config.feed.max_items = Math.max(10, parseInt(document.getElementById('maxItemsInput').value || '150', 10));
@@ -1035,6 +1054,15 @@
           return !key || config.sources[key] !== false;
         });
         if (!anySrcEnabled) return { ok: false, reason: 'Quelle deaktiviert' };
+      }
+
+      // Check employment filter
+      const emp = f.employment_filter || 'all';
+      if (emp === 'freelance_only' && !job.is_freelance) {
+        return { ok: false, reason: 'Festanstellung (nur Freelance aktiv)' };
+      }
+      if (emp === 'permanent_only' && job.is_freelance) {
+        return { ok: false, reason: 'Freelance/Projekt (nur Fest aktiv)' };
       }
 
       // Check age

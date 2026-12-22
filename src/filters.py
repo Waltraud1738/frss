@@ -36,7 +36,8 @@ CAMERA_OPERATOR_TITLE_PATTERNS = [
     re.compile(r"\b(?:dop|d\.o\.p\.)\b", re.I),
     re.compile(r"\bvideo[\s\-]*operator(?:in|:in|\*in)?\b", re.I),
     re.compile(r"\b(?:backup|ersatz)[\s\-/]*kamera", re.I),
-    re.compile(r"\bvideograf(?:in|:in|\*in)?\b(?=.*(?:bild\s*(?:&|und)\s*ton|kamera|film|tv|broadcast|studio|produktion))", re.I),
+    re.compile(r"\bvideograf(?:in|:in|\*in)?\b(?=.*(?:bild\s*(?:&|und)\s*ton|kamera|film|tv|broadcast|studio|produktion|freelance|freiberuf|projekt|nachrichten))", re.I),
+    re.compile(r"\b(?:freelance|freiberufliche?[rn]?|freie[rn]?)\s+videograf(?:in|:in|\*in)?\b", re.I),
     re.compile(r"\beb[\s\-]*(?:kamera|team)\b", re.I),
 ]
 
@@ -75,7 +76,7 @@ GLOBAL_TITLE_EXCLUSIONS = [
     re.compile(r"incarcare\s+baterii|batterie|gabelstapler|lagerhelfer|kommissionier|camera\s+sterile|assainissement|kanalreinigung|alarm\+video|physical\s+security", re.I),
     re.compile(r"mediengestalter[^.\n]{0,30}digital\s*(?:&|und)\s*print", re.I),
     re.compile(r"\b(?:schauspieler|darsteller|komparsen|statist|model|bariton|mezzosopran|sopran|tenor|t[äa]nzer|s[äa]nger|kleindarsteller|synchronsprecher|hostess)\b", re.I),
-    re.compile(r"vor\s+der\s+kamera\s+gesucht|deko-begeisterte|coaching|coach\s+\(w/m/d\)", re.I),
+    re.compile(r"vor\s+der\s+kamera\s+gesucht|on[\s\-]*camera[\s\-]*talent|deko-begeisterte|coaching|coach\s+\(w/m/d\)", re.I),
     # Forum non-hiring threads (slashCAM meta, equipment rental, self-promo)
     re.compile(r"kommentarfunktion|websiten\s+f[üu]r\s+crewsuche|verleih\s*/\s*rent|ausleihen|ersetzt\s+die\s+[\"„]?ki", re.I),
     re.compile(r"^\s*(?:suche\s+projekte|biete\s+mich|ich\s+biete|verf[üu]gbar\s+als)\b|sucht\s+(?:auftr[äa]ge|projekte|arbeit|jobs)\b", re.I),
@@ -85,6 +86,21 @@ AUSBILDUNG_PRAKTIKUM_PATTERN = re.compile(
     r"\b(?:ausbildungs?(?:platz|stelle|vertrag)?|auszubildende[rn]?|azubi|praktikum|praktikant(?:in|:in|\*in)?|pflichtpraktikum|sch[üu]lerpraktikum|werkstudent(?:in|:in)?|duales\s+studium|volontariat|volont[äa]r(?:in|:in)?)\b",
     re.I,
 )
+
+FREELANCE_PROJECT_PATTERN = re.compile(
+    r"\b(?:freiberuf\w*|freelance\w*|freie[rn]?\s+mitarbeit\w*|freie[rn]?\s+kamera\w*|freie[rn]?\s+videograf\w*|"
+    r"tagessatz\w*|tagesgage\w*|honorar\w*|projektbezogen\w*|projektbefristet\w*|projektbasis|auftragsbasis|"
+    r"drehtag\w*|drehzeit\w*|kurzfilmproduktion|vertretung|backup|ersatz[\-\s]*kamera|selbstst[äa]ndig\w*|"
+    r"gelegentliche\s+drehs|contract|endkundenprojekt)\b",
+    re.I,
+)
+
+FREELANCE_SOURCES = {
+    "slashCAM Forum",
+    "StagePool",
+    "freelancermap",
+    "NDR Freie Mitarbeit",
+}
 
 # When a match only happens in the description (not the title), require at least one
 # film/TV/media/camera/studio/production clue in the title so unrelated roles (e.g.
@@ -106,13 +122,33 @@ LEGAL_FORM_RE = re.compile(
 )
 
 
+def detect_freelance(job: JobListing) -> bool:
+    """Return True if a job is freelance, project-based, or day-rate work."""
+    if job.is_freelance:
+        return True
+    if any(src in FREELANCE_SOURCES for src in (job.sources or [job.source])):
+        return True
+    haystack = f"{job.title}\n{job.description}\n{job.company}"
+    return bool(FREELANCE_PROJECT_PATTERN.search(haystack))
+
+
 def classify_job(job: JobListing, filter_cfg: dict) -> list[str]:
     """
     Return matched role category keys for a JobListing, or [] if it should be excluded.
+    Also sets job.is_freelance based on content and source signals.
     """
+    job.is_freelance = detect_freelance(job)
+
     title = job.title or ""
     body = job.description or ""
     combined = f"{title}\n{body}"
+
+    # 0. Employment type filter (all | freelance_only | permanent_only)
+    emp_filter = (filter_cfg.get("employment_filter") or "all").strip().lower()
+    if emp_filter == "freelance_only" and not job.is_freelance:
+        return []
+    if emp_filter == "permanent_only" and job.is_freelance:
+        return []
 
     # 1. Hard negative exclusions on title
     for pat in GLOBAL_TITLE_EXCLUSIONS:
@@ -244,6 +280,8 @@ def merge_jobs(existing: Iterable[JobListing], incoming: Iterable[JobListing]) -
 
         if len(job.description) > len(target.description):
             target.description = job.description
+        if job.is_freelance:
+            target.is_freelance = True
         if not target.company and job.company:
             target.company = job.company
         if not target.location and job.location:
@@ -288,11 +326,13 @@ def _source_priority(source_name: str) -> int:
         "Bavaria Film": 100,
         "Constantin Film": 100,
         "NDR Karriere": 100,
+        "NDR Freie Mitarbeit": 100,
         "WDR Karriere": 100,
         "HR Karriere": 100,
         "Bundesagentur für Arbeit": 90,
         "dasauge": 85,
         "film-tv-video.de": 85,
+        "freelancermap": 82,
         "slashCAM Forum": 80,
         "StagePool": 75,
         "LinkedIn Jobs": 72,

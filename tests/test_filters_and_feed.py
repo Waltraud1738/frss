@@ -98,6 +98,29 @@ class TestFilters(unittest.TestCase):
         self.assertEqual(classify_job(j_mgbt, cfg), [])
         self.assertEqual(classify_job(j_custom, cfg), ["custom"])
 
+    def test_freelance_detection_and_employment_filter(self) -> None:
+        j_free = JobListing(
+            title="Freiberuflicher Kameramann in Köln (d/m/w)",
+            url="https://example.com/free",
+            source="TVN Group",
+        )
+        j_perm = JobListing(
+            title="Mediengestalter Bild & Ton (m/w/d)",
+            url="https://example.com/perm",
+            source="Bundesagentur für Arbeit",
+            description="Vollzeit | Unbefristet",
+        )
+        cfg_free = dict(DEFAULT_FILTER, employment_filter="freelance_only")
+        cfg_perm = dict(DEFAULT_FILTER, employment_filter="permanent_only")
+
+        self.assertIn("camera_operator", classify_job(j_free, cfg_free))
+        self.assertTrue(j_free.is_freelance)
+        self.assertEqual(classify_job(j_perm, cfg_free), [])
+
+        self.assertIn("mediengestalter", classify_job(j_perm, cfg_perm))
+        self.assertFalse(j_perm.is_freelance)
+        self.assertEqual(classify_job(j_free, cfg_perm), [])
+
     def test_cross_source_deduplication(self) -> None:
         t1 = datetime(2026, 12, 20, 8, 0, tzinfo=timezone.utc)
         t2 = datetime(2026, 12, 21, 8, 0, tzinfo=timezone.utc)
