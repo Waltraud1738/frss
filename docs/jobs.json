@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-22T12:40:13.022671+00:00",
-  "total_jobs": 48,
+  "updated_at": "2026-12-22T21:50:01.444742+00:00",
+  "total_jobs": 49,
   "sources": [
     {
       "name": "bavaria_film",
       "label": "Bavaria Film",
       "url": "https://www.bavaria-film.de/jobportal",
-      "fetched": 13,
+      "fetched": 14,
       "matched": 1,
       "ok": true,
       "error": ""
@@ -15,8 +15,8 @@
       "name": "arbeitsagentur",
       "label": "Bundesagentur für Arbeit",
       "url": "https://www.arbeitsagentur.de/jobsuche/",
-      "fetched": 103,
-      "matched": 28,
+      "fetched": 101,
+      "matched": 27,
       "ok": true,
       "error": ""
     },
@@ -51,7 +51,7 @@
       "name": "freelancermap",
       "label": "freelancermap",
       "url": "https://www.freelancermap.de/projekte",
-      "fetched": 26,
+      "fetched": 27,
       "matched": 1,
       "ok": true,
       "error": ""
@@ -69,7 +69,7 @@
       "name": "jobs_ch",
       "label": "jobs.ch",
       "url": "https://www.jobs.ch/de/stellenangebote/",
-      "fetched": 82,
+      "fetched": 81,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -87,7 +87,7 @@
       "name": "karriere_at",
       "label": "karriere.at",
       "url": "https://www.karriere.at/",
-      "fetched": 17,
+      "fetched": 18,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -105,8 +105,8 @@
       "name": "linkedin_guest",
       "label": "LinkedIn Jobs",
       "url": "https://www.linkedin.com/jobs/",
-      "fetched": 32,
-      "matched": 0,
+      "fetched": 31,
+      "matched": 2,
       "ok": true,
       "error": ""
     },
@@ -123,7 +123,7 @@
       "name": "prosiebensat1",
       "label": "ProSiebenSat.1 Karriere",
       "url": "https://jobs.prosiebensat1.com/search/?q=&locale=de_DE",
-      "fetched": 28,
+      "fetched": 30,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -186,13 +186,28 @@
       "name": "zdf",
       "label": "ZDF Karriere",
       "url": "https://jobs.zdf.de/search/?q=&locale=de_DE",
-      "fetched": 18,
-      "matched": 0,
+      "fetched": 20,
+      "matched": 1,
       "ok": true,
       "error": ""
     }
   ],
   "jobs": [
+    {
+      "title": "Bildtechniker*in",
+      "url": "https://jobs.zdf.de/job/Mainz-Bildtechnikerin/1382058455",
+      "company": "ZDF",
+      "location": "Mainz",
+      "description": "Direkt-Ausschreibung im Karriereportal von ZDF.",
+      "categories": [
+        "mediengestalter"
+      ],
+      "is_freelance": false,
+      "sources": [
+        "ZDF Karriere"
+      ],
+      "effective_date": "2026-12-22T21:49:37.339220+00:00"
+    },
     {
       "title": "Video Kameramann oder Fotograf, bei Bedarf, als zusätzliche Hilfe gesucht.",
       "url": "https://www.freelancermap.de/projekt/video-kameramann-oder-fotograf-bei-bedarf-als-zusaetzliche-hilfe-gesucht",
