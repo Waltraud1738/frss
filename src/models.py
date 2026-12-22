@@ -71,7 +71,9 @@ def canonicalize_url(url: str) -> str:
     ]
     query = urlencode(query_pairs, doseq=True)
     path = parts.path.rstrip("/") or "/"
-    return urlunsplit((scheme, netloc, path, query, ""))
+    # Keep SPA job fragments like Bavaria Film's "#position,id=..."
+    fragment = parts.fragment if ("id=" in parts.fragment or parts.fragment.startswith("position")) else ""
+    return urlunsplit((scheme, netloc, path, query, fragment))
 
 
 def parse_datetime(value: str | None) -> datetime | None:

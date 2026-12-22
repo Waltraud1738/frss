@@ -29,6 +29,11 @@ class TestFilters(unittest.TestCase):
             ("2. AC / Materialassistent Filmproduktion München", ["ac"]),
             ("Kameraassistent (m/w/d) für TV-Serie", ["ac"]),
             ("Backup-/Ersatz-Kameramann für Messe gesucht", ["camera_operator"]),
+            ("Freiberuflicher Kameramann für News in Köln (d/m/w)", ["camera_operator"]),
+            ("EVS-Operator (w/m/d) in Vollzeit oder Teilzeit", ["mediengestalter"]),
+            ("Visual Operator (m/w/d) Live TV", ["mediengestalter"]),
+            ("Ü-Wagenleiter*in", ["mediengestalter"]),
+            ("Postproduction Assistant / Operator (m/w/d)", ["mediengestalter"]),
         ]
         for title, expected_subset in cases:
             job = JobListing(title=title, url="https://example.com/1", source="Test")
@@ -52,6 +57,9 @@ class TestFilters(unittest.TestCase):
             "Freefly Ember Verleih / Rent / Ausleihen",
             "Suche Projekte (Kamera, Schnitt, Live-Kamera)",
             "Kameramann & Cutter sucht Aufträge",
+            "Operatori/Operatrici camera sterile",
+            "OPERATEUR CAMERA EN ASSAINISSEMENT",
+            "Servicetechniker Alarm+Video",
         ]
         for title in false_positives:
             job = JobListing(title=title, url="https://example.com/fp", source="Test")

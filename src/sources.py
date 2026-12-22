@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from html import unescape
 from html.parser import HTMLParser
 import json
 import os
 import re
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -578,6 +580,644 @@ def fetch_rtl_bertelsmann(timeout: int = 15) -> tuple[list[JobListing], SourceSt
                     company=company_name,
                     location=city,
                     description=f"Direkt-Ausschreibung im Karriereportal von {company_name}.",
+                )
+            )
+
+    stats.fetched = len(jobs)
+    if errors and not jobs:
+        stats.ok = False
+        stats.error = "; ".join(errors[:2])
+    return jobs, stats
+
+
+# ---------------------------------------------------------------------------
+# 11. TVN Group — Live-Broadcast, Ü-Wagen, Kamera & Mediengestalter Bild & Ton
+# ---------------------------------------------------------------------------
+
+def fetch_tvn_group(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
+    stats = SourceStats(
+        name="tvn_group",
+        label="TVN Group",
+        url="https://bewerbung.tvn.de/stellenangebote.html",
+    )
+    jobs: list[JobListing] = []
+    try:
+        html = http_get(stats.url, timeout=timeout)
+    except Exception as exc:
+        stats.ok = False
+        stats.error = str(exc)
+        return jobs, stats
+
+    seen: set[str] = set()
+    for m in re.finditer(
+        r'href=["\'](https://bewerbung\.tvn\.de/[^"\']+-j\d+\.html)["\'][^>]*>(.*?)</a>',
+        html,
+        re.S | re.I,
+    ):
+        url = m.group(1)
+        title = clean_whitespace(strip_html(m.group(2)))
+        if not title or url in seen:
+            continue
+        seen.add(url)
+
+        # Infer city from "... in Hannover (d/m/w)" if present
+        m_city = re.search(r"\bin\s+([A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-]+(?:\s+[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-]+)?)", title)
+        location = m_city.group(1) if m_city else ""
+
+        jobs.append(
+            JobListing(
+                title=title,
+                url=url,
+                source=stats.label,
+                company="TVN Group",
+                location=location,
+                description="Direkt-Ausschreibung der TVN Group (Broadcast, Live-TV, Kamera & Produktion).",
+            )
+        )
+
+    stats.fetched = len(jobs)
+    return jobs, stats
+
+
+# ---------------------------------------------------------------------------
+# 12 & 13. SAP SuccessFactors TV Broadcasters: ZDF & ProSiebenSat.1
+# ---------------------------------------------------------------------------
+
+def _fetch_successfactors_portal(
+    name: str,
+    label: str,
+    base_url: str,
+    company: str,
+    timeout: int = 15,
+) -> tuple[list[JobListing], SourceStats]:
+    stats = SourceStats(name=name, label=label, url=f"{base_url}/search/?q=&locale=de_DE")
+    queries = ["", "Kamera", "Mediengestalter", "Broadcast", "Operator"]
+    jobs: list[JobListing] = []
+    seen_urls: set[str] = set()
+    errors: list[str] = []
+
+    for q in queries:
+        url = f"{base_url}/search/?" + urllib.parse.urlencode({"q": q, "locale": "de_DE"})
+        try:
+            html = http_get(url, timeout=timeout)
+        except Exception as exc:
+            errors.append(f"{q or 'all'}: {exc}")
+            continue
+
+        for m in re.finditer(r'href=["\'](/job/[^"\']+)["\'][^>]*>(.*?)</a>', html, re.S | re.I):
+            rel, raw_title = m.group(1), m.group(2)
+            title = clean_whitespace(strip_html(raw_title))
+            if not title or len(title) < 4:
+                continue
+            full_url = f"{base_url}{rel}"
+            if full_url in seen_urls:
+                continue
+            seen_urls.add(full_url)
+
+            # Extract city prefix from "/job/M%C3%BCnchen-Title.../12345/"
+            segments = [urllib.parse.unquote(s) for s in rel.strip("/").split("/")]
+            city = ""
+            if len(segments) >= 2 and "-" in segments[1]:
+                city = segments[1].split("-", 1)[0].strip()
+
+            jobs.append(
+                JobListing(
+                    title=title,
+                    url=full_url,
+                    source=stats.label,
+                    company=company,
+                    location=city,
+                    description=f"Direkt-Ausschreibung im Karriereportal von {company}.",
+                )
+            )
+
+    stats.fetched = len(jobs)
+    if errors and not jobs:
+        stats.ok = False
+        stats.error = "; ".join(errors[:2])
+    return jobs, stats
+
+
+def fetch_zdf(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
+    return _fetch_successfactors_portal(
+        name="zdf",
+        label="ZDF Karriere",
+        base_url="https://jobs.zdf.de",
+        company="ZDF",
+        timeout=timeout,
+    )
+
+
+def fetch_prosiebensat1(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
+    return _fetch_successfactors_portal(
+        name="prosiebensat1",
+        label="ProSiebenSat.1 Karriere",
+        base_url="https://jobs.prosiebensat1.com",
+        company="ProSiebenSat.1",
+        timeout=timeout,
+    )
+
+
+# ---------------------------------------------------------------------------
+# 14. NDR Stellenportal (Norddeutscher Rundfunk)
+# ---------------------------------------------------------------------------
+
+def fetch_ndr(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
+    stats = SourceStats(
+        name="ndr",
+        label="NDR Karriere",
+        url="https://jobs.ndr.de/Jobs/1?lang=ger&ContentOnly=",
+    )
+    jobs: list[JobListing] = []
+    try:
+        html = http_get(stats.url, timeout=timeout)
+    except Exception as exc:
+        stats.ok = False
+        stats.error = str(exc)
+        return jobs, stats
+
+    seen: set[str] = set()
+    for cell in html.split('<td class="tableaslist_cell"')[1:]:
+        cell = cell[:3000]
+        m_link = re.search(r'href=["\'](/Vacancies/\d+/Description/1)["\'][^>]*>(.*?)</a>', cell, re.S | re.I)
+        if not m_link:
+            continue
+        url = f"https://jobs.ndr.de{m_link.group(1)}"
+        if url in seen:
+            continue
+        seen.add(url)
+
+        title = clean_whitespace(strip_html(m_link.group(2)))
+        if not title:
+            continue
+
+        # Extract pipe-delimited subtitle metadata (work mode, contract, city)
+        subs = [
+            clean_whitespace(strip_html(s)).lstrip("| ").strip()
+            for s in re.findall(r'<span class="tableaslist_subtitle[^"]*"[^>]*>(.*?)</span>', cell, re.S | re.I)
+        ]
+        location = subs[-1] if len(subs) >= 2 else ""
+
+        m_desc = re.search(r'<span class="tableaslist_text[^"]*"[^>]*>(.*?)</span>', cell, re.S | re.I)
+        desc = clean_whitespace(strip_html(m_desc.group(1)))[:600] if m_desc else " · ".join(subs[1:])
+
+        jobs.append(
+            JobListing(
+                title=title,
+                url=url,
+                source=stats.label,
+                company="NDR (Norddeutscher Rundfunk)",
+                location=location,
+                description=desc,
+            )
+        )
+
+    stats.fetched = len(jobs)
+    return jobs, stats
+
+
+# ---------------------------------------------------------------------------
+# 15. WDR Karriere (Westdeutscher Rundfunk)
+# ---------------------------------------------------------------------------
+
+def fetch_wdr(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
+    stats = SourceStats(
+        name="wdr",
+        label="WDR Karriere",
+        url="https://karriere.wdr.de/",
+    )
+    jobs: list[JobListing] = []
+    try:
+        html = http_get(stats.url, timeout=timeout)
+    except Exception as exc:
+        stats.ok = False
+        stats.error = str(exc)
+        return jobs, stats
+
+    seen: set[str] = set()
+    for m in re.finditer(
+        r'href=["\'](https://bewerbung\.wdr\.de/index\.php\?ac=jobad[^"\']+)["\'][^>]*>(.*?)</a>',
+        html,
+        re.S | re.I,
+    ):
+        raw_url = unescape(m.group(1))
+        # Canonicalize WDR jobad URL to ac=jobad&id=<ID>
+        m_id = re.search(r"id=(\d+)", raw_url)
+        url = f"https://bewerbung.wdr.de/index.php?ac=jobad&id={m_id.group(1)}" if m_id else raw_url
+        if url in seen:
+            continue
+        seen.add(url)
+
+        lines = [clean_whitespace(line) for line in strip_html(m.group(2)).splitlines() if clean_whitespace(line)]
+        if not lines:
+            continue
+        # WDR cards usually list [category, department, title, city]
+        title = lines[-2] if len(lines) >= 3 else lines[0]
+        location = lines[-1] if len(lines) >= 2 else "Köln"
+        desc = " · ".join(lines)
+
+        jobs.append(
+            JobListing(
+                title=title,
+                url=url,
+                source=stats.label,
+                company="WDR (Westdeutscher Rundfunk)",
+                location=location,
+                description=desc,
+            )
+        )
+
+    stats.fetched = len(jobs)
+    return jobs, stats
+
+
+# ---------------------------------------------------------------------------
+# 16. Hessischer Rundfunk (HR — Direkteinstieg & Freie Mitarbeit)
+# ---------------------------------------------------------------------------
+
+def fetch_hr(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
+    stats = SourceStats(
+        name="hr",
+        label="HR Karriere",
+        url="https://www.hr.de/karriere/alle-angebote/index.html",
+    )
+    sections = [
+        ("direkteinstieg", "https://www.hr.de/karriere/alle-angebote/direkteinstieg/index.html"),
+        ("freie-mitarbeit", "https://www.hr.de/karriere/alle-angebote/freie-mitarbeit/index.html"),
+    ]
+    jobs: list[JobListing] = []
+    seen: set[str] = set()
+    errors: list[str] = []
+
+    for slug, page_url in sections:
+        try:
+            html = http_get(page_url, timeout=timeout)
+        except Exception as exc:
+            errors.append(f"{slug}: {exc}")
+            continue
+
+        pattern = re.compile(
+            r'href=["\'](https://www\.hr\.de/karriere/alle-angebote/' + re.escape(slug) + r'/[^"\']+,[^"\']+\.html)["\'][^>]*>(.*?)</a>',
+            re.S | re.I,
+        )
+        for m in pattern.finditer(html):
+            url = m.group(1)
+            title = clean_whitespace(strip_html(m.group(2)))
+            if not title or len(title) < 6 or url in seen:
+                continue
+            seen.add(url)
+            jobs.append(
+                JobListing(
+                    title=title,
+                    url=url,
+                    source=stats.label,
+                    company="Hessischer Rundfunk (hr)",
+                    location="Frankfurt am Main",
+                    description=f"Stellenausschreibung beim Hessischen Rundfunk ({slug.replace('-', ' ').title()}).",
+                )
+            )
+
+    stats.fetched = len(jobs)
+    if errors and not jobs:
+        stats.ok = False
+        stats.error = "; ".join(errors)
+    return jobs, stats
+
+
+# ---------------------------------------------------------------------------
+# 17. Bavaria Film & Bavaria Studios Jobportal
+# ---------------------------------------------------------------------------
+
+def fetch_bavaria_film(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
+    stats = SourceStats(
+        name="bavaria_film",
+        label="Bavaria Film",
+        url="https://www.bavaria-film.de/jobportal",
+    )
+    jobs: list[JobListing] = []
+    try:
+        html = http_get(stats.url, timeout=timeout)
+    except Exception as exc:
+        stats.ok = False
+        stats.error = str(exc)
+        return jobs, stats
+
+    seen: set[str] = set()
+    for m_li in re.finditer(r'<li[^>]+data-timestamp="(\d+)"[^>]*>(.*?)</li>', html, re.S | re.I):
+        ts_raw, li_html = m_li.group(1), m_li.group(2)
+        m_href = re.search(r'href=["\'](https://bavariafilm\.pi-asp\.de/[^"\']+)["\']', li_html, re.I)
+        if not m_href:
+            continue
+        url = unescape(m_href.group(1))
+        if url in seen:
+            continue
+        seen.add(url)
+
+        m_title = re.search(r'class="ui-card-list-card-title"[^>]*>(.*?)</div>', li_html, re.S | re.I)
+        title = clean_whitespace(strip_html(m_title.group(1))) if m_title else ""
+        if not title:
+            continue
+
+        m_extra = re.search(r'class="ui-card-list-card-extra"[^>]*>(.*?)</div>', li_html, re.S | re.I)
+        location = ""
+        company = "Bavaria Film Gruppe"
+        if m_extra:
+            extra_html = m_extra.group(1)
+            m_loc = re.search(r"<strong>(.*?)</strong>", extra_html, re.S | re.I)
+            if m_loc:
+                location = clean_whitespace(strip_html(m_loc.group(1)))
+            rest = clean_whitespace(strip_html(re.sub(r"<strong>.*?</strong>", "", extra_html, flags=re.S | re.I)))
+            if rest:
+                parts = list(dict.fromkeys(p.strip() for p in rest.split(",") if p.strip()))
+                company = ", ".join(parts)
+
+        pub = None
+        try:
+            pub = datetime.fromtimestamp(int(ts_raw), tz=timezone.utc)
+        except (ValueError, OSError):
+            pass
+
+        jobs.append(
+            JobListing(
+                title=title,
+                url=url,
+                source=stats.label,
+                company=company,
+                location=location,
+                description=f"Direkt-Ausschreibung im Jobportal der Bavaria Film Gruppe ({company}).",
+                published_at=pub,
+            )
+        )
+
+    stats.fetched = len(jobs)
+    return jobs, stats
+
+
+# ---------------------------------------------------------------------------
+# 18. Constantin Film & Constantin Entertainment
+# ---------------------------------------------------------------------------
+
+def fetch_constantin_film(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
+    stats = SourceStats(
+        name="constantin_film",
+        label="Constantin Film",
+        url="https://www.constantin.film/karriere/",
+    )
+    jobs: list[JobListing] = []
+    try:
+        html = http_get(stats.url, timeout=timeout)
+    except Exception as exc:
+        stats.ok = False
+        stats.error = str(exc)
+        return jobs, stats
+
+    seen: set[str] = set()
+    for m in re.finditer(
+        r'href=["\'](https://portal\.recruiting-gruppe\.de/[^"\']+/job\.html)["\'][^>]*>(.*?)</a>',
+        html,
+        re.S | re.I,
+    ):
+        url = m.group(1)
+        if url in seen:
+            continue
+        seen.add(url)
+
+        raw = strip_html(m.group(2))
+        # Format: "<Title>\nUnternehmen:\n<Company>\nStandort:\n<City>..."
+        flat = clean_whitespace(raw)
+        title = re.split(r"Unternehmen\s*:", flat, maxsplit=1)[0].strip()
+        if not title:
+            continue
+
+        m_co = re.search(r"Unternehmen\s*:\s*(.*?)(?:Standort\s*:|Vielfalt\s*:|$)", flat)
+        company = clean_whitespace(m_co.group(1)) if m_co else "Constantin Film"
+
+        m_loc = re.search(r"Standort\s*:\s*(.*?)(?:Vielfalt\s*:|$)", flat)
+        location = clean_whitespace(m_loc.group(1)) if m_loc else "München"
+
+        jobs.append(
+            JobListing(
+                title=title,
+                url=url,
+                source=stats.label,
+                company=company,
+                location=location,
+                description=f"Direkt-Ausschreibung bei {company} ({location}).",
+            )
+        )
+
+    stats.fetched = len(jobs)
+    return jobs, stats
+
+
+# ---------------------------------------------------------------------------
+# 19. karriere.at — Österreichs größtes Jobportal (DACH)
+# ---------------------------------------------------------------------------
+
+def fetch_karriere_at(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
+    stats = SourceStats(
+        name="karriere_at",
+        label="karriere.at",
+        url="https://www.karriere.at/",
+    )
+    urls = [
+        "https://www.karriere.at/jobs/mediengestalter",
+        "https://www.karriere.at/jobs/kamera",
+        "https://www.karriere.at/jobs/kameramann",
+        "https://www.karriere.at/jobs/camera-operator",
+        "https://www.karriere.at/jobs/kameraassistent",
+        "https://www.karriere.at/jobs/broadcast",
+    ]
+    jobs: list[JobListing] = []
+    seen_urls: set[str] = set()
+    errors: list[str] = []
+
+    for page_url in urls:
+        try:
+            html = http_get(page_url, timeout=timeout)
+        except urllib.error.HTTPError as exc:
+            if exc.code in (404, 410):
+                continue
+            errors.append(f"{page_url}: HTTP {exc.code}")
+            continue
+        except Exception as exc:
+            errors.append(str(exc))
+            continue
+
+        for m in re.finditer(r'href=["\'](https://www\.karriere\.at/jobs/\d+)["\'][^>]*>(.*?)</a>', html, re.S | re.I):
+            job_url = m.group(1)
+            title = clean_whitespace(strip_html(m.group(2)))
+            if not title or len(title) < 4 or job_url in seen_urls:
+                continue
+            seen_urls.add(job_url)
+
+            jobs.append(
+                JobListing(
+                    title=title,
+                    url=job_url,
+                    source=stats.label,
+                    company="",
+                    location="Österreich",
+                    description="Stellenangebot über karriere.at (Österreich).",
+                )
+            )
+
+    stats.fetched = len(jobs)
+    if errors and not jobs:
+        stats.ok = False
+        stats.error = "; ".join(errors[:2])
+    return jobs, stats
+
+
+# ---------------------------------------------------------------------------
+# 20. jobs.ch — Größtes Schweizer Jobportal (DACH, __INIT__ JSON)
+# ---------------------------------------------------------------------------
+
+def _find_jobsch_list(obj: object) -> list[dict]:
+    if isinstance(obj, list) and obj and isinstance(obj[0], dict):
+        if "title" in obj[0] and ("job_id" in obj[0] or "id" in obj[0]):
+            return obj
+    if isinstance(obj, dict):
+        for val in obj.values():
+            found = _find_jobsch_list(val)
+            if found:
+                return found
+    return []
+
+
+def fetch_jobs_ch(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
+    stats = SourceStats(
+        name="jobs_ch",
+        label="jobs.ch",
+        url="https://www.jobs.ch/de/stellenangebote/",
+    )
+    terms = ["Kamera", "Camera Operator", "Mediengestalter Bild und Ton", "Kameramann", "Broadcast"]
+    jobs: list[JobListing] = []
+    seen_ids: set[str] = set()
+    errors: list[str] = []
+    decoder = json.JSONDecoder()
+
+    for term in terms:
+        url = "https://www.jobs.ch/de/stellenangebote/?" + urllib.parse.urlencode({"term": term})
+        try:
+            html = http_get(url, timeout=timeout)
+        except Exception as exc:
+            errors.append(f"{term}: {exc}")
+            continue
+
+        idx = html.find("__INIT__")
+        if idx == -1:
+            continue
+        brace = html.find("{", idx)
+        if brace == -1:
+            continue
+        try:
+            data, _ = decoder.raw_decode(html, brace)
+        except Exception:
+            continue
+
+        docs = _find_jobsch_list(data)
+        for doc in docs:
+            jid = str(doc.get("job_id") or doc.get("id") or "")
+            title = clean_whitespace(str(doc.get("title") or ""))
+            if not jid or not title or jid in seen_ids:
+                continue
+            seen_ids.add(jid)
+
+            company = doc.get("company_name") or ""
+            if not company and isinstance(doc.get("company"), dict):
+                company = doc["company"].get("name") or ""
+            place = str(doc.get("place") or "Schweiz")
+            pub = parse_datetime(doc.get("publication_date") or doc.get("initial_publication_date"))
+            preview = clean_whitespace(str(doc.get("preview") or ""))
+
+            jobs.append(
+                JobListing(
+                    title=title,
+                    url=f"https://www.jobs.ch/de/stellenangebote/detail/{jid}/",
+                    source=stats.label,
+                    company=str(company),
+                    location=place,
+                    description=preview[:600],
+                    published_at=pub,
+                )
+            )
+
+    stats.fetched = len(jobs)
+    if errors and not jobs:
+        stats.ok = False
+        stats.error = "; ".join(errors[:2])
+    return jobs, stats
+
+
+# ---------------------------------------------------------------------------
+# 21. LinkedIn Jobs (Public Guest Preview — höflich gepaced & fail-soft)
+# ---------------------------------------------------------------------------
+
+def fetch_linkedin_guest(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
+    stats = SourceStats(
+        name="linkedin_guest",
+        label="LinkedIn Jobs",
+        url="https://www.linkedin.com/jobs/",
+    )
+    queries = [
+        "Camera Operator",
+        "Mediengestalter Bild und Ton",
+        "Kameraassistent",
+        "Focus Puller",
+        "Kameramann",
+    ]
+    jobs: list[JobListing] = []
+    seen_urls: set[str] = set()
+    errors: list[str] = []
+
+    for i, q in enumerate(queries):
+        if i > 0:
+            time.sleep(1.5)
+        params = urllib.parse.urlencode(
+            {"keywords": q, "location": "Germany", "f_TPR": "r2592000", "start": 0}
+        )
+        url = f"https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?{params}"
+        try:
+            html = http_get(url, timeout=timeout)
+        except urllib.error.HTTPError as exc:
+            errors.append(f"{q}: HTTP {exc.code}")
+            if exc.code == 429:
+                time.sleep(2.5)
+            continue
+        except Exception as exc:
+            errors.append(f"{q}: {exc}")
+            continue
+
+        for card in html.split("<li>")[1:]:
+            m_link = re.search(r'class="base-card__full-link[^"]*"[^>]+href="([^"]+)"', card)
+            m_title = re.search(r'class="base-search-card__title"[^>]*>(.*?)</h3>', card, re.S)
+            if not m_link or not m_title:
+                continue
+            job_url = unescape(m_link.group(1)).split("?", 1)[0]
+            title = clean_whitespace(strip_html(m_title.group(1)))
+            if not title or job_url in seen_urls:
+                continue
+            seen_urls.add(job_url)
+
+            m_co = re.search(r'class="base-search-card__subtitle"[^>]*>(.*?)</h4>', card, re.S)
+            company = clean_whitespace(strip_html(m_co.group(1))) if m_co else ""
+
+            m_loc = re.search(r'class="job-search-card__location"[^>]*>(.*?)</span>', card, re.S)
+            location = clean_whitespace(strip_html(m_loc.group(1))) if m_loc else ""
+
+            m_time = re.search(r'<time[^>]+datetime="([^"]+)"', card)
+            pub = parse_datetime(m_time.group(1)) if m_time else None
+
+            jobs.append(
+                JobListing(
+                    title=title,
+                    url=job_url,
+                    source=stats.label,
+                    company=company,
+                    location=location,
+                    description=f"LinkedIn Stellenangebot bei {company} ({location}).".strip(),
+                    published_at=pub,
                 )
             )
 

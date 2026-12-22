@@ -17,14 +17,25 @@ from .models import JobListing, SourceStats, utc_now
 from .sources import (
     fetch_adzuna_optional,
     fetch_arbeitsagentur,
+    fetch_bavaria_film,
+    fetch_constantin_film,
     fetch_dasauge,
     fetch_film_tv_video,
+    fetch_hr,
+    fetch_jobs_ch,
     fetch_jobware,
+    fetch_karriere_at,
     fetch_kimeta,
+    fetch_linkedin_guest,
+    fetch_ndr,
+    fetch_prosiebensat1,
     fetch_rtl_bertelsmann,
     fetch_slashcam,
     fetch_stagepool,
+    fetch_tvn_group,
+    fetch_wdr,
     fetch_xing,
+    fetch_zdf,
 )
 
 
@@ -88,6 +99,28 @@ def run(config_path: Path, state_path: Path, output_dir: Path) -> int:
         fetchers.append(("jobware", lambda: fetch_jobware(timeout=timeout)))
     if source_cfg.get("rtl_bertelsmann", True):
         fetchers.append(("rtl_bertelsmann", lambda: fetch_rtl_bertelsmann(timeout=timeout)))
+    if source_cfg.get("tvn_group", True):
+        fetchers.append(("tvn_group", lambda: fetch_tvn_group(timeout=timeout)))
+    if source_cfg.get("zdf", True):
+        fetchers.append(("zdf", lambda: fetch_zdf(timeout=timeout)))
+    if source_cfg.get("prosiebensat1", True):
+        fetchers.append(("prosiebensat1", lambda: fetch_prosiebensat1(timeout=timeout)))
+    if source_cfg.get("ndr", True):
+        fetchers.append(("ndr", lambda: fetch_ndr(timeout=timeout)))
+    if source_cfg.get("wdr", True):
+        fetchers.append(("wdr", lambda: fetch_wdr(timeout=timeout)))
+    if source_cfg.get("hr", True):
+        fetchers.append(("hr", lambda: fetch_hr(timeout=timeout)))
+    if source_cfg.get("bavaria_film", True):
+        fetchers.append(("bavaria_film", lambda: fetch_bavaria_film(timeout=timeout)))
+    if source_cfg.get("constantin_film", True):
+        fetchers.append(("constantin_film", lambda: fetch_constantin_film(timeout=timeout)))
+    if source_cfg.get("karriere_at", True):
+        fetchers.append(("karriere_at", lambda: fetch_karriere_at(timeout=timeout)))
+    if source_cfg.get("jobs_ch", True):
+        fetchers.append(("jobs_ch", lambda: fetch_jobs_ch(timeout=timeout)))
+    if source_cfg.get("linkedin_guest", True):
+        fetchers.append(("linkedin_guest", lambda: fetch_linkedin_guest(timeout=timeout)))
     if source_cfg.get("slashcam", True):
         fetchers.append(("slashcam", lambda: fetch_slashcam(timeout=timeout)))
     if source_cfg.get("film_tv_video", True):
