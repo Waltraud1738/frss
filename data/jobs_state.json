@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-22T21:50:01.451064+00:00",
-  "total_jobs": 49,
+  "updated_at": "2026-12-23T14:39:51.456889+00:00",
+  "total_jobs": 50,
   "sources": [
     {
       "name": "bavaria_film",
@@ -15,8 +15,8 @@
       "name": "arbeitsagentur",
       "label": "Bundesagentur für Arbeit",
       "url": "https://www.arbeitsagentur.de/jobsuche/",
-      "fetched": 101,
-      "matched": 27,
+      "fetched": 103,
+      "matched": 28,
       "ok": true,
       "error": ""
     },
@@ -51,7 +51,7 @@
       "name": "freelancermap",
       "label": "freelancermap",
       "url": "https://www.freelancermap.de/projekte",
-      "fetched": 27,
+      "fetched": 25,
       "matched": 1,
       "ok": true,
       "error": ""
@@ -60,7 +60,7 @@
       "name": "hr",
       "label": "HR Karriere",
       "url": "https://www.hr.de/karriere/alle-angebote/index.html",
-      "fetched": 2,
+      "fetched": 3,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -69,7 +69,7 @@
       "name": "jobs_ch",
       "label": "jobs.ch",
       "url": "https://www.jobs.ch/de/stellenangebote/",
-      "fetched": 81,
+      "fetched": 78,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -87,7 +87,7 @@
       "name": "karriere_at",
       "label": "karriere.at",
       "url": "https://www.karriere.at/",
-      "fetched": 18,
+      "fetched": 19,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -96,8 +96,8 @@
       "name": "kimeta",
       "label": "Kimeta",
       "url": "https://www.kimeta.de/",
-      "fetched": 18,
-      "matched": 10,
+      "fetched": 17,
+      "matched": 7,
       "ok": true,
       "error": ""
     },
@@ -105,7 +105,7 @@
       "name": "linkedin_guest",
       "label": "LinkedIn Jobs",
       "url": "https://www.linkedin.com/jobs/",
-      "fetched": 31,
+      "fetched": 39,
       "matched": 2,
       "ok": true,
       "error": ""
@@ -123,7 +123,7 @@
       "name": "prosiebensat1",
       "label": "ProSiebenSat.1 Karriere",
       "url": "https://jobs.prosiebensat1.com/search/?q=&locale=de_DE",
-      "fetched": 30,
+      "fetched": 29,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -178,7 +178,7 @@
       "label": "XING Jobs",
       "url": "https://www.xing.com/jobs",
       "fetched": 116,
-      "matched": 16,
+      "matched": 15,
       "ok": true,
       "error": ""
     },
@@ -186,13 +186,31 @@
       "name": "zdf",
       "label": "ZDF Karriere",
       "url": "https://jobs.zdf.de/search/?q=&locale=de_DE",
-      "fetched": 20,
+      "fetched": 19,
       "matched": 1,
       "ok": true,
       "error": ""
     }
   ],
   "jobs": [
+    {
+      "job_id": "08b3c4245d37ed9bfbce",
+      "title": "Bildtechniker*in",
+      "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/20806-44648806-1222-S",
+      "source": "Bundesagentur für Arbeit",
+      "sources": [
+        "Bundesagentur für Arbeit"
+      ],
+      "company": "Zweites Deutsches Fernsehen Anstalt des öffentl. Rechts",
+      "location": "Mainz am Rhein",
+      "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: Zweites Deutsches Fernsehen Anstalt des öffentl. Rechts | Ort: Mainz am Rhein | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit, Teilzeit",
+      "published_at": "2026-12-23T00:00:00+00:00",
+      "first_seen_at": "2026-12-23T14:39:31.107577+00:00",
+      "categories": [
+        "mediengestalter"
+      ],
+      "is_freelance": false
+    },
     {
       "job_id": "1bbc1729cd6512969aad",
       "title": "Bildtechniker*in",
