@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T14:39:41.391065+00:00",
+  "updated_at": "2026-12-24T21:50:52.515621+00:00",
   "total_jobs": 49,
   "sources": [
     {
@@ -69,7 +69,7 @@
       "name": "jobs_ch",
       "label": "jobs.ch",
       "url": "https://www.jobs.ch/de/stellenangebote/",
-      "fetched": 82,
+      "fetched": 83,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -105,8 +105,8 @@
       "name": "linkedin_guest",
       "label": "LinkedIn Jobs",
       "url": "https://www.linkedin.com/jobs/",
-      "fetched": 20,
-      "matched": 0,
+      "fetched": 30,
+      "matched": 1,
       "ok": true,
       "error": ""
     },
@@ -193,6 +193,22 @@
     }
   ],
   "jobs": [
+    {
+      "title": "Camera Operator / AI Creative Producer (m/w/d)",
+      "url": "https://de.linkedin.com/jobs/view/camera-operator-ai-creative-producer-m-w-d-at-ultraview-ag-4504221382",
+      "company": "ULTRAVIEW AG",
+      "location": "Baesweiler",
+      "description": "LinkedIn Projekt-/Contract-Ausschreibung bei ULTRAVIEW AG (Baesweiler).",
+      "categories": [
+        "camera_operator"
+      ],
+      "is_freelance": true,
+      "sources": [
+        "XING Jobs",
+        "LinkedIn Jobs"
+      ],
+      "effective_date": "2026-12-24T00:00:00+00:00"
+    },
     {
       "title": "Bildtechniker*in",
       "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/20806-44648806-1222-S",
@@ -312,21 +328,6 @@
         "XING Jobs"
       ],
       "effective_date": "2026-12-22T12:25:24.390436+00:00"
-    },
-    {
-      "title": "Camera Operator / AI Creative Producer (m/w/d)",
-      "url": "https://www.xing.com/jobs/baesweiler-ai-video-creative-producer-158138685",
-      "company": "ULTRAVIEW AG",
-      "location": "Baesweiler",
-      "description": "Vollzeit · 41.500 € · – · 56.000 €",
-      "categories": [
-        "camera_operator"
-      ],
-      "is_freelance": false,
-      "sources": [
-        "XING Jobs"
-      ],
-      "effective_date": "2026-12-22T12:25:24.378890+00:00"
     },
     {
       "title": "Kameramann / Kamerafrau (m/w/d) in Teilzeit",

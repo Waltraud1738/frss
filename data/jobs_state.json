@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T14:39:41.400461+00:00",
+  "updated_at": "2026-12-24T21:50:52.521511+00:00",
   "total_jobs": 49,
   "sources": [
     {
@@ -69,7 +69,7 @@
       "name": "jobs_ch",
       "label": "jobs.ch",
       "url": "https://www.jobs.ch/de/stellenangebote/",
-      "fetched": 82,
+      "fetched": 83,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -105,8 +105,8 @@
       "name": "linkedin_guest",
       "label": "LinkedIn Jobs",
       "url": "https://www.linkedin.com/jobs/",
-      "fetched": 20,
-      "matched": 0,
+      "fetched": 30,
+      "matched": 1,
       "ok": true,
       "error": ""
     },
@@ -193,6 +193,25 @@
     }
   ],
   "jobs": [
+    {
+      "job_id": "9be00f703554910fb068",
+      "title": "Camera Operator / AI Creative Producer (m/w/d)",
+      "url": "https://de.linkedin.com/jobs/view/camera-operator-ai-creative-producer-m-w-d-at-ultraview-ag-4504221382",
+      "source": "LinkedIn Jobs",
+      "sources": [
+        "LinkedIn Jobs",
+        "XING Jobs"
+      ],
+      "company": "ULTRAVIEW AG",
+      "location": "Baesweiler",
+      "description": "LinkedIn Projekt-/Contract-Ausschreibung bei ULTRAVIEW AG (Baesweiler).",
+      "published_at": "2026-12-24T00:00:00+00:00",
+      "first_seen_at": "2026-12-22T12:25:24.378890+00:00",
+      "categories": [
+        "camera_operator"
+      ],
+      "is_freelance": true
+    },
     {
       "job_id": "08b3c4245d37ed9bfbce",
       "title": "Bildtechniker*in",
@@ -334,24 +353,6 @@
       "first_seen_at": "2026-12-22T12:25:24.390436+00:00",
       "categories": [
         "mediengestalter"
-      ],
-      "is_freelance": false
-    },
-    {
-      "job_id": "9be00f703554910fb068",
-      "title": "Camera Operator / AI Creative Producer (m/w/d)",
-      "url": "https://www.xing.com/jobs/baesweiler-ai-video-creative-producer-158138685",
-      "source": "XING Jobs",
-      "sources": [
-        "XING Jobs"
-      ],
-      "company": "ULTRAVIEW AG",
-      "location": "Baesweiler",
-      "description": "Vollzeit · 41.500 € · – · 56.000 €",
-      "published_at": null,
-      "first_seen_at": "2026-12-22T12:25:24.378890+00:00",
-      "categories": [
-        "camera_operator"
       ],
       "is_freelance": false
     },
