@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-23T21:50:34.048133+00:00",
-  "total_jobs": 50,
+  "updated_at": "2026-12-24T14:39:41.400461+00:00",
+  "total_jobs": 49,
   "sources": [
     {
       "name": "bavaria_film",
@@ -51,7 +51,7 @@
       "name": "freelancermap",
       "label": "freelancermap",
       "url": "https://www.freelancermap.de/projekte",
-      "fetched": 25,
+      "fetched": 26,
       "matched": 1,
       "ok": true,
       "error": ""
@@ -69,7 +69,7 @@
       "name": "jobs_ch",
       "label": "jobs.ch",
       "url": "https://www.jobs.ch/de/stellenangebote/",
-      "fetched": 79,
+      "fetched": 82,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -78,7 +78,7 @@
       "name": "jobware",
       "label": "Jobware",
       "url": "https://www.jobware.de/",
-      "fetched": 17,
+      "fetched": 18,
       "matched": 5,
       "ok": true,
       "error": ""
@@ -96,7 +96,7 @@
       "name": "kimeta",
       "label": "Kimeta",
       "url": "https://www.kimeta.de/",
-      "fetched": 17,
+      "fetched": 16,
       "matched": 7,
       "ok": true,
       "error": ""
@@ -105,7 +105,7 @@
       "name": "linkedin_guest",
       "label": "LinkedIn Jobs",
       "url": "https://www.linkedin.com/jobs/",
-      "fetched": 22,
+      "fetched": 20,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -177,8 +177,8 @@
       "name": "xing",
       "label": "XING Jobs",
       "url": "https://www.xing.com/jobs",
-      "fetched": 116,
-      "matched": 15,
+      "fetched": 119,
+      "matched": 16,
       "ok": true,
       "error": ""
     },
@@ -1086,24 +1086,6 @@
         "mediengestalter"
       ],
       "is_freelance": true
-    },
-    {
-      "job_id": "4df80489473d038aec18",
-      "title": "Senior Postproduction Manager (x/f/m)",
-      "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10000-1208597358-S",
-      "source": "Bundesagentur für Arbeit",
-      "sources": [
-        "Bundesagentur für Arbeit"
-      ],
-      "company": "HelloFresh SE",
-      "location": "Berlin",
-      "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: HelloFresh SE | Ort: Berlin | Art: ARBEIT | Vertrag: BEFRISTET | Arbeitszeit: Vollzeit",
-      "published_at": "2026-11-09T00:00:00+00:00",
-      "first_seen_at": "2026-12-22T12:25:21.037449+00:00",
-      "categories": [
-        "mediengestalter"
-      ],
-      "is_freelance": false
     }
   ]
 }
