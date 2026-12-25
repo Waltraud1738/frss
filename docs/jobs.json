@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T21:50:52.515621+00:00",
+  "updated_at": "2026-12-25T14:32:26.410925+00:00",
   "total_jobs": 49,
   "sources": [
     {
@@ -69,7 +69,7 @@
       "name": "jobs_ch",
       "label": "jobs.ch",
       "url": "https://www.jobs.ch/de/stellenangebote/",
-      "fetched": 83,
+      "fetched": 77,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -105,8 +105,8 @@
       "name": "linkedin_guest",
       "label": "LinkedIn Jobs",
       "url": "https://www.linkedin.com/jobs/",
-      "fetched": 30,
-      "matched": 1,
+      "fetched": 37,
+      "matched": 3,
       "ok": true,
       "error": ""
     },
@@ -123,7 +123,7 @@
       "name": "prosiebensat1",
       "label": "ProSiebenSat.1 Karriere",
       "url": "https://jobs.prosiebensat1.com/search/?q=&locale=de_DE",
-      "fetched": 28,
+      "fetched": 27,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -177,7 +177,7 @@
       "name": "xing",
       "label": "XING Jobs",
       "url": "https://www.xing.com/jobs",
-      "fetched": 119,
+      "fetched": 116,
       "matched": 16,
       "ok": true,
       "error": ""
@@ -186,7 +186,7 @@
       "name": "zdf",
       "label": "ZDF Karriere",
       "url": "https://jobs.zdf.de/search/?q=&locale=de_DE",
-      "fetched": 19,
+      "fetched": 17,
       "matched": 1,
       "ok": true,
       "error": ""
@@ -204,8 +204,8 @@
       ],
       "is_freelance": true,
       "sources": [
-        "XING Jobs",
-        "LinkedIn Jobs"
+        "LinkedIn Jobs",
+        "XING Jobs"
       ],
       "effective_date": "2026-12-24T00:00:00+00:00"
     },
@@ -743,6 +743,22 @@
       "effective_date": "2026-12-07T00:00:00+00:00"
     },
     {
+      "title": "Mediengestalter Bild und Ton (w/m/d) Hauptschaltraum auf Tagessatzbasis",
+      "url": "https://jobsearch.createyourowncareer.com/RTL/job/K%C3%B6ln-Mediengestalter-Bild-und-Ton-%28wmd%29-Hauptschaltraum-auf-Tagessatzbasis/1455648733",
+      "company": "RTL Deutschland",
+      "location": "Köln",
+      "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: RTL Deutschland GmbH | Art: ARBEIT | Vertrag: KEINE_ANGABE",
+      "categories": [
+        "mediengestalter"
+      ],
+      "is_freelance": true,
+      "sources": [
+        "RTL / UFA Karriere",
+        "Bundesagentur für Arbeit"
+      ],
+      "effective_date": "2026-12-03T00:00:00+00:00"
+    },
+    {
       "title": "Grafik- und Mediengestalter (m/w/d) - MedienHUS",
       "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/15138-0069122062-S",
       "company": "NGD Norddeutsche Gesellschaft für Diakonie e. V.",
@@ -923,23 +939,6 @@
         "Jobware"
       ],
       "effective_date": "2026-11-17T00:00:00+00:00"
-    },
-    {
-      "title": "Mediengestalter Bild und Ton (w/m/d) Hauptschaltraum auf Tagessatzbasis",
-      "url": "https://jobsearch.createyourowncareer.com/RTL/job/K%C3%B6ln-Mediengestalter-Bild-und-Ton-%28wmd%29-Hauptschaltraum-auf-Tagessatzbasis/1455648733",
-      "company": "RTL Deutschland",
-      "location": "Köln",
-      "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: RTL Deutschland GmbH | Art: ARBEIT | Vertrag: KEINE_ANGABE",
-      "categories": [
-        "mediengestalter"
-      ],
-      "is_freelance": true,
-      "sources": [
-        "Bundesagentur für Arbeit",
-        "Kimeta",
-        "RTL / UFA Karriere"
-      ],
-      "effective_date": "2026-11-10T12:00:00+00:00"
     }
   ]
 }
