@@ -5,7 +5,7 @@
     <link>https://waltraud1738.github.io/frss/</link>
     <description>Nur freiberufliche Jobs, Tagessatz-Einsätze, freie Mitarbeit &amp; Projekt-Ausschreibungen</description>
     <language>de</language>
-    <lastBuildDate>Fri, 25 Dec 2026 14:32:26 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 21:50:19 GMT</lastBuildDate>
     <ttl>360</ttl>
     <generator>film-jobs-rss (GitHub Actions)</generator>
     <atom:link href="https://waltraud1738.github.io/frss/feed-freelance.xml" rel="self" type="application/rss+xml" />
@@ -201,13 +201,13 @@
       <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
       <description>&lt;p&gt;&lt;strong&gt;Art:&lt;/strong&gt; Freiberuflich / Projektbezogen&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Rolle:&lt;/strong&gt; Mediengestalter Bild &amp;amp; Ton&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Arbeitgeber / Quelle:&lt;/strong&gt; RTL Deutschland&lt;br/&gt;&lt;strong&gt;Ort:&lt;/strong&gt; Köln&lt;br/&gt;&lt;strong&gt;Gefunden über:&lt;/strong&gt; RTL / UFA Karriere, Bundesagentur für Arbeit&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Arbeitgeber / Quelle:&lt;/strong&gt; RTL Deutschland&lt;br/&gt;&lt;strong&gt;Ort:&lt;/strong&gt; Köln&lt;br/&gt;&lt;strong&gt;Gefunden über:&lt;/strong&gt; Bundesagentur für Arbeit, RTL / UFA Karriere&lt;/p&gt;
 &lt;p&gt;Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: RTL Deutschland GmbH | Art: ARBEIT | Vertrag: KEINE_ANGABE&lt;/p&gt;
 &lt;p&gt;&lt;a href="https://jobsearch.createyourowncareer.com/RTL/job/K%C3%B6ln-Mediengestalter-Bild-und-Ton-%28wmd%29-Hauptschaltraum-auf-Tagessatzbasis/1455648733"&gt;Zur Stellenanzeige &amp;rarr;&lt;/a&gt;&lt;/p&gt;</description>
       <category>Freiberuflich / Projekt</category>
       <category>Mediengestalter Bild &amp; Ton</category>
-      <category>RTL / UFA Karriere</category>
       <category>Bundesagentur für Arbeit</category>
+      <category>RTL / UFA Karriere</category>
     </item>
   </channel>
 </rss>

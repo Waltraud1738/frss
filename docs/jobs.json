@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T14:32:26.410925+00:00",
+  "updated_at": "2026-12-25T21:50:19.457466+00:00",
   "total_jobs": 49,
   "sources": [
     {
@@ -15,8 +15,8 @@
       "name": "arbeitsagentur",
       "label": "Bundesagentur für Arbeit",
       "url": "https://www.arbeitsagentur.de/jobsuche/",
-      "fetched": 104,
-      "matched": 28,
+      "fetched": 105,
+      "matched": 29,
       "ok": true,
       "error": ""
     },
@@ -69,7 +69,7 @@
       "name": "jobs_ch",
       "label": "jobs.ch",
       "url": "https://www.jobs.ch/de/stellenangebote/",
-      "fetched": 77,
+      "fetched": 79,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -105,7 +105,7 @@
       "name": "linkedin_guest",
       "label": "LinkedIn Jobs",
       "url": "https://www.linkedin.com/jobs/",
-      "fetched": 37,
+      "fetched": 38,
       "matched": 3,
       "ok": true,
       "error": ""
@@ -177,7 +177,7 @@
       "name": "xing",
       "label": "XING Jobs",
       "url": "https://www.xing.com/jobs",
-      "fetched": 116,
+      "fetched": 120,
       "matched": 16,
       "ok": true,
       "error": ""
@@ -753,8 +753,8 @@
       ],
       "is_freelance": true,
       "sources": [
-        "RTL / UFA Karriere",
-        "Bundesagentur für Arbeit"
+        "Bundesagentur für Arbeit",
+        "RTL / UFA Karriere"
       ],
       "effective_date": "2026-12-03T00:00:00+00:00"
     },
