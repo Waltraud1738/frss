@@ -54,6 +54,7 @@ def fetch_arbeitsagentur(
     timeout: int = 15,
     include_ausbildung: bool = False,
     extra_queries: list[str] | None = None,
+    focus_regions: list[dict] | None = None,
 ) -> tuple[list[JobListing], SourceStats]:
     stats = SourceStats(
         name="arbeitsagentur",
@@ -69,6 +70,9 @@ def fetch_arbeitsagentur(
         ("Focus Puller", 25),
         ("Broadcast Operator", 25),
         ("Broadcast", 50),
+        ("Bildtechniker", 25),
+        ("Ü-Wagen", 25),
+        ("Kameraprofi", 20),
         ("Freiberuflich Kamera", 25),
         ("Kamera Tagessatz", 25),
     ]
@@ -82,84 +86,113 @@ def fetch_arbeitsagentur(
     angebotsarten = [1, 2] + ([4] if include_ausbildung else [])
     headers = {"X-API-Key": "jobboerse-jobsuche"}
 
-    jobs: list[JobListing] = []
-    seen_refs: set[str] = set()
-    errors: list[str] = []
-
+    # Build (term, size, art, wo, umkreis) request list: nationwide + focused regional radius sweeps
+    request_specs: list[tuple[str, int, int, str, int]] = []
     for term, size in queries:
         for art in angebotsarten:
             if art == 4 and term not in ("Mediengestalter Bild und Ton", "Kameramann"):
                 continue
-            params = urllib.parse.urlencode({"was": term, "size": size, "angebotsart": art})
-            url = f"https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v6/jobs?{params}"
-            try:
-                body = http_get(url, headers=headers, timeout=timeout)
-                data = json.loads(body)
-            except Exception as exc:
-                errors.append(f"{term}: {exc}")
+            request_specs.append((term, size, art, "", 0))
+
+    regional_terms = [
+        "Mediengestalter Bild und Ton",
+        "Kamera",
+        "Broadcast",
+        "Bildtechniker",
+        "Ü-Wagen",
+        "Video",
+        "Film",
+    ]
+    for reg in focus_regions or []:
+        city = clean_whitespace(str(reg.get("city") or ""))
+        km = int(reg.get("radius_km") or 60)
+        if not city:
+            continue
+        for rterm in regional_terms:
+            request_specs.append((rterm, 40, 1, city, km))
+            if rterm in ("Kamera", "Mediengestalter Bild und Ton", "Video"):
+                request_specs.append((rterm, 25, 2, city, km))
+
+    jobs: list[JobListing] = []
+    seen_refs: set[str] = set()
+    errors: list[str] = []
+
+    for term, size, art, wo, umkreis in request_specs:
+        qparams: dict[str, object] = {"was": term, "size": size, "angebotsart": art}
+        if wo:
+            qparams["wo"] = wo
+            qparams["umkreis"] = umkreis
+        params = urllib.parse.urlencode(qparams)
+        url = f"https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v6/jobs?{params}"
+        try:
+            body = http_get(url, headers=headers, timeout=timeout)
+            data = json.loads(body)
+        except Exception as exc:
+            errors.append(f"{term}: {exc}")
+            continue
+
+        for item in data.get("ergebnisliste", []):
+            ref = item.get("referenznummer") or ""
+            if not ref or ref in seen_refs:
                 continue
+            seen_refs.add(ref)
 
-            for item in data.get("ergebnisliste", []):
-                ref = item.get("referenznummer") or ""
-                if not ref or ref in seen_refs:
-                    continue
-                seen_refs.add(ref)
+            title = item.get("stellenangebotsTitel") or item.get("hauptberuf") or ""
+            if not title:
+                continue
+            company = item.get("firma") or ""
 
-                title = item.get("stellenangebotsTitel") or item.get("hauptberuf") or ""
-                if not title:
-                    continue
-                company = item.get("firma") or ""
+            # Extract location
+            location_parts: list[str] = []
+            for loc in item.get("stellenlokationen") or []:
+                addr = loc.get("adresse") or {}
+                city_val = addr.get("ort")
+                if city_val and city_val not in location_parts:
+                    location_parts.append(city_val)
+            location = ", ".join(location_parts[:3])
 
-                # Extract location
-                location_parts: list[str] = []
-                for loc in item.get("stellenlokationen") or []:
-                    addr = loc.get("adresse") or {}
-                    city = addr.get("ort")
-                    if city and city not in location_parts:
-                        location_parts.append(city)
-                location = ", ".join(location_parts[:3])
+            # Build informative description
+            desc_bits: list[str] = []
+            if item.get("hauptberuf"):
+                desc_bits.append(f"Beruf: {item['hauptberuf']}")
+            if company:
+                desc_bits.append(f"Arbeitgeber: {company}")
+            if location:
+                desc_bits.append(f"Ort: {location}")
+            art_label = item.get("stellenangebotsart")
+            if art_label:
+                desc_bits.append(f"Art: {art_label}")
+            if item.get("vertragsdauer"):
+                desc_bits.append(f"Vertrag: {item['vertragsdauer']}")
+            work_modes = []
+            if item.get("arbeitszeitVollzeit"):
+                work_modes.append("Vollzeit")
+            if item.get("arbeitszeitTeilzeitFlexibel") or item.get("arbeitszeitTeilzeitVormittag"):
+                work_modes.append("Teilzeit")
+            if item.get("homeofficemoeglich"):
+                work_modes.append("Homeoffice möglich")
+            if work_modes:
+                desc_bits.append("Arbeitszeit: " + ", ".join(work_modes))
 
-                # Build informative description
-                desc_bits: list[str] = []
-                if item.get("hauptberuf"):
-                    desc_bits.append(f"Beruf: {item['hauptberuf']}")
-                if company:
-                    desc_bits.append(f"Arbeitgeber: {company}")
-                if location:
-                    desc_bits.append(f"Ort: {location}")
-                art_label = item.get("stellenangebotsart")
-                if art_label:
-                    desc_bits.append(f"Art: {art_label}")
-                if item.get("vertragsdauer"):
-                    desc_bits.append(f"Vertrag: {item['vertragsdauer']}")
-                work_modes = []
-                if item.get("arbeitszeitVollzeit"):
-                    work_modes.append("Vollzeit")
-                if item.get("arbeitszeitTeilzeitFlexibel") or item.get("arbeitszeitTeilzeitVormittag"):
-                    work_modes.append("Teilzeit")
-                if item.get("homeofficemoeglich"):
-                    work_modes.append("Homeoffice möglich")
-                if work_modes:
-                    desc_bits.append("Arbeitszeit: " + ", ".join(work_modes))
+            pub_raw = (
+                item.get("datumErsteVeroeffentlichung")
+                or (item.get("veroeffentlichungszeitraum") or {}).get("von")
+                or item.get("aenderungsdatum")
+            )
 
-                pub_raw = (
-                    item.get("datumErsteVeroeffentlichung")
-                    or (item.get("veroeffentlichungszeitraum") or {}).get("von")
-                    or item.get("aenderungsdatum")
+            jobs.append(
+                JobListing(
+                    title=title,
+                    url=f"https://www.arbeitsagentur.de/jobsuche/jobdetail/{urllib.parse.quote(ref)}",
+                    source=stats.label,
+                    company=company,
+                    location=location,
+                    description=" | ".join(desc_bits),
+                    published_at=parse_datetime(pub_raw),
+                    is_freelance=(art == 2 or str(art_label or "").upper() == "SELBSTAENDIGKEIT"),
+                    matched_regions=[wo] if wo else [],
                 )
-
-                jobs.append(
-                    JobListing(
-                        title=title,
-                        url=f"https://www.arbeitsagentur.de/jobsuche/jobdetail/{urllib.parse.quote(ref)}",
-                        source=stats.label,
-                        company=company,
-                        location=location,
-                        description=" | ".join(desc_bits),
-                        published_at=parse_datetime(pub_raw),
-                        is_freelance=(art == 2 or str(art_label or "").upper() == "SELBSTAENDIGKEIT"),
-                    )
-                )
+            )
 
     stats.fetched = len(jobs)
     if errors and not jobs:
@@ -292,7 +325,11 @@ class _CardTextCollector(HTMLParser):
             self.texts.append(text)
 
 
-def fetch_xing(timeout: int = 15, extra_queries: list[str] | None = None) -> tuple[list[JobListing], SourceStats]:
+def fetch_xing(
+    timeout: int = 15,
+    extra_queries: list[str] | None = None,
+    focus_regions: list[dict] | None = None,
+) -> tuple[list[JobListing], SourceStats]:
     stats = SourceStats(
         name="xing",
         label="XING Jobs",
@@ -311,15 +348,30 @@ def fetch_xing(timeout: int = 15, extra_queries: list[str] | None = None) -> tup
             "Freelance Camera Operator",
             "Freier Kameramann",
             "Mediengestalter Bild und Ton freiberuflich",
+            "Bildtechniker",
         ],
         extra_queries,
     )
+    # Build (query, location, radius) requests: nationwide + focused regions
+    req_specs: list[tuple[str, str, int]] = [(q, "", 0) for q in queries]
+    for reg in focus_regions or []:
+        city = clean_whitespace(str(reg.get("city") or ""))
+        km = int(reg.get("radius_km") or 50)
+        if not city:
+            continue
+        for rq in ("Kamera", "Broadcast", "Mediengestalter Bild und Ton"):
+            req_specs.append((rq, city, km))
+
     jobs: list[JobListing] = []
     seen_urls: set[str] = set()
     errors: list[str] = []
 
-    for q in queries:
-        params = urllib.parse.urlencode({"keywords": q, "sort": "date"})
+    for q, loc_city, radius in req_specs:
+        qdict: dict[str, object] = {"keywords": q, "sort": "date"}
+        if loc_city:
+            qdict["location"] = loc_city
+            qdict["radius"] = radius
+        params = urllib.parse.urlencode(qdict)
         url = f"https://www.xing.com/jobs/search?{params}"
         try:
             html = http_get(url, timeout=timeout)
@@ -362,6 +414,7 @@ def fetch_xing(timeout: int = 15, extra_queries: list[str] | None = None) -> tup
                 "Job merken",
                 "Zu den Ersten gehören",
                 "Beliebt",
+                "Letzte Chance",
             }
             lines = [t for t in collector.texts if t not in badges and not t.startswith("+ ")]
 
@@ -379,6 +432,7 @@ def fetch_xing(timeout: int = 15, extra_queries: list[str] | None = None) -> tup
                     company=company,
                     location=location,
                     description=snippet,
+                    matched_regions=[loc_city] if loc_city else [],
                 )
             )
 
@@ -1634,3 +1688,153 @@ def fetch_ndr_freie(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
 
     stats.fetched = len(jobs)
     return jobs, stats
+
+
+# ---------------------------------------------------------------------------
+# 24. SWR Karriere (Mainz, Baden-Baden, Stuttgart — Medienproduktion & Technik)
+# ---------------------------------------------------------------------------
+
+def fetch_swr(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
+    stats = SourceStats(
+        name="swr",
+        label="SWR Karriere",
+        url="https://www.swr.de/unternehmen/karriere/berufserfahrene/stellenangebote-102.html",
+    )
+    pages = [
+        "https://www.swr.de/unternehmen/karriere/stellenangebote-handwerk-medienproduktion-100.html",
+        "https://www.swr.de/unternehmen/karriere/stellenangebote-it-technik-100.html",
+    ]
+    jobs: list[JobListing] = []
+    seen: set[str] = set()
+    errors: list[str] = []
+
+    for page_url in pages:
+        try:
+            html = http_get(page_url, timeout=timeout)
+        except Exception as exc:
+            errors.append(str(exc))
+            continue
+
+        for m in re.finditer(
+            r'href=["\'](/unternehmen/karriere/stellenausschreibung-[^"\']+\.html)["\'][^>]*>(.*?)</a>',
+            html,
+            re.S | re.I,
+        ):
+            url = f"https://www.swr.de{m.group(1)}"
+            title = clean_whitespace(strip_html(m.group(2)))
+            if not title or url in seen:
+                continue
+            seen.add(url)
+            # Clean leading "Der Südwestrundfunk sucht Sie/dich als ..."
+            title_clean = re.sub(r"^Der\s+Südwestrundfunk\s+sucht\s+(?:Sie|dich)\s+als\s+", "", title, flags=re.I)
+            m_loc = re.search(r"\bin\s+(Mainz|Baden-Baden|Stuttgart|Kaiserslautern|Koblenz|Trier)[^,.;]*", title_clean)
+            location = m_loc.group(1) if m_loc else "Mainz / Südwest"
+            jobs.append(
+                JobListing(
+                    title=title_clean,
+                    url=url,
+                    source=stats.label,
+                    company="SWR (Südwestrundfunk)",
+                    location=location,
+                    description="Direkt-Ausschreibung beim Südwestrundfunk (SWR).",
+                )
+            )
+
+    stats.fetched = len(jobs)
+    if errors and not jobs:
+        stats.ok = False
+        stats.error = "; ".join(errors[:2])
+    return jobs, stats
+
+
+# ---------------------------------------------------------------------------
+# 25–27. Rexx-Systems Regional Broadcast/AV/Media Portals:
+#        Neumann&Müller (Hannover & Frankfurt), satis&fy (Rhein-Main), Madsack (Hannover)
+# ---------------------------------------------------------------------------
+
+def _fetch_rexx_portal(
+    name: str,
+    label: str,
+    portal_url: str,
+    link_prefix: str,
+    company: str,
+    default_location: str,
+    description_note: str,
+    timeout: int = 15,
+) -> tuple[list[JobListing], SourceStats]:
+    stats = SourceStats(name=name, label=label, url=portal_url)
+    jobs: list[JobListing] = []
+    try:
+        html = http_get(portal_url, timeout=timeout)
+    except Exception as exc:
+        stats.ok = False
+        stats.error = str(exc)
+        return jobs, stats
+
+    seen: set[str] = set()
+    pattern = re.compile(
+        r'href=["\'](' + re.escape(link_prefix) + r'[^"\']+-j\d+\.html)["\'][^>]*>(.*?)</a>',
+        re.S | re.I,
+    )
+    for m in pattern.finditer(html):
+        url = m.group(1)
+        title = clean_whitespace(strip_html(m.group(2)))
+        if not title or url in seen:
+            continue
+        seen.add(url)
+
+        m_city = re.search(r"\bin\s+([A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-]+(?:\s+[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-]+)?)", title)
+        location = m_city.group(1) if m_city else default_location
+
+        jobs.append(
+            JobListing(
+                title=title,
+                url=url,
+                source=stats.label,
+                company=company,
+                location=location,
+                description=description_note,
+            )
+        )
+
+    stats.fetched = len(jobs)
+    return jobs, stats
+
+
+def fetch_neumann_mueller(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
+    return _fetch_rexx_portal(
+        name="neumann_mueller",
+        label="Neumann&Müller",
+        portal_url="https://www.neumannmueller.com/karriere/portal/",
+        link_prefix="https://www.neumannmueller.com/karriere/portal/",
+        company="Neumann&Müller Veranstaltungstechnik",
+        default_location="Deutschland (u. a. Hannover, Frankfurt)",
+        description_note="Direkt-Ausschreibung bei Neumann&Müller (Video, Broadcast & Veranstaltungstechnik; Standorte u. a. Hannover & Frankfurt/Rhein-Main).",
+        timeout=timeout,
+    )
+
+
+def fetch_satis_fy(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
+    return _fetch_rexx_portal(
+        name="satis_fy",
+        label="satis&fy",
+        portal_url="https://career.satis-fy.com/stellenangebote.html",
+        link_prefix="https://career.satis-fy.com/",
+        company="satis&fy AG",
+        default_location="Karben / Rhein-Main",
+        description_note="Direkt-Ausschreibung bei satis&fy (Live-Produktion, Video & Medientechnik im Rhein-Main-Gebiet).",
+        timeout=timeout,
+    )
+
+
+def fetch_madsack(timeout: int = 15) -> tuple[list[JobListing], SourceStats]:
+    return _fetch_rexx_portal(
+        name="madsack",
+        label="Madsack Hannover",
+        portal_url="https://bewerbung.madsack.de/stellenangebote.html",
+        link_prefix="https://bewerbung.madsack.de/",
+        company="MADSACK Mediengruppe",
+        default_location="Hannover",
+        description_note="Direkt-Ausschreibung der MADSACK Mediengruppe (Hannover / Niedersachsen).",
+        timeout=timeout,
+    )

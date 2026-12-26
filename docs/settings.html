@@ -552,6 +552,17 @@
       </div>
 
       <div class="field-group">
+        <label class="field-label" for="focusRegionInput">Fokus-Regionen (tiefe Umkreissuche ~60 km &amp; <a href="feed-region.xml" target="_blank">feed-region.xml</a>)</label>
+        <p class="field-help">Für diese Städte führen Bundesagentur für Arbeit &amp; XING zusätzlich eine tiefe Umkreissuche durch (ohne andere DACH-Stellen aus dem Haupt-Feed zu löschen).</p>
+        <div class="tag-editor" id="focusRegionEditor">
+          <div class="tag-input-row">
+            <input id="focusRegionInput" class="tag-input" type="text" placeholder="z. B. Hannover, Mainz, Bad Kreuznach..." />
+            <button type="button" class="btn btn-sm" onclick="addFocusRegionFromInput()">+ Hinzufügen</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
         <label class="field-label" for="locationInput">Nur bestimmte Orte / Regionen (leer = gesamter DACH-Raum)</label>
         <p class="field-help">Wenn hier mindestens ein Ort steht, kommen nur noch passende Stellen aus diesen Städten/Regionen im RSS-Feed an.</p>
         <div class="tag-editor" id="locationEditor">
@@ -746,14 +757,18 @@
       {
         title: 'TV-Sender & Filmstudios direkt',
         items: [
-          { key: 'tvn_group', label: 'TVN Group', note: 'Live-TV, Ü-Wagen, freie Kameraleute' },
+          { key: 'tvn_group', label: 'TVN Group', note: 'Hannover/DE – Live-TV, Ü-Wagen, freie Kameraleute' },
+          { key: 'madsack', label: 'Madsack Hannover', note: 'Hannover / Niedersachsen Mediengruppe' },
           { key: 'rtl_bertelsmann', label: 'RTL / UFA Karriere', note: 'Direktportal inkl. Tagessatzbasis' },
           { key: 'bavaria_film', label: 'Bavaria Film & Studios', note: 'München / Köln (EVS, Studio)' },
           { key: 'constantin_film', label: 'Constantin Film', note: 'Film- & TV-Produktion' },
           { key: 'zdf', label: 'ZDF Karriere', note: 'Mainz & Landesstudios' },
+          { key: 'swr', label: 'SWR Karriere', note: 'Mainz, Baden-Baden, Stuttgart' },
           { key: 'prosiebensat1', label: 'ProSiebenSat.1', note: 'Unterföhring / Köln / Berlin' },
           { key: 'wdr', label: 'WDR Karriere', note: 'NRW (Fest & Freie Mitarbeit)' },
-          { key: 'hr', label: 'Hessischer Rundfunk', note: 'Frankfurt (Direkt & Freie Mitarbeit)' },
+          { key: 'hr', label: 'Hessischer Rundfunk', note: 'Frankfurt / Rhein-Main (Direkt & Frei)' },
+          { key: 'neumann_mueller', label: 'Neumann&Müller', note: 'Video, Broadcast & Event (u. a. Hannover & FFM)' },
+          { key: 'satis_fy', label: 'satis&fy', note: 'Karben / Rhein-Main (Live, Video & Medientechnik)' },
           { key: 'ndr_freie', label: 'NDR Freie Mitarbeit', note: 'NDR Jobbörse für freie Mitarbeit' },
           { key: 'ndr', label: 'NDR Stellenportal', note: 'Hinweis: blockt oft US-Cloud-IPs' },
           { key: 'adzuna_optional', label: 'Adzuna (optional)', note: 'Nur aktiv mit GitHub Secrets' },
@@ -763,7 +778,7 @@
 
     const SUGGESTIONS = {
       custom_search_queries: ['DIT', 'Steadicam', 'Gaffer', 'Oberbeleuchter', 'Tonmeister', 'Colorist', 'Drohnenpilot', 'Video Assist', 'Cutter'],
-      include_locations: ['Berlin', 'Köln', 'München', 'Hamburg', 'Frankfurt', 'Stuttgart', 'Leipzig', 'Wien', 'Zürich', 'Remote'],
+      include_locations: ['Hannover', 'Mainz', 'Bad Kreuznach', 'Wiesbaden', 'Frankfurt', 'Berlin', 'Köln', 'München', 'Hamburg', 'Remote'],
       extra_exclude_keywords: ['Teilzeit', 'befristet', 'No Budget', 'Social Media', 'Quereinstieg', 'Kreuzfahrt'],
     };
 
@@ -775,7 +790,9 @@
       'Jobware': 'jobware',
       'RTL / UFA Karriere': 'rtl_bertelsmann',
       'TVN Group': 'tvn_group',
+      'Madsack Hannover': 'madsack',
       'ZDF Karriere': 'zdf',
+      'SWR Karriere': 'swr',
       'ProSiebenSat.1 Karriere': 'prosiebensat1',
       'NDR Karriere': 'ndr',
       'NDR Freie Mitarbeit': 'ndr_freie',
@@ -783,6 +800,8 @@
       'HR Karriere': 'hr',
       'Bavaria Film': 'bavaria_film',
       'Constantin Film': 'constantin_film',
+      'Neumann&Müller': 'neumann_mueller',
+      'satis&fy': 'satis_fy',
       'karriere.at': 'karriere_at',
       'jobs.ch': 'jobs_ch',
       'LinkedIn Jobs': 'linkedin_guest',
@@ -836,6 +855,7 @@
         cfg.filters.enabled_roles || {}
       );
       cfg.filters.include_locations = cfg.filters.include_locations || [];
+      cfg.filters.focus_regions = cfg.filters.focus_regions || [];
       cfg.filters.custom_search_queries = cfg.filters.custom_search_queries || [];
       cfg.filters.extra_include_keywords = cfg.filters.extra_include_keywords || [];
       cfg.filters.extra_exclude_keywords = cfg.filters.extra_exclude_keywords || [];
@@ -900,6 +920,7 @@
       renderRoles();
       renderTagList('custom_search_queries', 'customQueryEditor', 'chip-include');
       renderTagList('extra_include_keywords', 'extraIncludeEditor', 'chip-include');
+      renderFocusRegions();
       renderTagList('include_locations', 'locationEditor', 'chip-location');
       renderTagList('extra_exclude_keywords', 'excludeEditor', 'chip-exclude');
       renderSuggestions('custom_search_queries', 'customQuerySugg');
@@ -987,6 +1008,41 @@
 
     function removeTag(field, idx) {
       config.filters[field].splice(idx, 1);
+      renderAll();
+    }
+
+    function renderFocusRegions() {
+      const editor = document.getElementById('focusRegionEditor');
+      const inputRow = editor.querySelector('.tag-input-row');
+      editor.querySelectorAll('.chip').forEach(el => el.remove());
+      (config.filters.focus_regions || []).forEach((reg, idx) => {
+        const chip = document.createElement('span');
+        chip.className = 'chip chip-location';
+        const label = `${reg.city || ''} (${reg.radius_km || 60} km)`;
+        chip.innerHTML = `📍 ${escapeHtml(label)} <button type="button" title="Entfernen" onclick="removeFocusRegion(${idx})">&times;</button>`;
+        editor.insertBefore(chip, inputRow);
+      });
+    }
+
+    function addFocusRegionFromInput() {
+      const inp = document.getElementById('focusRegionInput');
+      const parts = String(inp.value || '').split(',').map(s => s.trim()).filter(Boolean);
+      if (!parts.length) return;
+      const list = config.filters.focus_regions || [];
+      const existing = new Set(list.map(r => (r.city || '').toLowerCase()));
+      parts.forEach(city => {
+        if (!existing.has(city.toLowerCase())) {
+          list.push({ city, radius_km: 60 });
+          existing.add(city.toLowerCase());
+        }
+      });
+      config.filters.focus_regions = list;
+      inp.value = '';
+      renderAll();
+    }
+
+    function removeFocusRegion(idx) {
+      config.filters.focus_regions.splice(idx, 1);
       renderAll();
     }
 
@@ -1192,6 +1248,11 @@
         }
       });
 
+      const frInp = document.getElementById('focusRegionInput');
+      if (frInp && frInp.value.trim()) {
+        addFocusRegionFromInput();
+      }
+
       const token = getToken();
       if (!token) {
         document.getElementById('githubCard').scrollIntoView({ behavior: 'smooth' });
@@ -1356,6 +1417,13 @@
           addTagFromInput(field, inpId);
         }
       });
+    });
+
+    document.getElementById('focusRegionInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addFocusRegionFromInput();
+      }
     });
 
     updateConnBadge();

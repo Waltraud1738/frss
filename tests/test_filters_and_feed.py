@@ -60,6 +60,9 @@ class TestFilters(unittest.TestCase):
             "Operatori/Operatrici camera sterile",
             "OPERATEUR CAMERA EN ASSAINISSEMENT",
             "Servicetechniker Alarm+Video",
+            "Kanal TV Inspekteur (m/w/d)",
+            "TV-Inspekteur/Dichtheitsprüfer (m/w/d)",
+            "Mitarbeiter Bildgebende Diagnostik Klinik Augenheilkunde",
         ]
         for title in false_positives:
             job = JobListing(title=title, url="https://example.com/fp", source="Test")
@@ -120,6 +123,22 @@ class TestFilters(unittest.TestCase):
         self.assertIn("mediengestalter", classify_job(j_perm, cfg_perm))
         self.assertFalse(j_perm.is_freelance)
         self.assertEqual(classify_job(j_free, cfg_perm), [])
+
+    def test_focus_region_detection(self) -> None:
+        cfg = dict(
+            DEFAULT_FILTER,
+            focus_regions=[
+                {"city": "Hannover", "radius_km": 60},
+                {"city": "Mainz", "radius_km": 60},
+                {"city": "Bad Kreuznach", "radius_km": 50},
+            ],
+        )
+        j_mz = JobListing(title="Bildtechniker*in", url="https://example.com/zdf", source="Bundesagentur für Arbeit", company="ZDF", location="Mainz am Rhein")
+        j_han = JobListing(title="Ü-Wagenfahrer (m/w/d)", url="https://example.com/han", source="Bundesagentur für Arbeit", company="LIN. Media GmbH", location="Langenhagen, Han")
+        self.assertIn("mediengestalter", classify_job(j_mz, cfg))
+        self.assertIn("Mainz", j_mz.matched_regions)
+        self.assertIn("mediengestalter", classify_job(j_han, cfg))
+        self.assertIn("Hannover", j_han.matched_regions)
 
     def test_cross_source_deduplication(self) -> None:
         t1 = datetime(2026, 12, 20, 8, 0, tzinfo=timezone.utc)

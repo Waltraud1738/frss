@@ -44,8 +44,17 @@ FEED_SPECS = [
         "filename": "feed-freelance.xml",
         "category": None,
         "freelance_only": True,
+        "region_only": False,
         "title_suffix": " – Freiberuflich & Projektbezogen",
         "subtitle": "Nur freiberufliche Jobs, Tagessatz-Einsätze, freie Mitarbeit & Projekt-Ausschreibungen",
+    },
+    {
+        "filename": "feed-region.xml",
+        "category": None,
+        "freelance_only": False,
+        "region_only": True,
+        "title_suffix": " – Umkreis Hannover & Mainz / Bad Kreuznach",
+        "subtitle": "Stellenangebote im Umkreis deiner Fokus-Regionen (Hannover, Mainz, Bad Kreuznach / Rhein-Main)",
     },
 ]
 
@@ -136,6 +145,8 @@ def build_rss_xml(
 
         if job.is_freelance:
             ET.SubElement(item, "category").text = "Freiberuflich / Projekt"
+        for reg in job.matched_regions:
+            ET.SubElement(item, "category").text = f"Umkreis {reg}"
         for cat in job.categories:
             ET.SubElement(item, "category").text = ROLE_LABELS.get(cat, cat)
         for src in job.sources:
@@ -166,10 +177,13 @@ def write_all_feeds(
     for spec in FEED_SPECS:
         cat = spec["category"]
         freelance_only = bool(spec.get("freelance_only", False))
+        region_only = bool(spec.get("region_only", False))
         filtered = [
             j
             for j in jobs
-            if (cat is None or cat in j.categories) and (not freelance_only or j.is_freelance)
+            if (cat is None or cat in j.categories)
+            and (not freelance_only or j.is_freelance)
+            and (not region_only or bool(j.matched_regions))
         ][:max_items]
         filename = spec["filename"]
         self_url = f"{base_url}/{filename}" if base_url else ""
@@ -210,6 +224,7 @@ def write_all_feeds(
                 "description": j.description[:280],
                 "categories": j.categories,
                 "is_freelance": bool(j.is_freelance),
+                "matched_regions": j.matched_regions,
                 "sources": j.sources,
                 "effective_date": j.effective_date.isoformat(),
             }
@@ -266,8 +281,13 @@ def build_dashboard_html(
     job_rows_html: list[str] = []
     for job in jobs:
         cats_attr = ",".join(job.categories)
+        region_badge = (
+            f'<span class="tag tag-region">📍 {escape(" / ".join(job.matched_regions))}</span>'
+            if job.matched_regions
+            else ""
+        )
         freelance_badge = '<span class="tag tag-freelance">🎯 Freiberuflich / Projekt</span>' if job.is_freelance else ""
-        role_tags = freelance_badge + "".join(
+        role_tags = region_badge + freelance_badge + "".join(
             f'<span class="tag tag-{escape(c)}">{escape(ROLE_LABELS.get(c, c))}</span>'
             for c in job.categories
         )
@@ -278,7 +298,7 @@ def build_dashboard_html(
         desc_short = job.description[:240] + ("…" if len(job.description) > 240 else "")
         job_rows_html.append(
             f"""
-            <article class="job-card" data-cats="{escape(cats_attr)}" data-freelance="{ '1' if job.is_freelance else '0' }">
+            <article class="job-card" data-cats="{escape(cats_attr)}" data-freelance="{ '1' if job.is_freelance else '0' }" data-region="{ '1' if job.matched_regions else '0' }">
               <div class="job-top">
                 <div class="tags">{role_tags}</div>
                 <time class="job-date">{escape(date_str)}</time>
@@ -514,6 +534,7 @@ def build_dashboard_html(
     .tag-ac {{ background: rgba(52, 211, 153, 0.16); color: #6ee7b7; }}
     .tag-custom {{ background: rgba(192, 132, 252, 0.16); color: #d8b4fe; }}
     .tag-freelance {{ background: rgba(251, 113, 133, 0.18); color: #fda4af; }}
+    .tag-region {{ background: rgba(96, 165, 250, 0.2); color: #93c5fd; }}
     .header-row {{
       display: flex;
       justify-content: space-between;
@@ -587,6 +608,7 @@ def build_dashboard_html(
         <button class="tab" type="button" onclick="setCat('camera_operator', this)">Kamera Operator / DoP</button>
         <button class="tab" type="button" onclick="setCat('ac', this)">1. AC / 2. AC</button>
         <button class="tab" type="button" onclick="setCat('freelance', this)">🎯 Freiberuflich / Projekt</button>
+        <button class="tab" type="button" onclick="setCat('region', this)">📍 Hannover &amp; Mainz/KH</button>
         <button class="tab" type="button" onclick="setCat('custom', this)">Eigene Suche</button>
       </div>
       <input class="search-input" type="search" id="searchBox" placeholder="Jobs filtern (Stadt, Firma, Rolle)..." oninput="applyFilters()" />
@@ -618,7 +640,10 @@ def build_dashboard_html(
       document.querySelectorAll('.job-card').forEach(card => {{
         const cats = (card.dataset.cats || '').split(',');
         const isFree = card.dataset.freelance === '1';
-        const catOk = activeCat === 'all' || (activeCat === 'freelance' ? isFree : cats.includes(activeCat));
+        const isReg = card.dataset.region === '1';
+        const catOk =
+          activeCat === 'all'
+          || (activeCat === 'freelance' ? isFree : (activeCat === 'region' ? isReg : cats.includes(activeCat)));
         const textOk = !q || card.textContent.toLowerCase().includes(q);
         card.style.display = (catOk && textOk) ? '' : 'none';
       }});

@@ -17,6 +17,11 @@
     "employment_filter": "all",
     "exclude_ausbildung_and_praktikum": true,
     "include_locations": [],
+    "focus_regions": [
+      {"city": "Hannover", "radius_km": 60},
+      {"city": "Mainz", "radius_km": 60},
+      {"city": "Bad Kreuznach", "radius_km": 50}
+    ],
     "custom_search_queries": [],
     "extra_include_keywords": [],
     "extra_exclude_keywords": []
@@ -29,7 +34,9 @@
     "jobware": true,
     "rtl_bertelsmann": true,
     "tvn_group": true,
+    "madsack": true,
     "zdf": true,
+    "swr": true,
     "prosiebensat1": true,
     "ndr": false,
     "ndr_freie": true,
@@ -37,6 +44,8 @@
     "hr": true,
     "bavaria_film": true,
     "constantin_film": true,
+    "neumann_mueller": true,
+    "satis_fy": true,
     "karriere_at": true,
     "jobs_ch": true,
     "linkedin_guest": true,

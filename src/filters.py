@@ -18,9 +18,10 @@ MEDIENGESTALTER_TITLE_PATTERNS = [
     re.compile(r"mediengestalt(?:er|ung)(?:in|:in|\*in|/in)?[^.\n]{0,45}(?:sendestudio|produktionsstudio|fernsehstudio|broadcast|hauptschaltraum|tv-produktion|kamera|video)", re.I),
     re.compile(r"\b(?:1st|2nd)?\s*broadcast[\s\-]*operator(?:in|:in)?\b", re.I),
     re.compile(r"\b(?:evs|visual|studio|sendungs?)[\s\-]*operator(?:in|:in)?\b", re.I),
-    re.compile(r"\bhauptschaltraum\b|\bsendetechniker(?:in|:in)?\b|\bbildmischer(?:in|:in)?\b|\bbildingenieur(?:in|:in)?\b|\b[üu]-wagen(?:leiter|techniker|operator)?", re.I),
-    re.compile(r"\b(?:bild|kamera|video)techniker(?:in|:in|\*in)?\b", re.I),
+    re.compile(r"\bhauptschaltraum\b|\bsendetechniker(?:in|:in)?\b|\bbildmischer(?:in|:in)?\b|\bbildingenieur(?:in|:in)?\b|\b[üu]-wagen(?:leiter|techniker|operator|fahrer)?", re.I),
+    re.compile(r"\b(?:bild|kamera|video|videosystem)techniker(?:in|:in|\*in)?\b", re.I),
     re.compile(r"\bpostproduction[\s\-]*assistant\s*/\s*operator\b", re.I),
+    re.compile(r"tv[\s\-]*au[ßs]en[üu]bertragung|broadcast[\s\-]*(?:&|und)[\s\-]*mediensysteme|schwerpunkt\s+video\b", re.I),
 ]
 
 MEDIENGESTALTER_BODY_PATTERNS = [
@@ -31,12 +32,12 @@ MEDIENGESTALTER_BODY_PATTERNS = [
 CAMERA_OPERATOR_TITLE_PATTERNS = [
     re.compile(r"\b(?:camera|kamera)[\s\-–—/]*operator(?:in|:in|\*in)?\b", re.I),
     re.compile(r"\b(?:studio|live|tv|broadcast|eb|remote|jib|kran|steadicam|gimbal|drohnen?)[\s\-–—]*(?:kamera|camera)(?:mann|frau|person|mensch|operator|team|leute)?\b", re.I),
-    re.compile(r"\bkameramann\b|\bkamerafrau\b|\bkameramensch\b|\bkameraleute\b|\bkamera[\s/\-]+(?:mann|frau|person)\b|\bcameraman\b|\bcamera\s*person\b", re.I),
+    re.compile(r"\bkameramann\b|\bkamerafrau\b|\bkameramensch\b|\bkameraleute\b|\bkameraprofi\b|\bkamera[\s/\-]+(?:mann|frau|person)\b|\bcameraman\b|\bcamera\s*person\b", re.I),
     re.compile(r"\bdirector\s+of\s+photography\b|\bcinematographer\b", re.I),
     re.compile(r"\b(?:dop|d\.o\.p\.)\b", re.I),
     re.compile(r"\bvideo[\s\-]*operator(?:in|:in|\*in)?\b", re.I),
     re.compile(r"\b(?:backup|ersatz)[\s\-/]*kamera", re.I),
-    re.compile(r"\bvideograf(?:in|:in|\*in)?\b(?=.*(?:bild\s*(?:&|und)\s*ton|kamera|film|tv|broadcast|studio|produktion|freelance|freiberuf|projekt|nachrichten))", re.I),
+    re.compile(r"\b(?:videograf|filmmaker)(?:in|:in|\*in)?\b(?=.*(?:bild\s*(?:&|und)\s*ton|kamera|film|tv|broadcast|studio|produktion|freelance|freiberuf|projekt|nachrichten|videograf))", re.I),
     re.compile(r"\b(?:freelance|freiberufliche?[rn]?|freie[rn]?)\s+videograf(?:in|:in|\*in)?\b", re.I),
     re.compile(r"\beb[\s\-]*(?:kamera|team)\b", re.I),
 ]
@@ -72,7 +73,7 @@ GLOBAL_TITLE_EXCLUSIONS = [
     # CCTV, security, automotive, medical, industrial, warehouse, print
     re.compile(r"sicherheitstechnik|[üu]berwachungskamera|\bcctv\b|alarmanlage|einbruchmelde|brandmelde|zutrittskontrolle", re.I),
     re.compile(r"\badas\b|\blidar\b|\bradar\b|fahrerassistenz|autonomes\s+fahren|sensorik|kamerasystem[\s\-]*design|kameramontage|optikmontage|computer\s+vision|embedded|firmware", re.I),
-    re.compile(r"scanner[\s\-]*operator|anlagenbediener|maschinenbediener|\bcnc\b|stapler|entgrater|sichtkontrolleur|laserabr[äa]umer|kanal[\s\-]*tv|kanalinspektion|kanalkamera|endoskop", re.I),
+    re.compile(r"scanner[\s\-]*operator|anlagenbediener|maschinenbediener|\bcnc\b|stapler|entgrater|sichtkontrolleur|laserabr[äa]umer|kanal[\s\-]*tv|kanalinspektion|kanalkamera|tv[\s\-]*inspekteur|dichtheitspr[üu]fer|abwasser|endoskop|bildgebende\s+diagnostik|augenheilkunde|radiologie", re.I),
     re.compile(r"incarcare\s+baterii|batterie|gabelstapler|lagerhelfer|kommissionier|camera\s+sterile|assainissement|kanalreinigung|alarm\+video|physical\s+security", re.I),
     re.compile(r"mediengestalter[^.\n]{0,30}digital\s*(?:&|und)\s*print", re.I),
     re.compile(r"\b(?:schauspieler|darsteller|komparsen|statist|model|bariton|mezzosopran|sopran|tenor|t[äa]nzer|s[äa]nger|kleindarsteller|synchronsprecher|hostess)\b", re.I),
@@ -122,6 +123,48 @@ LEGAL_FORM_RE = re.compile(
 )
 
 
+# Nearby towns/districts (~60 km radius) for common focus hubs so feed-region.xml
+# reliably catches surrounding locations (e.g. Langenhagen/Isernhagen/Hessisch Oldendorf
+# for Hannover, or Wiesbaden/Bingen/Frankfurt/Stromberg/Alzey for Mainz & Bad Kreuznach).
+REGION_SYNONYMS: dict[str, list[str]] = {
+    "hannover": [
+        "hannover", "langenhagen", "isernhagen", "garbsen", "laatzen", "seelze",
+        "lehrte", "burgdorf", "wedemark", "barsinghausen", "wunstorf", "neustadt am rübenberge",
+        "hildesheim", "celle", "peine", "braunschweig", "wolfsburg", "hameln",
+        "hessisch oldendorf", "bad nenndorf", "springe", "sarstedt", "nienburg", "niedersachsen",
+    ],
+    "mainz": [
+        "mainz", "wiesbaden", "bingen", "ingelheim", "alzey", "worms", "oppenheim",
+        "rüsselsheim", "ruesselsheim", "flörsheim", "floersheim", "hochheim", "hofheim",
+        "frankfurt", "darmstadt", "offenbach", "eschborn", "bad vilbel", "karben",
+        "bischofsheim", "ginsheim", "gustavsburg", "budenheim", "nieder-olm", "rhein-main",
+    ],
+    "bad kreuznach": [
+        "bad kreuznach", "kreuznach", "bingen", "ingelheim", "stromberg", "roth bei stromberg",
+        "kirn", "bad sobernheim", "sobernheim", "idar-oberstein", "simmern", "alzey",
+        "mainz", "wiesbaden", "hunsrück", "hunsrueck", "nahe", "rheinhessen",
+    ],
+}
+
+
+def detect_focus_regions(job: JobListing, focus_regions: list[dict]) -> list[str]:
+    """Return labels of configured focus_regions matched by a job's location or text."""
+    if not focus_regions:
+        return []
+    matched = list(job.matched_regions)
+    haystack = f"{job.location}\n{job.title}\n{job.company}".lower()
+    for reg in focus_regions:
+        city = (reg.get("city") or "").strip()
+        if not city:
+            continue
+        key = city.lower()
+        terms = REGION_SYNONYMS.get(key, [key])
+        if any(re.search(r"(?<!\w)" + re.escape(t) + r"(?!\w)", haystack) for t in terms):
+            if city not in matched:
+                matched.append(city)
+    return matched
+
+
 def detect_freelance(job: JobListing) -> bool:
     """Return True if a job is freelance, project-based, or day-rate work."""
     if job.is_freelance:
@@ -138,6 +181,7 @@ def classify_job(job: JobListing, filter_cfg: dict) -> list[str]:
     Also sets job.is_freelance based on content and source signals.
     """
     job.is_freelance = detect_freelance(job)
+    job.matched_regions = detect_focus_regions(job, list(filter_cfg.get("focus_regions") or []))
 
     title = job.title or ""
     body = job.description or ""
@@ -238,6 +282,14 @@ def _normalize_token(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+COMPANY_ALIASES: dict[str, str] = {
+    "zweites deutsches fernsehen": "zdf",
+    "madsack mediengruppe": "tvn",
+    "madsack": "tvn",
+    "tvn group": "tvn",
+}
+
+
 def dedup_fingerprint(job: JobListing) -> str:
     """Fuzzy key to merge identical jobs syndicated across multiple job boards."""
     t = _normalize_token(job.title)
@@ -245,9 +297,13 @@ def dedup_fingerprint(job: JobListing) -> str:
     # Strip trailing "in <city> deutschland" suffixes added by syndicators like XING
     t_core = re.sub(r"\s+in\s+(?:[a-z0-9]+\s+){1,3}deutschland$", "", t).strip()
     if c:
+        for alias_prefix, canonical in COMPANY_ALIASES.items():
+            if c.startswith(alias_prefix):
+                c = canonical
+                break
         c_tokens = c.split()
-        # Use first company token when title is descriptive (>= 4 words) to catch "RTL" vs "RTL Deutschland"
-        c_short = c_tokens[0] if len(t_core.split()) >= 4 else " ".join(c_tokens[:2])
+        # Use first company token when title is descriptive (>= 3 words) or canonicalized
+        c_short = c_tokens[0] if (len(t_core.split()) >= 3 or len(c_tokens) == 1) else " ".join(c_tokens[:2])
         return f"{t_core}||{c_short}"
     return f"url||{canonicalize_url(job.url)}"
 
@@ -282,6 +338,9 @@ def merge_jobs(existing: Iterable[JobListing], incoming: Iterable[JobListing]) -
             target.description = job.description
         if job.is_freelance:
             target.is_freelance = True
+        for reg in job.matched_regions:
+            if reg and reg not in target.matched_regions:
+                target.matched_regions.append(reg)
         if not target.company and job.company:
             target.company = job.company
         if not target.location and job.location:
@@ -321,10 +380,14 @@ def _source_priority(source_name: str) -> int:
     priorities = {
         "RTL / UFA Karriere": 100,
         "ZDF Karriere": 100,
+        "SWR Karriere": 100,
         "ProSiebenSat.1 Karriere": 100,
         "TVN Group": 100,
+        "Madsack Hannover": 98,
         "Bavaria Film": 100,
         "Constantin Film": 100,
+        "Neumann&Müller": 96,
+        "satis&fy": 96,
         "NDR Karriere": 100,
         "NDR Freie Mitarbeit": 100,
         "WDR Karriere": 100,

@@ -28,12 +28,16 @@ from .sources import (
     fetch_karriere_at,
     fetch_kimeta,
     fetch_linkedin_guest,
+    fetch_madsack,
     fetch_ndr,
     fetch_ndr_freie,
+    fetch_neumann_mueller,
     fetch_prosiebensat1,
     fetch_rtl_bertelsmann,
+    fetch_satis_fy,
     fetch_slashcam,
     fetch_stagepool,
+    fetch_swr,
     fetch_tvn_group,
     fetch_wdr,
     fetch_xing,
@@ -92,6 +96,7 @@ def run(config_path: Path, state_path: Path, output_dir: Path) -> int:
         for q in (filter_cfg.get("custom_search_queries") or [])
         if isinstance(q, str) and q.strip()
     ]
+    focus_regions = list(filter_cfg.get("focus_regions") or [])
 
     fetchers: list[tuple[str, Callable[[], tuple[list[JobListing], SourceStats] | None]]] = []
     if source_cfg.get("arbeitsagentur", True):
@@ -99,14 +104,26 @@ def run(config_path: Path, state_path: Path, output_dir: Path) -> int:
             (
                 "arbeitsagentur",
                 lambda: fetch_arbeitsagentur(
-                    timeout=timeout, include_ausbildung=include_ausbildung, extra_queries=custom_queries
+                    timeout=timeout,
+                    include_ausbildung=include_ausbildung,
+                    extra_queries=custom_queries,
+                    focus_regions=focus_regions,
                 ),
             )
         )
     if source_cfg.get("dasauge", True):
         fetchers.append(("dasauge", lambda: fetch_dasauge(timeout=timeout)))
     if source_cfg.get("xing", True):
-        fetchers.append(("xing", lambda: fetch_xing(timeout=timeout, extra_queries=custom_queries)))
+        fetchers.append(
+            (
+                "xing",
+                lambda: fetch_xing(
+                    timeout=timeout,
+                    extra_queries=custom_queries,
+                    focus_regions=focus_regions,
+                ),
+            )
+        )
     if source_cfg.get("kimeta", True):
         fetchers.append(("kimeta", lambda: fetch_kimeta(timeout=timeout)))
     if source_cfg.get("jobware", True):
@@ -117,8 +134,12 @@ def run(config_path: Path, state_path: Path, output_dir: Path) -> int:
         )
     if source_cfg.get("tvn_group", True):
         fetchers.append(("tvn_group", lambda: fetch_tvn_group(timeout=timeout)))
+    if source_cfg.get("madsack", True):
+        fetchers.append(("madsack", lambda: fetch_madsack(timeout=timeout)))
     if source_cfg.get("zdf", True):
         fetchers.append(("zdf", lambda: fetch_zdf(timeout=timeout, extra_queries=custom_queries)))
+    if source_cfg.get("swr", True):
+        fetchers.append(("swr", lambda: fetch_swr(timeout=timeout)))
     if source_cfg.get("prosiebensat1", True):
         fetchers.append(("prosiebensat1", lambda: fetch_prosiebensat1(timeout=timeout, extra_queries=custom_queries)))
     if source_cfg.get("ndr", True):
@@ -133,6 +154,10 @@ def run(config_path: Path, state_path: Path, output_dir: Path) -> int:
         fetchers.append(("bavaria_film", lambda: fetch_bavaria_film(timeout=timeout)))
     if source_cfg.get("constantin_film", True):
         fetchers.append(("constantin_film", lambda: fetch_constantin_film(timeout=timeout)))
+    if source_cfg.get("neumann_mueller", True):
+        fetchers.append(("neumann_mueller", lambda: fetch_neumann_mueller(timeout=timeout)))
+    if source_cfg.get("satis_fy", True):
+        fetchers.append(("satis_fy", lambda: fetch_satis_fy(timeout=timeout)))
     if source_cfg.get("karriere_at", True):
         fetchers.append(("karriere_at", lambda: fetch_karriere_at(timeout=timeout)))
     if source_cfg.get("jobs_ch", True):
