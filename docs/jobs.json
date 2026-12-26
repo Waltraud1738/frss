@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-25T21:50:19.457466+00:00",
-  "total_jobs": 49,
+  "updated_at": "2026-12-26T10:08:14.444585+00:00",
+  "total_jobs": 55,
   "sources": [
     {
       "name": "bavaria_film",
@@ -15,8 +15,8 @@
       "name": "arbeitsagentur",
       "label": "Bundesagentur für Arbeit",
       "url": "https://www.arbeitsagentur.de/jobsuche/",
-      "fetched": 105,
-      "matched": 29,
+      "fetched": 357,
+      "matched": 35,
       "ok": true,
       "error": ""
     },
@@ -105,8 +105,17 @@
       "name": "linkedin_guest",
       "label": "LinkedIn Jobs",
       "url": "https://www.linkedin.com/jobs/",
-      "fetched": 38,
-      "matched": 3,
+      "fetched": 12,
+      "matched": 2,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "madsack",
+      "label": "Madsack Hannover",
+      "url": "https://bewerbung.madsack.de/stellenangebote.html",
+      "fetched": 62,
+      "matched": 5,
       "ok": true,
       "error": ""
     },
@@ -120,10 +129,19 @@
       "error": ""
     },
     {
+      "name": "neumann_mueller",
+      "label": "Neumann&Müller",
+      "url": "https://www.neumannmueller.com/karriere/portal/",
+      "fetched": 34,
+      "matched": 3,
+      "ok": true,
+      "error": ""
+    },
+    {
       "name": "prosiebensat1",
       "label": "ProSiebenSat.1 Karriere",
       "url": "https://jobs.prosiebensat1.com/search/?q=&locale=de_DE",
-      "fetched": 27,
+      "fetched": 28,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -134,6 +152,15 @@
       "url": "https://jobsearch.createyourowncareer.com/RTL/",
       "fetched": 51,
       "matched": 1,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "satis_fy",
+      "label": "satis&fy",
+      "url": "https://career.satis-fy.com/stellenangebote.html",
+      "fetched": 17,
+      "matched": 0,
       "ok": true,
       "error": ""
     },
@@ -151,6 +178,15 @@
       "label": "StagePool",
       "url": "https://de.stagepool.com/jobs",
       "fetched": 100,
+      "matched": 1,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "swr",
+      "label": "SWR Karriere",
+      "url": "https://www.swr.de/unternehmen/karriere/berufserfahrene/stellenangebote-102.html",
+      "fetched": 6,
       "matched": 1,
       "ok": true,
       "error": ""
@@ -177,8 +213,8 @@
       "name": "xing",
       "label": "XING Jobs",
       "url": "https://www.xing.com/jobs",
-      "fetched": 120,
-      "matched": 16,
+      "fetched": 199,
+      "matched": 20,
       "ok": true,
       "error": ""
     },
@@ -186,13 +222,125 @@
       "name": "zdf",
       "label": "ZDF Karriere",
       "url": "https://jobs.zdf.de/search/?q=&locale=de_DE",
-      "fetched": 17,
+      "fetched": 15,
       "matched": 1,
       "ok": true,
       "error": ""
     }
   ],
   "jobs": [
+    {
+      "title": "Veranstaltungstechniker Broadcast- und Mediensysteme (m/w/d)",
+      "url": "https://www.xing.com/jobs/mainz-veranstaltungstechniker-broadcast-mediensysteme-151881084",
+      "company": "persona service Mainz AG&Co.KG",
+      "location": "Mainz",
+      "description": "Vollzeit · 18 € · – · 20 €",
+      "categories": [
+        "mediengestalter"
+      ],
+      "is_freelance": false,
+      "matched_regions": [
+        "Mainz",
+        "Bad Kreuznach"
+      ],
+      "sources": [
+        "XING Jobs"
+      ],
+      "effective_date": "2026-12-26T10:07:55.511516+00:00"
+    },
+    {
+      "title": "Veranstaltungs- oder Elektrotechniker (m/w/d) – Monteur für Broadcast- & Mediensysteme",
+      "url": "https://www.xing.com/jobs/mainz-veranstaltungs-elektrotechniker-monteur-broadcast-mediensysteme-159454177",
+      "company": "APRIORI – BUSINESS SOLUTIONS AG",
+      "location": "Mainz",
+      "description": "Vollzeit · 46.000 € · – · 59.000 €",
+      "categories": [
+        "mediengestalter"
+      ],
+      "is_freelance": false,
+      "matched_regions": [
+        "Mainz",
+        "Bad Kreuznach"
+      ],
+      "sources": [
+        "XING Jobs"
+      ],
+      "effective_date": "2026-12-26T10:07:55.510846+00:00"
+    },
+    {
+      "title": "Videooperator / Videosystemtechniker / Video Fachplanung (m/w/d)",
+      "url": "https://www.neumannmueller.com/karriere/portal/Videooperator-Videosystemtechniker-Video-Fachplanung-mwd-de-j1603.html",
+      "company": "Neumann&Müller Veranstaltungstechnik",
+      "location": "Deutschland (u. a. Hannover, Frankfurt)",
+      "description": "Direkt-Ausschreibung bei Neumann&Müller (Video, Broadcast & Veranstaltungstechnik; Standorte u. a. Hannover & Frankfurt/Rhein-Main).",
+      "categories": [
+        "mediengestalter",
+        "camera_operator"
+      ],
+      "is_freelance": false,
+      "matched_regions": [
+        "Hannover",
+        "Mainz"
+      ],
+      "sources": [
+        "Neumann&Müller"
+      ],
+      "effective_date": "2026-12-26T10:07:52.728947+00:00"
+    },
+    {
+      "title": "Veranstaltungstechniker mit Schwerpunkt Video (m/w/d)",
+      "url": "https://www.neumannmueller.com/karriere/portal/Veranstaltungstechniker-mit-Schwerpunkt-Video-mwd-de-j1643.html",
+      "company": "Neumann&Müller Veranstaltungstechnik",
+      "location": "Deutschland (u. a. Hannover, Frankfurt)",
+      "description": "Direkt-Ausschreibung bei Neumann&Müller (Video, Broadcast & Veranstaltungstechnik; Standorte u. a. Hannover & Frankfurt/Rhein-Main).",
+      "categories": [
+        "mediengestalter"
+      ],
+      "is_freelance": false,
+      "matched_regions": [
+        "Hannover",
+        "Mainz"
+      ],
+      "sources": [
+        "Neumann&Müller"
+      ],
+      "effective_date": "2026-12-26T10:07:52.728897+00:00"
+    },
+    {
+      "title": "Projektleiter mit Schwerpunkt Video-/ Medientechnik (m/w/d)",
+      "url": "https://www.neumannmueller.com/karriere/portal/Projektleiter-mit-Schwerpunkt-Video-Medientechnik-mwd-de-j1648.html",
+      "company": "Neumann&Müller Veranstaltungstechnik",
+      "location": "Deutschland (u. a. Hannover, Frankfurt)",
+      "description": "Direkt-Ausschreibung bei Neumann&Müller (Video, Broadcast & Veranstaltungstechnik; Standorte u. a. Hannover & Frankfurt/Rhein-Main).",
+      "categories": [
+        "mediengestalter"
+      ],
+      "is_freelance": false,
+      "matched_regions": [
+        "Hannover",
+        "Mainz"
+      ],
+      "sources": [
+        "Neumann&Müller"
+      ],
+      "effective_date": "2026-12-26T10:07:52.728303+00:00"
+    },
+    {
+      "title": "Bildmischer Live Broadcast (m/w/d) - befristet für ein Jahr",
+      "url": "https://www.xing.com/jobs/ismaning-bildmischer-live-broadcast-befristet-159775860",
+      "company": "Home Shopping Europe GmbH",
+      "location": "Ismaning",
+      "description": "Vollzeit",
+      "categories": [
+        "mediengestalter"
+      ],
+      "is_freelance": false,
+      "matched_regions": [],
+      "sources": [
+        "XING Jobs"
+      ],
+      "effective_date": "2026-12-26T10:07:51.845501+00:00"
+    },
     {
       "title": "Camera Operator / AI Creative Producer (m/w/d)",
       "url": "https://de.linkedin.com/jobs/view/camera-operator-ai-creative-producer-m-w-d-at-ultraview-ag-4504221382",
@@ -203,6 +351,7 @@
         "camera_operator"
       ],
       "is_freelance": true,
+      "matched_regions": [],
       "sources": [
         "LinkedIn Jobs",
         "XING Jobs"
@@ -211,7 +360,7 @@
     },
     {
       "title": "Bildtechniker*in",
-      "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/20806-44648806-1222-S",
+      "url": "https://jobs.zdf.de/job/Mainz-Bildtechnikerin/1382058455",
       "company": "Zweites Deutsches Fernsehen Anstalt des öffentl. Rechts",
       "location": "Mainz am Rhein",
       "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: Zweites Deutsches Fernsehen Anstalt des öffentl. Rechts | Ort: Mainz am Rhein | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit, Teilzeit",
@@ -219,25 +368,15 @@
         "mediengestalter"
       ],
       "is_freelance": false,
-      "sources": [
-        "Bundesagentur für Arbeit"
+      "matched_regions": [
+        "Mainz",
+        "Bad Kreuznach"
       ],
-      "effective_date": "2026-12-23T00:00:00+00:00"
-    },
-    {
-      "title": "Bildtechniker*in",
-      "url": "https://jobs.zdf.de/job/Mainz-Bildtechnikerin/1382058455",
-      "company": "ZDF",
-      "location": "Mainz",
-      "description": "Direkt-Ausschreibung im Karriereportal von ZDF.",
-      "categories": [
-        "mediengestalter"
-      ],
-      "is_freelance": false,
       "sources": [
+        "Bundesagentur für Arbeit",
         "ZDF Karriere"
       ],
-      "effective_date": "2026-12-22T21:49:37.339220+00:00"
+      "effective_date": "2026-12-23T00:00:00+00:00"
     },
     {
       "title": "Video Kameramann oder Fotograf, bei Bedarf, als zusätzliche Hilfe gesucht.",
@@ -249,6 +388,7 @@
         "camera_operator"
       ],
       "is_freelance": true,
+      "matched_regions": [],
       "sources": [
         "freelancermap"
       ],
@@ -264,6 +404,7 @@
         "camera_operator"
       ],
       "is_freelance": true,
+      "matched_regions": [],
       "sources": [
         "XING Jobs"
       ],
@@ -279,6 +420,7 @@
         "camera_operator"
       ],
       "is_freelance": true,
+      "matched_regions": [],
       "sources": [
         "XING Jobs"
       ],
@@ -294,6 +436,7 @@
         "camera_operator"
       ],
       "is_freelance": true,
+      "matched_regions": [],
       "sources": [
         "XING Jobs"
       ],
@@ -309,6 +452,7 @@
         "camera_operator"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "XING Jobs"
       ],
@@ -324,6 +468,7 @@
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "XING Jobs"
       ],
@@ -339,6 +484,7 @@
         "camera_operator"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "XING Jobs"
       ],
@@ -354,6 +500,7 @@
         "camera_operator"
       ],
       "is_freelance": true,
+      "matched_regions": [],
       "sources": [
         "XING Jobs"
       ],
@@ -370,6 +517,7 @@
         "camera_operator"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "XING Jobs"
       ],
@@ -385,6 +533,7 @@
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "XING Jobs"
       ],
@@ -400,6 +549,7 @@
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "XING Jobs"
       ],
@@ -407,16 +557,18 @@
     },
     {
       "title": "Mediengestalter / Mediengestalterin (w/m/d) in der Abteilung Produktions- und Sendestudios in Baden-Baden",
-      "url": "https://www.xing.com/jobs/baden-mediengestalter-mediengestalterin-abteilung-produktions-sendestudios-baden-159765094",
+      "url": "https://www.swr.de/unternehmen/karriere/stellenausschreibung-mediengestalter-mediengestalterin-w-m-d-in-der-abteilung-produktions-und-sendestudios-106.html",
       "company": "SWR Südwestrundfunk",
       "location": "Baden-Baden",
-      "description": "Vollzeit · 45.000 € · – · 56.000 €",
+      "description": "Direkt-Ausschreibung beim Südwestrundfunk (SWR).",
       "categories": [
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
-        "XING Jobs"
+        "XING Jobs",
+        "SWR Karriere"
       ],
       "effective_date": "2026-12-22T12:25:23.788864+00:00"
     },
@@ -430,6 +582,7 @@
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "XING Jobs"
       ],
@@ -445,6 +598,7 @@
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "Constantin Film"
       ],
@@ -460,6 +614,7 @@
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "NDR Karriere"
       ],
@@ -475,8 +630,10 @@
         "camera_operator"
       ],
       "is_freelance": true,
+      "matched_regions": [],
       "sources": [
-        "TVN Group"
+        "TVN Group",
+        "Madsack Hannover"
       ],
       "effective_date": "2026-12-22T12:25:22.061368+00:00"
     },
@@ -490,8 +647,10 @@
         "camera_operator"
       ],
       "is_freelance": true,
+      "matched_regions": [],
       "sources": [
-        "TVN Group"
+        "TVN Group",
+        "Madsack Hannover"
       ],
       "effective_date": "2026-12-22T12:25:22.061054+00:00"
     },
@@ -505,8 +664,12 @@
         "camera_operator"
       ],
       "is_freelance": true,
+      "matched_regions": [
+        "Hannover"
+      ],
       "sources": [
-        "TVN Group"
+        "TVN Group",
+        "Madsack Hannover"
       ],
       "effective_date": "2026-12-22T12:25:22.060738+00:00"
     },
@@ -520,8 +683,12 @@
         "camera_operator"
       ],
       "is_freelance": true,
+      "matched_regions": [
+        "Mainz"
+      ],
       "sources": [
-        "TVN Group"
+        "TVN Group",
+        "Madsack Hannover"
       ],
       "effective_date": "2026-12-22T12:25:22.060421+00:00"
     },
@@ -535,8 +702,10 @@
         "camera_operator"
       ],
       "is_freelance": true,
+      "matched_regions": [],
       "sources": [
-        "TVN Group"
+        "TVN Group",
+        "Madsack Hannover"
       ],
       "effective_date": "2026-12-22T12:25:22.060102+00:00"
     },
@@ -550,6 +719,7 @@
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "Bundesagentur für Arbeit",
         "Kimeta"
@@ -566,6 +736,7 @@
         "ac"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "LinkedIn Jobs",
         "XING Jobs"
@@ -582,6 +753,7 @@
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -597,6 +769,7 @@
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "LinkedIn Jobs"
       ],
@@ -612,6 +785,7 @@
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -627,6 +801,9 @@
         "camera_operator"
       ],
       "is_freelance": true,
+      "matched_regions": [
+        "Mainz"
+      ],
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -642,6 +819,7 @@
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -658,6 +836,7 @@
         "ac"
       ],
       "is_freelance": true,
+      "matched_regions": [],
       "sources": [
         "StagePool",
         "XING Jobs"
@@ -674,6 +853,7 @@
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "Kimeta"
       ],
@@ -689,6 +869,7 @@
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "Kimeta"
       ],
@@ -704,6 +885,7 @@
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "Kimeta"
       ],
@@ -719,6 +901,7 @@
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -735,6 +918,7 @@
         "camera_operator"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "Bundesagentur für Arbeit",
         "Kimeta",
@@ -752,9 +936,29 @@
         "mediengestalter"
       ],
       "is_freelance": true,
+      "matched_regions": [],
       "sources": [
         "Bundesagentur für Arbeit",
         "RTL / UFA Karriere"
+      ],
+      "effective_date": "2026-12-03T00:00:00+00:00"
+    },
+    {
+      "title": "Filmmaker / Videograf (m/w/d)",
+      "url": "https://de.linkedin.com/jobs/view/filmmaker-videograf-m-w-d-at-the-filmevent-4495490739",
+      "company": "The Filmevent",
+      "location": "Frankfurt am Main",
+      "description": "LinkedIn Stellenangebot bei The Filmevent (Frankfurt).",
+      "categories": [
+        "camera_operator"
+      ],
+      "is_freelance": false,
+      "matched_regions": [
+        "Mainz"
+      ],
+      "sources": [
+        "XING Jobs",
+        "LinkedIn Jobs"
       ],
       "effective_date": "2026-12-03T00:00:00+00:00"
     },
@@ -768,6 +972,7 @@
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -783,6 +988,7 @@
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "Bavaria Film"
       ],
@@ -798,6 +1004,7 @@
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -813,6 +1020,7 @@
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -828,6 +1036,7 @@
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "Kimeta"
       ],
@@ -843,6 +1052,9 @@
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [
+        "Mainz"
+      ],
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -858,6 +1070,7 @@
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -873,6 +1086,7 @@
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -888,6 +1102,7 @@
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -903,6 +1118,7 @@
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -918,6 +1134,9 @@
         "mediengestalter"
       ],
       "is_freelance": false,
+      "matched_regions": [
+        "Hannover"
+      ],
       "sources": [
         "Bundesagentur für Arbeit"
       ],
@@ -934,6 +1153,7 @@
         "camera_operator"
       ],
       "is_freelance": false,
+      "matched_regions": [],
       "sources": [
         "Bundesagentur für Arbeit",
         "Jobware"
