@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T10:08:14.444585+00:00",
+  "updated_at": "2026-12-26T13:58:25.229264+00:00",
   "total_jobs": 55,
   "sources": [
     {
@@ -105,8 +105,8 @@
       "name": "linkedin_guest",
       "label": "LinkedIn Jobs",
       "url": "https://www.linkedin.com/jobs/",
-      "fetched": 12,
-      "matched": 2,
+      "fetched": 30,
+      "matched": 1,
       "ok": true,
       "error": ""
     },
@@ -141,7 +141,7 @@
       "name": "prosiebensat1",
       "label": "ProSiebenSat.1 Karriere",
       "url": "https://jobs.prosiebensat1.com/search/?q=&locale=de_DE",
-      "fetched": 28,
+      "fetched": 27,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -213,7 +213,7 @@
       "name": "xing",
       "label": "XING Jobs",
       "url": "https://www.xing.com/jobs",
-      "fetched": 199,
+      "fetched": 198,
       "matched": 20,
       "ok": true,
       "error": ""
@@ -240,8 +240,8 @@
       ],
       "is_freelance": false,
       "matched_regions": [
-        "Mainz",
-        "Bad Kreuznach"
+        "Bad Kreuznach",
+        "Mainz"
       ],
       "sources": [
         "XING Jobs"
@@ -259,8 +259,8 @@
       ],
       "is_freelance": false,
       "matched_regions": [
-        "Mainz",
-        "Bad Kreuznach"
+        "Bad Kreuznach",
+        "Mainz"
       ],
       "sources": [
         "XING Jobs"
@@ -369,8 +369,8 @@
       ],
       "is_freelance": false,
       "matched_regions": [
-        "Mainz",
-        "Bad Kreuznach"
+        "Bad Kreuznach",
+        "Mainz"
       ],
       "sources": [
         "Bundesagentur für Arbeit",
@@ -567,8 +567,8 @@
       "is_freelance": false,
       "matched_regions": [],
       "sources": [
-        "XING Jobs",
-        "SWR Karriere"
+        "SWR Karriere",
+        "XING Jobs"
       ],
       "effective_date": "2026-12-22T12:25:23.788864+00:00"
     },
@@ -632,8 +632,8 @@
       "is_freelance": true,
       "matched_regions": [],
       "sources": [
-        "TVN Group",
-        "Madsack Hannover"
+        "Madsack Hannover",
+        "TVN Group"
       ],
       "effective_date": "2026-12-22T12:25:22.061368+00:00"
     },
@@ -649,8 +649,8 @@
       "is_freelance": true,
       "matched_regions": [],
       "sources": [
-        "TVN Group",
-        "Madsack Hannover"
+        "Madsack Hannover",
+        "TVN Group"
       ],
       "effective_date": "2026-12-22T12:25:22.061054+00:00"
     },
@@ -668,8 +668,8 @@
         "Hannover"
       ],
       "sources": [
-        "TVN Group",
-        "Madsack Hannover"
+        "Madsack Hannover",
+        "TVN Group"
       ],
       "effective_date": "2026-12-22T12:25:22.060738+00:00"
     },
@@ -687,8 +687,8 @@
         "Mainz"
       ],
       "sources": [
-        "TVN Group",
-        "Madsack Hannover"
+        "Madsack Hannover",
+        "TVN Group"
       ],
       "effective_date": "2026-12-22T12:25:22.060421+00:00"
     },
@@ -704,8 +704,8 @@
       "is_freelance": true,
       "matched_regions": [],
       "sources": [
-        "TVN Group",
-        "Madsack Hannover"
+        "Madsack Hannover",
+        "TVN Group"
       ],
       "effective_date": "2026-12-22T12:25:22.060102+00:00"
     },
@@ -957,8 +957,8 @@
         "Mainz"
       ],
       "sources": [
-        "XING Jobs",
-        "LinkedIn Jobs"
+        "LinkedIn Jobs",
+        "XING Jobs"
       ],
       "effective_date": "2026-12-03T00:00:00+00:00"
     },
