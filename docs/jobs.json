@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T20:39:31.133858+00:00",
+  "updated_at": "2026-12-27T14:15:18.594812+00:00",
   "total_jobs": 55,
   "sources": [
     {
@@ -69,7 +69,7 @@
       "name": "jobs_ch",
       "label": "jobs.ch",
       "url": "https://www.jobs.ch/de/stellenangebote/",
-      "fetched": 78,
+      "fetched": 80,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -105,8 +105,8 @@
       "name": "linkedin_guest",
       "label": "LinkedIn Jobs",
       "url": "https://www.linkedin.com/jobs/",
-      "fetched": 41,
-      "matched": 4,
+      "fetched": 27,
+      "matched": 3,
       "ok": true,
       "error": ""
     },
@@ -141,7 +141,7 @@
       "name": "prosiebensat1",
       "label": "ProSiebenSat.1 Karriere",
       "url": "https://jobs.prosiebensat1.com/search/?q=&locale=de_DE",
-      "fetched": 27,
+      "fetched": 28,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -213,7 +213,7 @@
       "name": "xing",
       "label": "XING Jobs",
       "url": "https://www.xing.com/jobs",
-      "fetched": 198,
+      "fetched": 196,
       "matched": 20,
       "ok": true,
       "error": ""
