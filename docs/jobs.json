@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T21:15:43.002120+00:00",
+  "updated_at": "2026-12-28T17:30:42.664318+00:00",
   "total_jobs": 55,
   "sources": [
     {
@@ -15,7 +15,7 @@
       "name": "arbeitsagentur",
       "label": "Bundesagentur für Arbeit",
       "url": "https://www.arbeitsagentur.de/jobsuche/",
-      "fetched": 357,
+      "fetched": 356,
       "matched": 35,
       "ok": true,
       "error": ""
@@ -87,7 +87,7 @@
       "name": "karriere_at",
       "label": "karriere.at",
       "url": "https://www.karriere.at/",
-      "fetched": 19,
+      "fetched": 21,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -105,7 +105,7 @@
       "name": "linkedin_guest",
       "label": "LinkedIn Jobs",
       "url": "https://www.linkedin.com/jobs/",
-      "fetched": 43,
+      "fetched": 41,
       "matched": 4,
       "ok": true,
       "error": ""
@@ -114,8 +114,8 @@
       "name": "madsack",
       "label": "Madsack Hannover",
       "url": "https://bewerbung.madsack.de/stellenangebote.html",
-      "fetched": 62,
-      "matched": 5,
+      "fetched": 57,
+      "matched": 1,
       "ok": true,
       "error": ""
     },
@@ -141,7 +141,7 @@
       "name": "prosiebensat1",
       "label": "ProSiebenSat.1 Karriere",
       "url": "https://jobs.prosiebensat1.com/search/?q=&locale=de_DE",
-      "fetched": 28,
+      "fetched": 27,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -186,7 +186,7 @@
       "name": "swr",
       "label": "SWR Karriere",
       "url": "https://www.swr.de/unternehmen/karriere/berufserfahrene/stellenangebote-102.html",
-      "fetched": 6,
+      "fetched": 8,
       "matched": 1,
       "ok": true,
       "error": ""
@@ -195,8 +195,8 @@
       "name": "tvn_group",
       "label": "TVN Group",
       "url": "https://bewerbung.tvn.de/stellenangebote.html",
-      "fetched": 20,
-      "matched": 5,
+      "fetched": 13,
+      "matched": 1,
       "ok": true,
       "error": ""
     },
@@ -204,7 +204,7 @@
       "name": "wdr",
       "label": "WDR Karriere",
       "url": "https://karriere.wdr.de/",
-      "fetched": 6,
+      "fetched": 7,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -213,8 +213,8 @@
       "name": "xing",
       "label": "XING Jobs",
       "url": "https://www.xing.com/jobs",
-      "fetched": 201,
-      "matched": 20,
+      "fetched": 200,
+      "matched": 19,
       "ok": true,
       "error": ""
     },
