@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T17:30:42.664318+00:00",
+  "updated_at": "2026-12-29T15:38:16.698666+00:00",
   "total_jobs": 55,
   "sources": [
     {
@@ -15,7 +15,7 @@
       "name": "arbeitsagentur",
       "label": "Bundesagentur für Arbeit",
       "url": "https://www.arbeitsagentur.de/jobsuche/",
-      "fetched": 356,
+      "fetched": 357,
       "matched": 35,
       "ok": true,
       "error": ""
@@ -51,7 +51,7 @@
       "name": "freelancermap",
       "label": "freelancermap",
       "url": "https://www.freelancermap.de/projekte",
-      "fetched": 26,
+      "fetched": 27,
       "matched": 1,
       "ok": true,
       "error": ""
@@ -69,7 +69,7 @@
       "name": "jobs_ch",
       "label": "jobs.ch",
       "url": "https://www.jobs.ch/de/stellenangebote/",
-      "fetched": 79,
+      "fetched": 81,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -87,7 +87,7 @@
       "name": "karriere_at",
       "label": "karriere.at",
       "url": "https://www.karriere.at/",
-      "fetched": 21,
+      "fetched": 22,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -123,7 +123,7 @@
       "name": "ndr_freie",
       "label": "NDR Freie Mitarbeit",
       "url": "https://www.ndr.de/der_ndr/karriere/Jobboerse-fuer-freie-Mitarbeit,jobboerse-ndr-100.html",
-      "fetched": 2,
+      "fetched": 1,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -141,7 +141,7 @@
       "name": "prosiebensat1",
       "label": "ProSiebenSat.1 Karriere",
       "url": "https://jobs.prosiebensat1.com/search/?q=&locale=de_DE",
-      "fetched": 27,
+      "fetched": 28,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -186,7 +186,7 @@
       "name": "swr",
       "label": "SWR Karriere",
       "url": "https://www.swr.de/unternehmen/karriere/berufserfahrene/stellenangebote-102.html",
-      "fetched": 8,
+      "fetched": 9,
       "matched": 1,
       "ok": true,
       "error": ""
@@ -213,7 +213,7 @@
       "name": "xing",
       "label": "XING Jobs",
       "url": "https://www.xing.com/jobs",
-      "fetched": 200,
+      "fetched": 195,
       "matched": 19,
       "ok": true,
       "error": ""
@@ -222,7 +222,7 @@
       "name": "zdf",
       "label": "ZDF Karriere",
       "url": "https://jobs.zdf.de/search/?q=&locale=de_DE",
-      "fetched": 15,
+      "fetched": 16,
       "matched": 1,
       "ok": true,
       "error": ""
