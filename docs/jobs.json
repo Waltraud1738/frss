@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-29T22:35:47.413917+00:00",
+  "updated_at": "2026-12-30T14:54:20.378283+00:00",
   "total_jobs": 55,
   "sources": [
     {
       "name": "bavaria_film",
       "label": "Bavaria Film",
       "url": "https://www.bavaria-film.de/jobportal",
-      "fetched": 14,
+      "fetched": 15,
       "matched": 1,
       "ok": true,
       "error": ""
@@ -15,7 +15,7 @@
       "name": "arbeitsagentur",
       "label": "Bundesagentur für Arbeit",
       "url": "https://www.arbeitsagentur.de/jobsuche/",
-      "fetched": 357,
+      "fetched": 358,
       "matched": 35,
       "ok": true,
       "error": ""
@@ -69,7 +69,7 @@
       "name": "jobs_ch",
       "label": "jobs.ch",
       "url": "https://www.jobs.ch/de/stellenangebote/",
-      "fetched": 79,
+      "fetched": 78,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -105,8 +105,8 @@
       "name": "linkedin_guest",
       "label": "LinkedIn Jobs",
       "url": "https://www.linkedin.com/jobs/",
-      "fetched": 18,
-      "matched": 3,
+      "fetched": 40,
+      "matched": 4,
       "ok": true,
       "error": ""
     },
@@ -222,7 +222,7 @@
       "name": "zdf",
       "label": "ZDF Karriere",
       "url": "https://jobs.zdf.de/search/?q=&locale=de_DE",
-      "fetched": 16,
+      "fetched": 15,
       "matched": 1,
       "ok": true,
       "error": ""
