@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T14:54:20.394184+00:00",
+  "updated_at": "2026-12-30T22:41:42.705542+00:00",
   "total_jobs": 55,
   "sources": [
     {
@@ -105,8 +105,8 @@
       "name": "linkedin_guest",
       "label": "LinkedIn Jobs",
       "url": "https://www.linkedin.com/jobs/",
-      "fetched": 40,
-      "matched": 4,
+      "fetched": 20,
+      "matched": 3,
       "ok": true,
       "error": ""
     },
