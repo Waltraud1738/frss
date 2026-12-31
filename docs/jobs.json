@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T15:05:16.509534+00:00",
+  "updated_at": "2026-12-31T22:29:18.410258+00:00",
   "total_jobs": 55,
   "sources": [
     {
@@ -15,7 +15,7 @@
       "name": "arbeitsagentur",
       "label": "Bundesagentur für Arbeit",
       "url": "https://www.arbeitsagentur.de/jobsuche/",
-      "fetched": 358,
+      "fetched": 357,
       "matched": 35,
       "ok": true,
       "error": ""
@@ -105,10 +105,10 @@
       "name": "linkedin_guest",
       "label": "LinkedIn Jobs",
       "url": "https://www.linkedin.com/jobs/",
-      "fetched": 18,
-      "matched": 3,
-      "ok": true,
-      "error": ""
+      "fetched": 0,
+      "matched": 0,
+      "ok": false,
+      "error": "Camera Operator: HTTP 429; Mediengestalter Bild und Ton: HTTP 429"
     },
     {
       "name": "madsack",
@@ -141,7 +141,7 @@
       "name": "prosiebensat1",
       "label": "ProSiebenSat.1 Karriere",
       "url": "https://jobs.prosiebensat1.com/search/?q=&locale=de_DE",
-      "fetched": 28,
+      "fetched": 29,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -213,7 +213,7 @@
       "name": "xing",
       "label": "XING Jobs",
       "url": "https://www.xing.com/jobs",
-      "fetched": 204,
+      "fetched": 202,
       "matched": 17,
       "ok": true,
       "error": ""
