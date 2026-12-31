@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T22:41:42.686499+00:00",
+  "updated_at": "2026-12-31T15:05:16.509534+00:00",
   "total_jobs": 55,
   "sources": [
     {
@@ -69,7 +69,7 @@
       "name": "jobs_ch",
       "label": "jobs.ch",
       "url": "https://www.jobs.ch/de/stellenangebote/",
-      "fetched": 78,
+      "fetched": 80,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -105,7 +105,7 @@
       "name": "linkedin_guest",
       "label": "LinkedIn Jobs",
       "url": "https://www.linkedin.com/jobs/",
-      "fetched": 20,
+      "fetched": 18,
       "matched": 3,
       "ok": true,
       "error": ""
@@ -213,8 +213,8 @@
       "name": "xing",
       "label": "XING Jobs",
       "url": "https://www.xing.com/jobs",
-      "fetched": 197,
-      "matched": 18,
+      "fetched": 204,
+      "matched": 17,
       "ok": true,
       "error": ""
     },
@@ -222,7 +222,7 @@
       "name": "zdf",
       "label": "ZDF Karriere",
       "url": "https://jobs.zdf.de/search/?q=&locale=de_DE",
-      "fetched": 15,
+      "fetched": 14,
       "matched": 1,
       "ok": true,
       "error": ""
