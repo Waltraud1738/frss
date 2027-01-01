@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T22:29:18.410258+00:00",
+  "updated_at": "2027-01-01T15:37:02.452282+00:00",
   "total_jobs": 55,
   "sources": [
     {
@@ -16,7 +16,7 @@
       "label": "Bundesagentur für Arbeit",
       "url": "https://www.arbeitsagentur.de/jobsuche/",
       "fetched": 357,
-      "matched": 35,
+      "matched": 34,
       "ok": true,
       "error": ""
     },
@@ -24,8 +24,8 @@
       "name": "constantin_film",
       "label": "Constantin Film",
       "url": "https://www.constantin.film/karriere/",
-      "fetched": 6,
-      "matched": 1,
+      "fetched": 5,
+      "matched": 0,
       "ok": true,
       "error": ""
     },
@@ -69,7 +69,7 @@
       "name": "jobs_ch",
       "label": "jobs.ch",
       "url": "https://www.jobs.ch/de/stellenangebote/",
-      "fetched": 80,
+      "fetched": 85,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -78,7 +78,7 @@
       "name": "jobware",
       "label": "Jobware",
       "url": "https://www.jobware.de/",
-      "fetched": 18,
+      "fetched": 15,
       "matched": 5,
       "ok": true,
       "error": ""
@@ -105,16 +105,16 @@
       "name": "linkedin_guest",
       "label": "LinkedIn Jobs",
       "url": "https://www.linkedin.com/jobs/",
-      "fetched": 0,
-      "matched": 0,
-      "ok": false,
-      "error": "Camera Operator: HTTP 429; Mediengestalter Bild und Ton: HTTP 429"
+      "fetched": 10,
+      "matched": 2,
+      "ok": true,
+      "error": ""
     },
     {
       "name": "madsack",
       "label": "Madsack Hannover",
       "url": "https://bewerbung.madsack.de/stellenangebote.html",
-      "fetched": 57,
+      "fetched": 51,
       "matched": 1,
       "ok": true,
       "error": ""
@@ -186,7 +186,7 @@
       "name": "swr",
       "label": "SWR Karriere",
       "url": "https://www.swr.de/unternehmen/karriere/berufserfahrene/stellenangebote-102.html",
-      "fetched": 9,
+      "fetched": 8,
       "matched": 1,
       "ok": true,
       "error": ""
@@ -213,7 +213,7 @@
       "name": "xing",
       "label": "XING Jobs",
       "url": "https://www.xing.com/jobs",
-      "fetched": 202,
+      "fetched": 194,
       "matched": 17,
       "ok": true,
       "error": ""
@@ -222,7 +222,7 @@
       "name": "zdf",
       "label": "ZDF Karriere",
       "url": "https://jobs.zdf.de/search/?q=&locale=de_DE",
-      "fetched": 14,
+      "fetched": 13,
       "matched": 1,
       "ok": true,
       "error": ""
@@ -447,7 +447,7 @@
       "url": "https://www.xing.com/jobs/ismaning-dop-director-of-photography-live-tv-production-156675620",
       "company": "Home Shopping Europe GmbH",
       "location": "Ismaning",
-      "description": "Vollzeit",
+      "description": "Vollzeit · Zurück · Veröffentlicht · Arbeitsplatz",
       "categories": [
         "camera_operator"
       ],
@@ -1043,6 +1043,22 @@
       "effective_date": "2026-11-20T12:00:00+00:00"
     },
     {
+      "title": "Videograf (m/w/d) - Produktion & Postproduktion",
+      "url": "https://www.jobware.de/job/videograf-m-w-d-produktion-and-postproduktion-065151050",
+      "company": "Fischkopp Films GmbH",
+      "location": "Buchholz in der Nordheide (DE)",
+      "description": "Fischkopp Films GmbH · Buchholz in der Nordheide (DE)",
+      "categories": [
+        "camera_operator"
+      ],
+      "is_freelance": false,
+      "matched_regions": [],
+      "sources": [
+        "Jobware"
+      ],
+      "effective_date": "2026-11-18T03:47:19+00:00"
+    },
+    {
       "title": "Mediengestalter Bild & Ton (w/m/d)",
       "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/18989-984544989-S",
       "company": "PricewaterhouseCoopers GmbH WPG",
@@ -1141,24 +1157,6 @@
         "Bundesagentur für Arbeit"
       ],
       "effective_date": "2026-11-18T00:00:00+00:00"
-    },
-    {
-      "title": "Videograf (m/w/d) – Produktion & Postproduktion",
-      "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1004026931-S",
-      "company": "Fischkopp Films GmbH",
-      "location": "Buchholz in der Nordheide",
-      "description": "Beruf: Mediengestalter/in - Bild und Ton | Arbeitgeber: Fischkopp Films GmbH | Ort: Buchholz in der Nordheide | Art: ARBEIT | Vertrag: UNBEFRISTET | Arbeitszeit: Vollzeit, Homeoffice möglich",
-      "categories": [
-        "mediengestalter",
-        "camera_operator"
-      ],
-      "is_freelance": false,
-      "matched_regions": [],
-      "sources": [
-        "Bundesagentur für Arbeit",
-        "Jobware"
-      ],
-      "effective_date": "2026-11-17T00:00:00+00:00"
     }
   ]
 }
