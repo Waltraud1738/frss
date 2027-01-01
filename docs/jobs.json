@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T15:37:02.452282+00:00",
+  "updated_at": "2027-01-01T22:33:39.906228+00:00",
   "total_jobs": 55,
   "sources": [
     {
@@ -69,7 +69,7 @@
       "name": "jobs_ch",
       "label": "jobs.ch",
       "url": "https://www.jobs.ch/de/stellenangebote/",
-      "fetched": 85,
+      "fetched": 81,
       "matched": 0,
       "ok": true,
       "error": ""
@@ -105,8 +105,8 @@
       "name": "linkedin_guest",
       "label": "LinkedIn Jobs",
       "url": "https://www.linkedin.com/jobs/",
-      "fetched": 10,
-      "matched": 2,
+      "fetched": 30,
+      "matched": 1,
       "ok": true,
       "error": ""
     },
@@ -213,7 +213,7 @@
       "name": "xing",
       "label": "XING Jobs",
       "url": "https://www.xing.com/jobs",
-      "fetched": 194,
+      "fetched": 197,
       "matched": 17,
       "ok": true,
       "error": ""
